@@ -1,0 +1,97 @@
+.page-container {
+  padding: 28px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c1a0e;
+    letter-spacing: -0.3px;
+  }
+}
+
+.app-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(92, 62, 40, 0.08);
+  overflow: hidden;
+}
+
+.full-width {
+  width: 100%;
+}
+
+table {
+  width: 100%;
+}
+
+.mat-mdc-header-row {
+  background: #f5ede4;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #5a3e28;
+}
+
+.mat-mdc-row:hover {
+  background: #faf7f4;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.badge-active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-used {
+  background: #f3f0ed;
+  color: #5a3e28;
+}
+
+.badge-expired {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+/* Override primary button to brown */
+button.mat-mdc-unelevated-button.mat-primary,
+button.mat-mdc-raised-button.mat-primary,
+button.mat-mdc-flat-button.mat-primary {
+  background: linear-gradient(135deg, #7c5c3e 0%, #5a3e28 100%) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+button.mat-mdc-outlined-button {
+  border-color: #7c5c3e !important;
+  color: #7c5c3e !important;
+}

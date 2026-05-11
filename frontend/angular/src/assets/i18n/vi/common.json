@@ -1,0 +1,43 @@
+{
+  "language_switcher": "Ngôn ngữ",
+  "buttons": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "add": "Thêm",
+    "edit": "Chỉnh sửa",
+    "confirm": "Xác nhận",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "reset": "Đặt lại",
+    "export": "Xuất",
+    "view_details": "Xem Chi Tiết",
+    "view_order_history": "Xem Lịch Sử Đơn Hàng"
+  },
+  "messages": {
+    "success": "Thao tác hoàn thành thành công",
+    "error": "Đã xảy ra lỗi",
+    "loading": "Đang tải...",
+    "no_data": "Không có dữ liệu"
+  },
+  "validation": {
+    "required": "Trường này là bắt buộc",
+    "invalid_email": "Vui lòng nhập email hợp lệ",
+    "min_length": "Độ dài tối thiểu là {minLength}",
+    "max_length": "Độ dài tối đa là {maxLength}"
+  },
+  "all": "Tất cả",
+  "saving": "Đang lưu...",
+  "reason": "Lý do",
+  "reason_placeholder": "Nhập lý do (tùy chọn)",
+  "headers": {
+    "basket": "Giỏ hàng",
+    "customers": "Khách hàng",
+    "products": "Sản phẩm",
+    "orders": "Đơn hàng",
+    "reports": "Báo cáo",
+    "inventory": "Kho hàng",
+    "logout": "Đăng xuất",
+    "vouchers": "Phiếu giảm giá"
+  }
+}

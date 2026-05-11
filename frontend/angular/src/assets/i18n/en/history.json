@@ -1,0 +1,43 @@
+{
+  "customer_orders": {
+    "title": "Order History",
+    "empty": "No orders found",
+    "col_id": "Order ID",
+    "col_status": "Status",
+    "col_total_price": "Total Price",
+    "col_qty": "Qty",
+    "col_date": "Date",
+    "col_note": "Note"
+  },
+  "order_status": {
+    "title": "Status History",
+    "empty": "No history found",
+    "col_from": "From",
+    "col_to": "To",
+    "col_reason": "Reason",
+    "col_date": "Date"
+  },
+  "inventory": {
+    "title": "Inventory History",
+    "empty": "No history found",
+    "col_delta": "Change",
+    "col_before": "Prior Qty",
+    "col_after": "New Qty",
+    "col_source": "Source",
+    "col_ref": "Reference",
+    "col_date": "Date"
+  },
+  "loading": "Loading…",
+  "error": "Failed to load history. Please try again.",
+  "close": "Close",
+  "page_of": "{{current}} / {{total}}",
+  "records": "{{count}} record(s)",
+  "status_draft": "Draft",
+  "status_confirmed": "Confirmed",
+  "status_cancelled": "Cancelled",
+  "status_returned": "Returned",
+  "source_import": "Import",
+  "source_export": "Export",
+  "source_order": "Order",
+  "source_adjustment": "Adjustment"
+}

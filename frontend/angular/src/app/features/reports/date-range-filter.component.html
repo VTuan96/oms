@@ -1,0 +1,53 @@
+<div class="date-range-filters">
+  <div class="filter-group">
+    <label>{{ 'reports.filters.month_filters' | translate }}</label>
+    <button
+      *ngFor="let filter of monthFilters"
+      mat-stroked-button
+      [class.active]="activeFilter === filter.name"
+      (click)="selectFilter(filter.name)">
+      {{ filter.translationKey | translate }}
+    </button>
+  </div>
+
+  <div class="filter-group">
+    <label>{{ 'reports.filters.year_filters' | translate }}</label>
+    <button
+      *ngFor="let filter of yearFilters"
+      mat-stroked-button
+      [class.active]="activeFilter === filter.name"
+      (click)="selectFilter(filter.name)">
+      {{ filter.translationKey | translate }}
+    </button>
+  </div>
+
+  <div *ngIf="activeFilter === 'customYear'" class="year-selector">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'reports.filters.select_year' | translate }}</mat-label>
+      <input
+        matInput
+        type="number"
+        [value]="selectedYear"
+        (change)="onYearChange($event)" />
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="activeFilter === 'custom'" class="custom-date-inputs">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'reports.filters.from' | translate }}</mat-label>
+      <input
+        matInput
+        type="date"
+        [value]="fromDate"
+        (change)="onFromDateChange($event)" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'reports.filters.to' | translate }}</mat-label>
+      <input
+        matInput
+        type="date"
+        [value]="toDate"
+        (change)="onToDateChange($event)" />
+    </mat-form-field>
+  </div>
+</div>

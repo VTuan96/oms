@@ -1,0 +1,82 @@
+.repair-panel {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.repair-actions {
+  margin-bottom: 1rem;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.no-results {
+  color: #666;
+  font-style: italic;
+}
+
+.results-count {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.selection-actions {
+  margin-bottom: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.repair-table {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.broken-item-row {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+.broken-item-name {
+  font-weight: 500;
+}
+
+.broken-item-reason {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.fix-actions {
+  margin-top: 1rem;
+}
+
+.repair-success {
+  color: #2e7d32;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.repair-error {
+  color: #c62828;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,261 @@
+<div class="basket-page">
+  <div class="page-header">
+    <h2>{{ 'basket.title' | translate }}</h2>
+  </div>
+
+  <!-- Product Search -->
+  <div class="app-card">
+    <h3 class="card-section-title">{{ 'basket.add_products' | translate }}</h3>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.search_products' | translate }}</mat-label>
+      <input matInput [formControl]="searchControl" [placeholder]="'basket.type_to_search' | translate" />
+    </mat-form-field>
+
+    @if (searchResults().length > 0) {
+      <mat-list class="product-results">
+        @for (product of searchResults(); track product.id) {
+          <mat-list-item class="product-result-item">
+            <span matListItemTitle>{{ product.name }}</span>
+            <span matListItemLine>{{ product.code }} — {{ product.price | vndCurrency }} ({{ 'basket.qty' | translate }}: {{ product.totalQuantity }})</span>
+            <button mat-stroked-button color="primary" matListItemMeta (click)="addProduct(product)">
+              {{ 'common.buttons.add' | translate }}
+            </button>
+          </mat-list-item>
+          @if (selectedProductForVariant()?.id === product.id) {
+            <div class="variant-picker">
+              <p class="variant-picker-title">{{ 'basket.select_power' | translate: { productName: product.name } }}</p>
+              <div class="variant-buttons">
+                @for (variant of product.variants; track variant.id) {
+                  <button
+                    mat-stroked-button
+                    [disabled]="variant.quantity === 0"
+                    (click)="selectVariant(product, variant)">
+                    {{ 'basket.power' | translate }}: {{ variant.power }}
+                    @if (variant.quantity === 0) {
+                      <span class="out-of-stock">({{ 'basket.out_of_stock' | translate }})</span>
+                    } @else {
+                      <span class="in-stock">({{ variant.quantity }})</span>
+                    }
+                  </button>
+                }
+              </div>
+              <button mat-button (click)="cancelVariantSelection()">{{ 'common.buttons.cancel' | translate }}</button>
+            </div>
+          }
+        }
+      </mat-list>
+    }
+  </div>
+
+  <!-- Basket Items -->
+  <div class="app-card">
+    <h3 class="card-section-title">{{ 'basket.items' | translate }}</h3>
+    @if (isLoading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else if (items().length === 0) {
+      <p class="empty-state">{{ 'basket.empty' | translate }}</p>
+    } @else {
+      <div class="basket-items">
+        @for (item of items(); track item.id) {
+          <div class="basket-item">
+            @if (!isComplimentaryGift(item)) {
+              <!-- Regular Item with Voucher Controls -->
+              <div class="basket-item-main">
+                <div class="basket-item-info">
+                  <span class="item-name">{{ item.productName }}{{ item.power !== null ? ' — ' + ('basket.power' | translate) + ': ' + item.power : '' }}</span>
+                  <span class="item-meta">{{ item.productCode }} — {{ item.price | vndCurrency }} × {{ item.quantity }}</span>
+                </div>
+                <button mat-icon-button color="warn" (click)="removeItem(item.id)" [attr.aria-label]="'common.buttons.delete' | translate">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+
+              <!-- Voucher section for regular items -->
+              <div class="voucher-section">
+                @if (applyingVoucherId() === item.id) {
+                  <span class="voucher-loading">{{ 'basket.voucher_loading' | translate }}</span>
+                } @else if (item.voucherApplication) {
+                  <div class="voucher-applied-row">
+                    <span class="voucher-applied-badge">
+                      🏷 {{ item.voucherApplication.voucherCode }}
+                      @if (item.voucherApplication.voucherType === 'DISCOUNT' && item.voucherApplication.discountAmount != null) {
+                        — -{{ item.voucherApplication.discountAmount | vndCurrency }}
+                      } @else {
+                        — {{ 'basket.free_product' | translate }}
+                      }
+                    </span>
+                    <button mat-button color="warn" (click)="removeVoucher(item.id)">
+                      {{ 'basket.remove_voucher' | translate }}
+                    </button>
+                  </div>
+                } @else if (openVoucherPickerId() === item.id) {
+                  <div class="voucher-picker">
+                    <span class="voucher-picker-label">{{ 'basket.select_voucher' | translate }}</span>
+                    <div class="voucher-picker-buttons">
+                      @for (voucher of activeVouchers(); track voucher.id) {
+                        <button mat-stroked-button (click)="applyVoucher(item.id, voucher)">
+                          {{ voucher.code }} — {{ voucherBenefitSummary(voucher) }}
+                        </button>
+                      }
+                      @if (activeVouchers().length === 0) {
+                        <span class="no-vouchers">{{ 'basket.no_vouchers' | translate }}</span>
+                      }
+                    </div>
+                    <button mat-button (click)="openVoucherPickerId.set(null)">
+                      {{ 'basket.cancel_voucher' | translate }}
+                    </button>
+                  </div>
+                } @else {
+                  <button mat-stroked-button class="apply-voucher-btn" (click)="openVoucherPicker(item.id)">
+                    🏷 {{ 'basket.apply_voucher' | translate }}
+                  </button>
+                }
+              </div>
+            } @else {
+              <!-- Complimentary Gift Item -->
+              <div class="basket-item-main">
+                <div class="basket-item-info">
+                  <span class="item-name">{{ item.productName }}{{ item.power !== null ? ' — ' + ('basket.power' | translate) + ': ' + item.power : '' }}</span>
+                  <span class="item-meta">
+                    {{ item.productCode }} —
+                    <span class="original-price">{{ item.originalPrice | vndCurrency }}</span>
+                    <span class="free-price">{{ 0 | vndCurrency }}</span>
+                    × {{ item.quantity }}
+                  </span>
+                  <span class="complimentary-badge">🎁 {{ 'basket.complimentary_gift' | translate }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Savings summary -->
+      @if (totalSavings() > 0) {
+        <div class="savings-summary">
+          {{ 'basket.savings_summary' | translate }}: {{ totalSavings() | vndCurrency }}
+        </div>
+      }
+
+      <mat-divider></mat-divider>
+      <div class="basket-footer">
+        <button mat-stroked-button color="warn" (click)="clearBasket()">{{ 'basket.clear' | translate }}</button>
+      </div>
+    }
+  </div>
+
+  <!-- Deferred Gift Product Selection Panel -->
+  @if (deferredGiftState()) {
+    <div class="app-card deferred-gift-panel">
+      <h3 class="card-section-title">
+        🎁 {{ 'basket.deferred_gift_title' | translate }}
+        ({{ deferredGiftState()!.voucher.giftCategoryLabel ?? deferredGiftState()!.voucher.giftCategory }})
+      </h3>
+      <p class="deferred-gift-hint">{{ 'basket.deferred_gift_hint' | translate }}</p>
+
+      <!-- Product selector -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'basket.deferred_gift_select_product_label' | translate }}</mat-label>
+        <mat-select
+          [value]="deferredGiftState()!.selectedProductId"
+          (selectionChange)="onDeferredProductSelected($event.value)">
+          @for (product of deferredGiftState()!.filteredProducts; track product.id) {
+            <mat-option [value]="product.id">
+              {{ product.name }} ({{ product.code }}) — {{ 'basket.qty' | translate }}: {{ product.totalQuantity }}
+            </mat-option>
+          }
+          @if (deferredGiftState()!.filteredProducts.length === 0) {
+            <mat-option disabled>{{ 'basket.no_products_available' | translate }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Variant selector — only for CONTACT_LENS -->
+      @if (deferredGiftState()!.selectedProduct?.type === 'CONTACT_LENS') {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'basket.select_power' | translate: { productName: '' } }}</mat-label>
+          <mat-select
+            [value]="deferredGiftState()!.selectedVariantId"
+            (selectionChange)="onDeferredVariantSelected($event.value)">
+            @for (variant of deferredGiftState()!.selectedProduct!.variants; track variant.id) {
+              <mat-option [value]="variant.id" [disabled]="variant.quantity === 0">
+                {{ 'basket.power' | translate }}: {{ variant.power }}
+                @if (variant.quantity === 0) {
+                  ({{ 'basket.out_of_stock' | translate }})
+                } @else {
+                  ({{ variant.quantity }})
+                }
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      <!-- Validation error -->
+      @if (deferredGiftError()) {
+        <p class="deferred-gift-error">{{ deferredGiftError() }}</p>
+      }
+
+      <div class="deferred-gift-actions">
+        <button mat-button (click)="cancelDeferredGift()">{{ 'common.buttons.cancel' | translate }}</button>
+        <button mat-flat-button class="btn-brown" (click)="submitDeferredGift()">
+          {{ 'basket.apply_voucher' | translate }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Create Order -->
+  <div class="app-card">
+    <h3 class="card-section-title">{{ 'basket.create_order' | translate }}</h3>
+    <div class="customer-search-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'basket.select_customer' | translate }}</mat-label>
+        <input
+          matInput
+          [formControl]="phoneSearchControl"
+          [matAutocomplete]="auto"
+          [placeholder]="'basket.search_by_phone' | translate" />
+        <mat-autocomplete #auto (optionSelected)="selectCustomer($event.option.value)">
+          @for (customer of customerSuggestions(); track customer.id) {
+            <mat-option [value]="customer">
+              <span>{{ customer.name }}</span>
+              <span class="customer-phone">{{ customer.phone }}</span>
+            </mat-option>
+          }
+          @if (customerSuggestions().length === 0 && (phoneSearchControl.value?.length ?? 0) >= 3 && !isSearching()) {
+            <mat-option>
+              <button mat-stroked-button color="primary" style="width: 100%;" (click)="$event.stopPropagation(); openAddCustomerDialog()">
+                {{ 'basket.add_customer' | translate }}
+              </button>
+            </mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      @if (isSearching()) {
+        <mat-spinner diameter="24"></mat-spinner>
+      }
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.note_optional' | translate }}</mat-label>
+      <input matInput [(ngModel)]="noteValue" [placeholder]="'basket.add_note' | translate" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.date_optional' | translate }}</mat-label>
+      <input matInput type="datetime-local" [(ngModel)]="dateValue" />
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      class="btn-brown"
+      [disabled]="isCreateDisabled"
+      (click)="createOrder()">
+      @if (isConverting()) { {{ 'basket.creating' | translate }}... } @else { {{ 'basket.create_order_button' | translate }} }
+    </button>
+  </div>
+
+</div>

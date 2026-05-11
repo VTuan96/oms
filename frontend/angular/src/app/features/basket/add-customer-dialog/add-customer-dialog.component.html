@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>{{ 'basket.add_customer_dialog.title' | translate }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="submit()" id="add-customer-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.add_customer_dialog.label_name' | translate }}</mat-label>
+      <input matInput formControlName="name" [placeholder]="'basket.add_customer_dialog.placeholder_name' | translate" />
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>{{ 'basket.add_customer_dialog.error_name_required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.add_customer_dialog.label_phone' | translate }}</mat-label>
+      <input matInput formControlName="phone" [placeholder]="'basket.add_customer_dialog.placeholder_phone' | translate" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.add_customer_dialog.label_email' | translate }}</mat-label>
+      <input matInput formControlName="mail" [placeholder]="'basket.add_customer_dialog.placeholder_email' | translate" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.add_customer_dialog.label_address' | translate }}</mat-label>
+      <input matInput formControlName="address" [placeholder]="'basket.add_customer_dialog.placeholder_address' | translate" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'basket.add_customer_dialog.label_type' | translate }}</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="PERSON">{{ 'basket.add_customer_dialog.type_person' | translate }}</mat-option>
+        <mat-option value="COMPANY">{{ 'basket.add_customer_dialog.type_company' | translate }}</mat-option>
+      </mat-select>
+      @if (form.get('type')?.hasError('required') && form.get('type')?.touched) {
+        <mat-error>{{ 'basket.add_customer_dialog.error_type_required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">{{ 'common.buttons.cancel' | translate }}</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="add-customer-form"
+    [disabled]="form.invalid || isSubmitting()"
+  >
+    @if (isSubmitting()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      {{ 'common.buttons.save' | translate }}
+    }
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,9 @@
+{
+  "title": "Dashboard",
+  "metrics": {
+    "total_orders": "Total Orders",
+    "total_revenue": "Total Revenue",
+    "total_customers": "Total Customers",
+    "total_products": "Total Products"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "customer_orders": {
+    "title": "Lịch sử đơn hàng",
+    "empty": "Không có đơn hàng",
+    "col_id": "Mã đơn hàng",
+    "col_status": "Trạng thái",
+    "col_total_price": "Tổng giá",
+    "col_qty": "SL",
+    "col_date": "Ngày",
+    "col_note": "Ghi chú"
+  },
+  "order_status": {
+    "title": "Lịch sử trạng thái",
+    "empty": "Không có lịch sử",
+    "col_from": "Từ",
+    "col_to": "Sang",
+    "col_reason": "Lý do",
+    "col_date": "Ngày"
+  },
+  "inventory": {
+    "title": "Lịch sử tồn kho",
+    "empty": "Không có lịch sử",
+    "col_delta": "Thay đổi",
+    "col_before": "Tồn trước",
+    "col_after": "Tồn sau",
+    "col_source": "Nguồn",
+    "col_ref": "Tham chiếu",
+    "col_date": "Ngày"
+  },
+  "loading": "Đang tải…",
+  "error": "Không thể tải lịch sử. Vui lòng thử lại.",
+  "close": "Đóng",
+  "page_of": "{{current}} / {{total}}",
+  "records": "{{count}} bản ghi",
+  "status_draft": "Nháp",
+  "status_confirmed": "Đã xác nhận",
+  "status_cancelled": "Đã hủy",
+  "status_returned": "Đã trả hàng",
+  "source_import": "Nhập kho",
+  "source_export": "Xuất kho",
+  "source_order": "Đơn hàng",
+  "source_adjustment": "Điều chỉnh"
+}

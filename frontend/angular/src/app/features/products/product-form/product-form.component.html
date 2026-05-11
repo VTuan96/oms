@@ -1,0 +1,181 @@
+<div class="product-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ isEditMode ? ('products.form.edit_title' | translate) : ('products.form.add_title' | translate) }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Product Type Selector -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'products.form.label_type' | translate }}</mat-label>
+          <mat-select [formControl]="typeControl">
+            <mat-option value="CONTACT_LENS">{{ 'products.form.type_contact_lens' | translate }}</mat-option>
+            <mat-option value="ACCESSORIES">{{ 'products.form.type_accessories' | translate }}</mat-option>
+          </mat-select>
+          @if (typeControl.hasError('required') && typeControl.touched) {
+            <mat-error>{{ 'products.form.error_type_required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'products.form.label_name' | translate }}</mat-label>
+          <input matInput formControlName="name" [placeholder]="'products.form.placeholder_name' | translate" />
+          @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+            <mat-error>{{ 'products.form.error_name_required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'products.form.label_code' | translate }}</mat-label>
+          <input matInput formControlName="code" [placeholder]="'products.form.placeholder_code' | translate" />
+          @if (form.get('code')?.hasError('required') && form.get('code')?.touched) {
+            <mat-error>{{ 'products.form.error_code_required' | translate }}</mat-error>
+          }
+          @if (form.get('code')?.hasError('serverError')) {
+            <mat-error>{{ form.get('code')?.getError('serverError') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'products.form.label_price' | translate }}</mat-label>
+          <input matInput formControlName="price" type="number" min="0" placeholder="0" />
+          @if (form.get('price')?.hasError('required') && form.get('price')?.touched) {
+            <mat-error>{{ 'products.form.error_price_required' | translate }}</mat-error>
+          }
+          @if (form.get('price')?.hasError('min') && form.get('price')?.touched) {
+            <mat-error>{{ 'products.form.error_price_min' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Variants Section (CONTACT_LENS only) -->
+        @if (typeControl.value === 'CONTACT_LENS') {
+          <!-- Lens Geometry Fields -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Dia</mat-label>
+            <mat-select [formControl]="diaControl">
+              <mat-option [value]="null">—</mat-option>
+              @for (opt of DIA_OPTIONS; track opt) {
+                <mat-option [value]="opt">{{ opt }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>GDia</mat-label>
+            <mat-select [formControl]="gdiaControl">
+              <mat-option [value]="null">—</mat-option>
+              @for (opt of GDIA_OPTIONS; track opt) {
+                <mat-option [value]="opt">{{ opt }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Độ Giãn</mat-label>
+            <mat-select [formControl]="gdiaTypeControl">
+              <mat-option [value]="null">—</mat-option>
+              @for (opt of GDIA_TYPE_OPTIONS; track opt) {
+                <mat-option [value]="opt">{{ opt | gdiaTypeLabel }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <div class="variants-section">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
+              <h3 style="margin: 0;">{{ 'products.form.section_variants' | translate }}</h3>
+              <span style="color: #666; font-size: 14px;">{{ 'products.form.total_quantity' | translate }}: <strong>{{ totalQuantity }}</strong></span>
+            </div>
+            <button mat-raised-button type="button" (click)="addVariant()" class="add-variant-btn">
+              <mat-icon>add</mat-icon>
+              {{ 'products.form.button_add_power' | translate }}
+            </button>
+
+            <div formArrayName="variants" class="variants-list">
+              @for (variantGroup of variantsArray.controls; track $index) {
+                <div [formGroupName]="$index" class="variant-row">
+                  <mat-form-field appearance="outline" class="variant-power">
+                    <mat-label>{{ 'products.form.label_power' | translate }}</mat-label>
+                    <mat-select formControlName="power">
+                      @for (power of validPowers; track power) {
+                        <mat-option [value]="power">{{ power }}</mat-option>
+                      }
+                    </mat-select>
+                    @if (variantGroup.get('power')?.hasError('required') && variantGroup.get('power')?.touched) {
+                      <mat-error>{{ 'products.form.error_power_required' | translate }}</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="variant-quantity">
+                    <mat-label>{{ 'products.form.label_quantity' | translate }}</mat-label>
+                    <input matInput formControlName="quantity" type="number" min="0" />
+                    @if (variantGroup.get('quantity')?.hasError('required') && variantGroup.get('quantity')?.touched) {
+                      <mat-error>{{ 'products.form.error_quantity_required' | translate }}</mat-error>
+                    }
+                    @if (variantGroup.get('quantity')?.hasError('min') && variantGroup.get('quantity')?.touched) {
+                      <mat-error>{{ 'products.form.error_quantity_min' | translate }}</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <button mat-icon-button type="button" (click)="removeVariant($index)" class="remove-variant-btn" color="warn">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              }
+            </div>
+
+            @if (variantsArray.hasError('minLengthArray') && variantsArray.touched) {
+              <mat-error class="variants-error">{{ 'products.form.error_variants_required' | translate }}</mat-error>
+            }
+            @if (variantsArray.hasError('duplicatePowers') && variantsArray.touched) {
+              <mat-error class="variants-error">{{ 'products.form.error_duplicate_powers' | translate }}</mat-error>
+            }
+          </div>
+        }
+
+        <!-- Total Quantity Section (ACCESSORIES only) -->
+        @if (typeControl.value === 'ACCESSORIES') {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'products.form.label_total_quantity' | translate }}</mat-label>
+            <input matInput formControlName="totalQuantity" type="number" min="0" placeholder="0" />
+            @if (form.get('totalQuantity')?.hasError('required') && form.get('totalQuantity')?.touched) {
+              <mat-error>{{ 'products.form.error_total_quantity_required' | translate }}</mat-error>
+            }
+            @if (form.get('totalQuantity')?.hasError('min') && form.get('totalQuantity')?.touched) {
+              <mat-error>{{ 'products.form.error_total_quantity_min' | translate }}</mat-error>
+            }
+            @if (form.get('totalQuantity')?.hasError('pattern') && form.get('totalQuantity')?.touched) {
+              <mat-error>{{ 'products.form.error_total_quantity_min' | translate }}</mat-error>
+            }
+          </mat-form-field>
+        }
+
+        <!-- Packaging Color Section -->
+        <div class="packaging-color-section">
+          <h3>{{ 'products.form.section_packaging_color' | translate }}</h3>
+          <div class="color-picker-wrapper">
+            <label for="packagingColor">{{ 'products.form.label_color' | translate }}:</label>
+            <input type="color" id="packagingColor" formControlName="packagingColor" />
+          </div>
+          @if (form.get('packagingColor')?.hasError('pattern') && form.get('packagingColor')?.touched) {
+            <mat-error>{{ 'products.form.error_color_invalid' | translate }}</mat-error>
+          }
+        </div>
+
+        <div class="form-actions">
+          @if (isEditMode) {
+            <button mat-raised-button color="warn" type="button" (click)="onDelete()" [disabled]="isLoading()">
+              {{ 'common.buttons.delete' | translate }}
+            </button>
+          }
+          <div class="spacer"></div>
+          <button mat-button type="button" routerLink="/products">{{ 'common.buttons.cancel' | translate }}</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading() || form.invalid">
+            {{ isLoading() ? ('common.saving' | translate) : ('common.buttons.save' | translate) }}
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

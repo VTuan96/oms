@@ -1,0 +1,93 @@
+<div class="order-list-container">
+  <div class="list-header">
+    <h2>{{ 'orders.list.title' | translate }}</h2>
+  </div>
+
+  <app-broken-order-repair />
+
+  <div class="filters">
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label>{{ 'orders.list.search_by_customer' | translate }}</mat-label>
+      <input matInput [formControl]="searchControl" [placeholder]="'orders.list.customer_name' | translate" />
+    </mat-form-field>
+
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label>{{ 'orders.list.search_by_order_id' | translate }}</mat-label>
+      <input matInput [formControl]="orderIdControl" [placeholder]="'orders.list.order_id' | translate" />
+    </mat-form-field>
+
+    <mat-form-field class="date-field" appearance="outline">
+      <mat-label>{{ 'orders.list.from_date' | translate }}</mat-label>
+      <input matInput type="date" [formControl]="fromDateControl" />
+    </mat-form-field>
+
+    <mat-form-field class="date-field" appearance="outline">
+      <mat-label>{{ 'orders.list.to_date' | translate }}</mat-label>
+      <input matInput type="date" [formControl]="toDateControl" />
+    </mat-form-field>
+  </div>
+
+  <app-loading-spinner [isLoading]="isLoading()" />
+
+  @if (!isLoading()) {
+  <table mat-table [dataSource]="orders()" class="mat-elevation-z2">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_id' | translate }}</th>
+      <td mat-cell *matCellDef="let order">{{ order.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="customerName">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_customer' | translate }}</th>
+      <td mat-cell *matCellDef="let order">{{ order.customerName ?? order.customerId }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_date' | translate }}</th>
+      <td mat-cell *matCellDef="let order">{{ order.date | date:'dd/MM/yyyy HH:mm' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="totalPrice">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_total_price' | translate }}</th>
+      <td mat-cell *matCellDef="let order">{{ order.totalPrice | vndCurrency}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="totalQuantity">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_quantity' | translate }}</th>
+      <td mat-cell *matCellDef="let order">{{ order.totalQuantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_status' | translate }}</th>
+      <td mat-cell *matCellDef="let order">
+        @if (order.status === 'DRAFT') {
+        <span class="status-badge status-draft">{{ 'orders.list.status_draft' | translate }}</span>
+        }
+        @if (order.status === 'CONFIRMED') {
+        <span class="status-badge status-confirmed">{{ 'orders.list.status_confirmed' | translate }}</span>
+        }
+        @if (order.status === 'CANCELLED') {
+        <span class="status-badge status-cancel">{{ 'orders.list.status_cancelled' | translate }}</span>
+        }
+        @if (order.status === 'RETURNED') {
+        <span class="status-badge status-returned">{{ 'orders.list.status_returned' | translate }}</span>
+        }
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="note">
+      <th mat-header-cell *matHeaderCellDef>{{ 'orders.list.column_note' | translate }}</th>
+      <td mat-cell *matCellDef="let order" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+        {{ order.note }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="clickable-row" (click)="onRowClick(row.id)">
+    </tr>
+  </table>
+
+  <mat-paginator [length]="totalOrders()" [pageSize]="pageSize()" [pageIndex]="currentPage()"
+    [pageSizeOptions]="[10, 20, 50]" (page)="onPageChange($event)" />
+  }
+
+</div>

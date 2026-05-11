@@ -1,0 +1,43 @@
+{
+  "language_switcher": "Language",
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "export": "Export",
+    "view_details": "View Details",
+    "view_order_history": "View Order History"
+  },
+  "messages": {
+    "success": "Operation completed successfully",
+    "error": "An error occurred",
+    "loading": "Loading...",
+    "no_data": "No data available"
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalid_email": "Please enter a valid email",
+    "min_length": "Minimum length is {minLength}",
+    "max_length": "Maximum length is {maxLength}"
+  },
+  "all": "All",
+  "saving": "Saving...",
+  "reason": "Reason",
+  "reason_placeholder": "Enter reason (optional)",
+  "headers": {
+    "basket": "Basket",
+    "customers": "Customers",
+    "products": "Products",
+    "orders": "Orders",
+    "reports": "Reports",
+    "inventory": "Inventory",
+    "logout": "Logout",
+    "vouchers": "Vouchers"
+  }
+}

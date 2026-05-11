@@ -1,0 +1,7 @@
+package com.oms.product;
+
+public enum StockEventSource {
+    INVENTORY_IMPORT, INVENTORY_EXPORT,
+    ORDER_DEDUCTION, ORDER_CANCELLATION,
+    VOUCHER_DEDUCTION, VOUCHER_REVERSAL
+}

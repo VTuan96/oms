@@ -1,0 +1,9 @@
+{
+  "title": "Bảng điều khiển",
+  "metrics": {
+    "total_orders": "Tổng đơn hàng",
+    "total_revenue": "Tổng doanh thu",
+    "total_customers": "Tổng khách hàng",
+    "total_products": "Tổng sản phẩm"
+  }
+}

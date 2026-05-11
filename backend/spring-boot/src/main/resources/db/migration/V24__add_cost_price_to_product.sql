@@ -1,0 +1,1 @@
+ALTER TABLE product ADD COLUMN cost_price DECIMAL(15,2);

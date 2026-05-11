@@ -1,0 +1,200 @@
+/* ── Dialog title ─────────────────────────────────────────── */
+.history-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  padding: 20px 24px 0;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 16px;
+  margin-bottom: 0;
+
+  .title-icon {
+    color: var(--color-primary);
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ── Dialog content ───────────────────────────────────────── */
+.history-dialog-content {
+  padding: 0 !important;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* ── Loading state ────────────────────────────────────────── */
+.history-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 24px;
+
+  .loading-text {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  mat-spinner {
+    --mdc-circular-progress-active-indicator-color: var(--color-primary);
+  }
+}
+
+/* ── Error state ──────────────────────────────────────────── */
+.history-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px;
+  padding: 14px 16px;
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-danger);
+  font-size: 0.9rem;
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; flex-shrink: 0; }
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 24px;
+  color: var(--color-text-muted);
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+/* ── Table ────────────────────────────────────────────────── */
+.history-table-wrapper {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  thead tr {
+    background: var(--color-primary-light);
+  }
+
+  th {
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  td {
+    padding: 10px 16px;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+    word-break: break-word;
+    max-width: 260px;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: var(--color-primary-light);
+    transition: background 0.15s ease;
+  }
+
+  .row-odd {
+    background: #fdfaf7;
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+}
+
+/* ── Delta badge ──────────────────────────────────────────── */
+.delta-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+}
+
+.delta-positive {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.delta-negative {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ── Dialog actions / pagination ──────────────────────────── */
+.history-dialog-actions {
+  display: flex !important;
+  align-items: center;
+  padding: 12px 16px !important;
+  border-top: 1px solid var(--color-border);
+  gap: 4px;
+  min-height: 56px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-indicator {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  min-width: 48px;
+  text-align: center;
+}
+
+.total-count {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* ── Order status badges (mirrors order-list / order-detail) ── */
+.status-badge     { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.3px; }
+.status-draft     { background: #f3f0ed; color: #5a3e28; }
+.status-confirmed { background: #dbeafe; color: #1d4ed8; }
+.status-cancel    { background: #fee2e2; color: #b91c1c; }
+.status-returned  { background: #f3e8ff; color: #7c3aed; }

@@ -1,0 +1,66 @@
+.page-container {
+  padding: 28px 32px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c1a0e;
+    letter-spacing: -0.3px;
+  }
+}
+
+.app-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(92, 62, 40, 0.08);
+  padding: 28px 32px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* Brown primary button */
+button.mat-mdc-unelevated-button.mat-primary,
+button.mat-mdc-raised-button.mat-primary,
+button.mat-mdc-flat-button.mat-primary {
+  background: linear-gradient(135deg, #7c5c3e 0%, #5a3e28 100%) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+/* Brown outlined button */
+button.mat-mdc-outlined-button {
+  border-color: #7c5c3e !important;
+  color: #7c5c3e !important;
+  border-radius: 8px !important;
+}
+
+/* Brown form field focus */
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #7c5c3e !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: #7c5c3e !important;
+}

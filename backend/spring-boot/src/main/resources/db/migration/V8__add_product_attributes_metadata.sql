@@ -1,0 +1,5 @@
+ALTER TABLE product
+    ADD COLUMN attributes     JSON NOT NULL DEFAULT (JSON_OBJECT()),
+    ADD COLUMN metadata       JSON NOT NULL DEFAULT (JSON_OBJECT()),
+    ADD COLUMN total_quantity INT  NOT NULL DEFAULT 0,
+    ADD COLUMN version        INT  NOT NULL DEFAULT 0;

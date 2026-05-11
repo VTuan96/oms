@@ -1,0 +1,30 @@
+<nav class="app-navbar">
+  <a class="navbar-brand" routerLink="/orders">
+    <div class="brand-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+      </svg>
+    </div>
+    <span class="brand-name">OMS</span>
+  </a>
+
+  <div class="navbar-links">
+    <a class="nav-link" routerLink="/basket"    routerLinkActive="active">{{ 'common.headers.basket' | translate }}</a>
+    <a class="nav-link" routerLink="/customers" routerLinkActive="active">{{ 'common.headers.customers' | translate }}</a>
+    <a class="nav-link" routerLink="/products"  routerLinkActive="active">{{ 'common.headers.products' | translate }}</a>
+    <a class="nav-link" routerLink="/orders"    routerLinkActive="active">{{ 'common.headers.orders' | translate }}</a>
+    <a class="nav-link" routerLink="/reports"   routerLinkActive="active">{{ 'common.headers.reports' | translate }}</a>
+    <a class="nav-link" routerLink="/inventory" routerLinkActive="active">{{ 'common.headers.inventory' | translate }}</a>
+    <a class="nav-link" routerLink="/vouchers" routerLinkActive="active">{{ 'common.headers.vouchers' | translate }}</a>
+  </div>
+
+  <div class="navbar-actions">
+    <app-language-switcher></app-language-switcher>
+    <button class="logout-btn" (click)="logout()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+      </svg>
+      {{ 'common.headers.logout' | translate }}
+    </button>
+  </div>
+</nav>

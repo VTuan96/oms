@@ -1,0 +1,149 @@
+<div class="inventory-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ 'inventory.form.title' | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'inventory.form.label_name' | translate }}</mat-label>
+          <input matInput formControlName="name" [placeholder]="'inventory.form.placeholder_name' | translate" />
+          @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+            <mat-error>{{ 'inventory.form.error_name_required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'inventory.form.label_note' | translate }}</mat-label>
+          <textarea matInput formControlName="note" [placeholder]="'inventory.form.placeholder_note' | translate" rows="2"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'inventory.form.label_date' | translate }}</mat-label>
+          <input matInput formControlName="date" type="date" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'inventory.form.label_type' | translate }}</mat-label>
+          <mat-select formControlName="type">
+            <mat-option value="IMPORT">{{ 'inventory.form.type_import' | translate }}</mat-option>
+            <mat-option value="EXPORT">{{ 'inventory.form.type_export' | translate }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Template Download Button -->
+        <div class="template-section">
+          <button mat-stroked-button type="button" (click)="downloadTemplate()">
+            <mat-icon>download</mat-icon>
+            {{ 'inventory.form.download_template' | translate }}
+          </button>
+
+          <!-- Preview Table -->
+          <div class="preview-table-wrapper">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  @for (header of templateHeaders; track $index) {
+                    <th [class.spare-col]="header === '(spare)'" [class.fixed-col]="header !== '(spare)'">
+                      {{ header }}
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  @for (cell of templateSampleRow; track $index) {
+                    <td>{{ cell }}</td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- File Input -->
+        <div class="file-input-section">
+          <label>{{ 'inventory.form.label_xlsx_file' | translate }}</label>
+          <p class="hint-text">{{ 'inventory.form.file_hint' | translate }}</p>
+          <input type="file" accept=".xlsx" (change)="onFileChange($event)" />
+          @if (fileError) {
+            <div class="error-text">{{ fileError }}</div>
+          }
+          @if (selectedFile) {
+            <div class="file-name">{{ 'inventory.form.file_selected' | translate }}: {{ selectedFile.name }}</div>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/inventory">{{ 'inventory.form.button_cancel' | translate }}</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="!canSubmit">
+            @if (isLoading()) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              {{ 'inventory.form.button_submit' | translate }}
+            }
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Submit Error -->
+      @if (submitError) {
+        <div class="error-text submit-error">{{ submitError }}</div>
+      }
+
+      <!-- Operation Result -->
+      @if (operationResult()) {
+        <div class="result-section">
+          <h3>{{ 'inventory.form.result_title' | translate }}</h3>
+          <div class="result-summary">
+            <mat-card class="summary-card">
+              <mat-card-content>
+                <div class="summary-label">{{ 'inventory.form.result_total' | translate }}</div>
+                <div class="summary-value">{{ operationResult()!.totalRows }}</div>
+              </mat-card-content>
+            </mat-card>
+            <mat-card class="summary-card success">
+              <mat-card-content>
+                <div class="summary-label">{{ 'inventory.form.result_succeeded' | translate }}</div>
+                <div class="summary-value">{{ operationResult()!.succeededCount }}</div>
+              </mat-card-content>
+            </mat-card>
+            <mat-card class="summary-card failed">
+              <mat-card-content>
+                <div class="summary-label">{{ 'inventory.form.result_failed' | translate }}</div>
+                <div class="summary-value">{{ operationResult()!.failedCount }}</div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          @if (operationResult()!.failedCount === 0) {
+            <p class="success-message">{{ 'inventory.form.result_all_success' | translate }}</p>
+          }
+
+          @if (operationResult()!.failedRows.length > 0) {
+            <h4>{{ 'inventory.form.result_failed_rows' | translate }}</h4>
+            <table mat-table [dataSource]="operationResult()!.failedRows" class="full-width">
+              <ng-container matColumnDef="rowNumber">
+                <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_row' | translate }}</th>
+                <td mat-cell *matCellDef="let row">{{ row.rowNumber }}</td>
+              </ng-container>
+              <ng-container matColumnDef="errorDetail">
+                <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_error' | translate }}</th>
+                <td mat-cell *matCellDef="let row">{{ row.errorDetail }}</td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="['rowNumber', 'errorDetail']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['rowNumber', 'errorDetail'];"></tr>
+            </table>
+          }
+        </div>
+      }
+
+    </mat-card-content>
+  </mat-card>
+</div>

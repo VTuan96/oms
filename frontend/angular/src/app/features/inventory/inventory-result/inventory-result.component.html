@@ -1,0 +1,42 @@
+<div class="result-container">
+  <div class="result-summary">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-label">{{ 'inventory.result.total' | translate }}</div>
+        <div class="summary-value">{{ result.totalRows }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card success">
+      <mat-card-content>
+        <div class="summary-label">{{ 'inventory.result.succeeded' | translate }}</div>
+        <div class="summary-value">{{ result.succeededCount }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card failed">
+      <mat-card-content>
+        <div class="summary-label">{{ 'inventory.result.failed' | translate }}</div>
+        <div class="summary-value">{{ result.failedCount }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  @if (result.failedCount === 0) {
+    <p class="success-message">{{ 'inventory.result.all_success' | translate }}</p>
+  }
+
+  @if (result.failedRows.length > 0) {
+    <h4>{{ 'inventory.result.failed_rows' | translate }}</h4>
+    <table mat-table [dataSource]="result.failedRows" class="full-width">
+      <ng-container matColumnDef="rowNumber">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.result.column_row' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.rowNumber }}</td>
+      </ng-container>
+      <ng-container matColumnDef="errorDetail">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.result.column_error' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.errorDetail }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="['rowNumber', 'errorDetail']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['rowNumber', 'errorDetail'];"></tr>
+    </table>
+  }
+</div>

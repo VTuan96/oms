@@ -1,0 +1,49 @@
+{
+  "title": "Customers",
+  "list": {
+    "title": "Customer List",
+    "search_by_name": "Search by Name",
+    "search_customers": "Search customers",
+    "type": "Type",
+    "type_person": "Person",
+    "type_company": "Company",
+    "column_name": "Customer Name",
+    "column_email": "Email",
+    "column_phone": "Phone",
+    "column_type": "Type"
+  },
+  "detail": {
+    "back": "Back to Customers",
+    "type_person": "Person",
+    "type_company": "Company",
+    "label_email": "Email",
+    "label_phone": "Phone",
+    "label_address": "Address",
+    "not_found": "Customer not found."
+  },
+  "form": {
+    "add_title": "Add Customer",
+    "edit_title": "Edit Customer",
+    "label_name": "Customer Name",
+    "placeholder_name": "Enter customer name",
+    "error_name_required": "Customer name is required",
+    "label_email": "Email",
+    "placeholder_email": "Enter email address",
+    "label_phone": "Phone",
+    "placeholder_phone": "Enter phone number",
+    "error_phone_required": "Phone is required",
+    "error_phone_invalid": "Phone number is invalid",
+    "label_address": "Address",
+    "placeholder_address": "Enter address",
+    "label_type": "Customer Type",
+    "type_person": "Person",
+    "type_company": "Company",
+    "error_type_required": "Customer type is required"
+  },
+  "toast": {
+    "saved": "Customer saved",
+    "deleted": "Customer deleted",
+    "error_save": "Failed to save customer",
+    "error_delete": "Failed to delete customer"
+  }
+}

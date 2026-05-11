@@ -1,0 +1,50 @@
+.date-range-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e8ddd4;
+  box-shadow: 0 1px 3px rgba(92,62,40,.06);
+
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #8a7060;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+  }
+
+  button {
+    border-radius: 20px !important;
+    font-size: 0.82rem !important;
+    transition: all 0.15s;
+
+    &.active {
+      background: linear-gradient(135deg, #7c5c3e 0%, #5a3e28 100%) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+  }
+}
+
+.year-selector,
+.custom-date-inputs {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  mat-form-field { min-width: 150px; }
+}

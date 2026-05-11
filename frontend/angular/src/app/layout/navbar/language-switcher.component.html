@@ -1,0 +1,28 @@
+<div class="language-switcher" (clickOutside)="closeDropdown()">
+  <button
+    class="switcher-button"
+    (click)="toggleDropdown()"
+    aria-label="Language"
+    [attr.aria-expanded]="isDropdownOpen"
+    aria-haspopup="listbox"
+    type="button">
+    <span class="language-icon">{{ currentLanguageLabel }}</span>
+    <span class="dropdown-arrow" [class.open]="isDropdownOpen">▼</span>
+  </button>
+
+  @if (isDropdownOpen) {
+    <div class="language-options" role="listbox">
+      @for (lang of availableLanguages; track lang.code) {
+        <button
+          class="language-option"
+          [class.active]="lang.code === currentLanguage"
+          (click)="selectLanguage(lang.code)"
+          [attr.aria-selected]="lang.code === currentLanguage"
+          role="option"
+          type="button">
+          {{ lang.label }}
+        </button>
+      }
+    </div>
+  }
+</div>

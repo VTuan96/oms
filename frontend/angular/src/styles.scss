@@ -1,0 +1,95 @@
+/* ============================================================
+   Global Design System — Brown / Warm Earth tone palette
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary:        #7c5c3e;
+  --color-primary-dark:   #5a3e28;
+  --color-primary-light:  #f5ede4;
+  --color-accent:         #c8956c;
+  --color-surface:        #ffffff;
+  --color-bg:             #faf7f4;
+  --color-text:           #2c1a0e;
+  --color-text-muted:     #8a7060;
+  --color-border:         #e8ddd4;
+  --color-danger:         #c0392b;
+  --color-danger-bg:      #fdf0ee;
+  --color-danger-border:  #f5c6c0;
+  --radius-sm:            8px;
+  --radius-md:            12px;
+  --radius-lg:            16px;
+  --shadow-sm:            0 1px 3px rgba(92,62,40,.08), 0 1px 2px rgba(92,62,40,.06);
+  --shadow-md:            0 4px 16px rgba(92,62,40,.12);
+  --shadow-lg:            0 20px 60px rgba(92,62,40,.18);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ── Material theme overrides ─────────────────────────────── */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-flat-button.mat-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  color: #fff !important;
+}
+
+.mat-mdc-outlined-button {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: var(--color-primary) !important;
+}
+
+.mat-mdc-tab-group .mdc-tab-indicator__content--underline {
+  border-color: var(--color-primary) !important;
+}
+
+.mat-mdc-paginator {
+  background: transparent !important;
+}
+
+/* ── Status badges ────────────────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.status-draft     { background: #f3f0ed; color: #5a3e28; }
+.status-confirmed { background: #dbeafe; color: #1d4ed8; }
+.status-shipped   { background: #fef3c7; color: #92400e; }
+.status-completed { background: #d1fae5; color: #065f46; }
+.status-cancel    { background: #fee2e2; color: #b91c1c; }
+
+/* ── Utility ──────────────────────────────────────────────── */
+.full-width  { width: 100%; }
+.spacer      { flex: 1 1 auto; }
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}

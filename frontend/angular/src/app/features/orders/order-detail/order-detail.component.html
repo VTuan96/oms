@@ -1,0 +1,141 @@
+<div class="order-detail-container">
+  <button mat-button class="back-button" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'orders.detail.back_to_orders' | translate }}
+  </button>
+
+  <app-loading-spinner [isLoading]="isLoading()" />
+
+  @if (!isLoading() && order()) {
+  <mat-card class="detail-card">
+    <mat-card-header>
+      <mat-card-title>{{ 'orders.detail.order_number' | translate }}: #{{ order()!.id }}</mat-card-title>
+      <mat-card-subtitle>
+        @if (order()!.status === 'DRAFT') {
+        <span class="status-badge status-draft">{{ 'orders.list.status_draft' | translate }}</span>
+        }
+        @if (order()!.status === 'CONFIRMED') {
+        <span class="status-badge status-confirmed">{{ 'orders.list.status_confirmed' | translate }}</span>
+        }
+        @if (order()!.status === 'CANCELLED') {
+        <span class="status-badge status-cancel">{{ 'orders.list.status_cancelled' | translate }}</span>
+        }
+        @if (order()!.status === 'RETURNED') {
+        <span class="status-badge status-returned">{{ 'orders.list.status_returned' | translate }}</span>
+        }
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="field-row">
+        <span class="field-label">{{ 'orders.detail.customer' | translate }}:</span>
+        <span>{{ order()!.customerName ?? order()!.customerId }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">{{ 'orders.detail.date' | translate }}:</span>
+        <span>{{ order()!.date | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">{{ 'orders.detail.total_price' | translate }}:</span>
+        <span>{{ order()!.totalPrice | vndCurrency }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">{{ 'orders.detail.total_quantity' | translate }}:</span>
+        <span>{{ order()!.totalQuantity }}</span>
+      </div>
+      @if (order()!.note) {
+      <div class="field-row">
+        <span class="field-label">{{ 'orders.detail.note' | translate }}:</span>
+        <span>{{ order()!.note }}</span>
+      </div>
+      }
+      @if (order()!.cancelReason) {
+      <div class="field-row cancel-reason-row">
+        <span class="field-label">{{ 'orders.detail.cancel_reason_label' | translate }}:</span>
+        <span>{{ order()!.cancelReason }}</span>
+      </div>
+      }
+
+      <h3 class="items-title">{{ 'orders.detail.line_items' | translate }}</h3>
+      <table mat-table [dataSource]="order()!.items" class="mat-elevation-z1 items-table">
+        <ng-container matColumnDef="productName">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.detail.column_product' | translate }}</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.productName }}@if (item.power !== null && item.power !== undefined) { — {{ 'basket.power' | translate }}: {{ item.power }}}
+            @if (isComplimentaryGift(item)) {
+              <span class="gift-badge">🎁 {{ 'orders.detail.complimentary_gift' | translate }}</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="productCode">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.detail.column_code' | translate }}</th>
+          <td mat-cell *matCellDef="let item">{{ item.productCode }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.detail.column_price' | translate }}</th>
+          <td mat-cell *matCellDef="let item">
+            @if (item.voucherApplication && item.voucherApplication.voucherType === 'DISCOUNT' && item.originalPrice != null) {
+              <div class="price-cell">
+                <span class="original-price">{{ item.originalPrice | vndCurrency }}</span>
+                <span class="voucher-badge">
+                  🏷 {{ item.voucherApplication.voucherCode }}
+                  (-{{ item.voucherApplication.discountAmount | vndCurrency }})
+                </span>
+                <span class="final-price">{{ item.price | vndCurrency }}</span>
+              </div>
+            } @else if (item.voucherApplication && item.voucherApplication.voucherType === 'FREE_PRODUCT') {
+              <div class="price-cell">
+                <span class="final-price">{{ item.price | vndCurrency }}</span>
+                <span class="voucher-badge">
+                  🏷 {{ 'orders.detail.voucher_badge_free' | translate }}: {{ item.voucherApplication.voucherCode }}
+                </span>
+              </div>
+            } @else {
+              {{ item.price | vndCurrency }}
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="quantity">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.detail.column_quantity' | translate }}</th>
+          <td mat-cell *matCellDef="let item">{{ item.quantity }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: itemColumns;"></tr>
+      </table>
+
+
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button (click)="viewOrderHistory()">
+        <mat-icon>history</mat-icon>
+        {{ 'common.buttons.view_order_history' | translate }}
+      </button>
+      @if (order()!.status === 'DRAFT') {
+      <button mat-raised-button color="primary" (click)="confirmOrder()">
+        <mat-icon>check_circle</mat-icon>
+        {{ 'orders.detail.confirm_order' | translate }}
+      </button>
+      <button mat-raised-button color="warn" (click)="openCancelDialog()">
+        <mat-icon>cancel</mat-icon>
+        {{ 'orders.detail.cancel_order' | translate }}
+      </button>
+      }
+      @if (order()!.status === 'CONFIRMED') {
+      <button mat-raised-button color="warn" (click)="openReturnDialog()">
+        <mat-icon>undo</mat-icon>
+        {{ 'orders.detail.return_order' | translate }}
+      </button>
+      }
+    </mat-card-actions>
+  </mat-card>
+  }
+
+  @if (!isLoading() && !order()) {
+  <p>{{ 'orders.detail.not_found' | translate }}</p>
+  }
+</div>

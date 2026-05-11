@@ -1,0 +1,164 @@
+<div class="detail-container">
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (error()) {
+    <p class="error-text">{{ error() }}</p>
+  } @else if (record()) {
+    <div class="detail-header">
+      <button mat-button routerLink="/inventory">← {{ 'inventory.detail.back' | translate }}</button>
+      <h2>{{ record()!.name }}</h2>
+    </div>
+
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="info-grid">
+          <div><span class="label">{{ 'inventory.detail.label_type' | translate }}:</span> {{ record()!.type === 'IMPORT' ? ('inventory.type_import' | translate) : ('inventory.type_export' | translate) }}</div>
+          <div><span class="label">{{ 'inventory.detail.label_date' | translate }}:</span> {{ record()!.date }}</div>
+          @if (record()!.note) {
+            <div><span class="label">{{ 'inventory.detail.label_note' | translate }}:</span> {{ record()!.note }}</div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="summary-row">
+      <mat-card class="summary-card">
+        <mat-card-content>
+          <div class="summary-label">{{ 'inventory.detail.summary_total' | translate }}</div>
+          <div class="summary-value">{{ record()!.totalRows }}</div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="summary-card success">
+        <mat-card-content>
+          <div class="summary-label">{{ 'inventory.detail.summary_succeeded' | translate }}</div>
+          <div class="summary-value">{{ record()!.succeededCount }}</div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="summary-card failed">
+        <mat-card-content>
+          <div class="summary-label">{{ 'inventory.detail.summary_failed' | translate }}</div>
+          <div class="summary-value">{{ record()!.failedCount }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Re-upload section -->
+    <mat-card class="reupload-card">
+      <mat-card-header>
+        <mat-card-title>{{ 'inventory.detail.reupload_title' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="hint-text">{{ 'inventory.detail.reupload_hint' | translate }}</p>
+        <div class="reupload-row">
+          <input type="file" accept=".xlsx" (change)="onReuploadFileChange($event)" />
+          <button
+            mat-raised-button
+            color="accent"
+            [disabled]="!reuploadFile || isReuploading()"
+            (click)="onReupload()">
+            @if (isReuploading()) {
+              <mat-spinner diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon>upload</mat-icon>
+              {{ 'inventory.detail.reupload_button' | translate }}
+            }
+          </button>
+        </div>
+        @if (reuploadFileError) {
+          <div class="error-text">{{ reuploadFileError }}</div>
+        }
+        @if (reuploadError) {
+          <div class="error-text">{{ reuploadError }}</div>
+        }
+        @if (reuploadResult()) {
+          <div class="reupload-result">
+            <span class="result-chip">{{ 'inventory.detail.result_total' | translate }}: {{ reuploadResult()!.totalRows }}</span>
+            <span class="result-chip success">{{ 'inventory.detail.result_succeeded' | translate }}: {{ reuploadResult()!.succeededCount }}</span>
+            <span class="result-chip failed">{{ 'inventory.detail.result_failed' | translate }}: {{ reuploadResult()!.failedCount }}</span>
+          </div>
+          @if (reuploadResult()!.failedRows.length > 0) {
+            <table mat-table [dataSource]="reuploadResult()!.failedRows" class="full-width reupload-errors">
+              <ng-container matColumnDef="rowNumber">
+                <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_row' | translate }}</th>
+                <td mat-cell *matCellDef="let row">{{ row.rowNumber }}</td>
+              </ng-container>
+              <ng-container matColumnDef="errorDetail">
+                <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_error' | translate }}</th>
+                <td mat-cell *matCellDef="let row">{{ row.errorDetail }}</td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="['rowNumber', 'errorDetail']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['rowNumber', 'errorDetail'];"></tr>
+            </table>
+          }
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <h3>{{ 'inventory.detail.row_details' | translate }}</h3>
+    <table mat-table [dataSource]="record()!.rows" class="full-width">
+
+      <ng-container matColumnDef="rowNumber">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_row' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.rowNumber }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="productCode">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_code' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.productCode }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="power">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_power' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.power }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="quantityInFile">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_qty_file' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.quantityInFile }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="deltaApplied">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_delta' | translate }}</th>
+        <td mat-cell *matCellDef="let row" [class.new-row]="row.isNew" [class.deleted-row]="row.isDeleted">
+          {{ getDeltaLabel(row) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_status' | translate }}</th>
+        <td mat-cell *matCellDef="let row"
+            [class.success-text]="row.status === 'SUCCEEDED'"
+            [class.failed-text]="row.status === 'FAILED'">
+          {{ row.status === 'SUCCEEDED' ? ('inventory.status_succeeded' | translate) : ('inventory.status_failed' | translate) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_price' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.status === 'SUCCEEDED' ? (row.price | vndCurrency) : '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="costPrice">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_cost_price' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.status === 'SUCCEEDED' ? (row.costPrice | vndCurrency) : '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_product_type' | translate }}</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.status === 'SUCCEEDED' ? (row.type === 'CONTACT_LENS' ? ('inventory.product_type_contact_lens' | translate) : ('inventory.product_type_accessories' | translate)) : '-' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="errorDetail">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.detail.column_error' | translate }}</th>
+        <td mat-cell *matCellDef="let row" class="error-text">{{ row.errorDetail }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  }
+</div>

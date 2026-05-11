@@ -1,0 +1,89 @@
+<div class="repair-panel">
+  <h3>{{ 'orders.repair.title' | translate }}</h3>
+
+  <div class="repair-actions">
+    <button mat-raised-button color="primary"
+            [disabled]="isScanning()"
+            (click)="scan()">
+      {{ (isScanning() ? 'orders.repair.scanning' : 'orders.repair.scan_button') | translate }}
+    </button>
+  </div>
+
+  @if (isScanning()) {
+    <div class="spinner-container">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+  }
+
+  @if (scanError()) {
+    <p class="repair-error">{{ ('orders.repair.' + scanError()) | translate }}</p>
+  }
+
+  @if (hasScanned() && !isScanning()) {
+    @if (brokenOrders().length === 0) {
+      <p class="no-results">{{ 'orders.repair.no_broken_orders' | translate }}</p>
+    } @else {
+      <p class="results-count">
+        {{ 'orders.repair.broken_orders_found' | translate: { count: brokenOrders().length } }}
+      </p>
+
+      <div class="selection-actions">
+        <button mat-button (click)="selectAll()">{{ 'orders.repair.select_all' | translate }}</button>
+        <button mat-button (click)="deselectAll()">{{ 'orders.repair.deselect_all' | translate }}</button>
+        <button mat-raised-button color="warn"
+                [disabled]="selectedCount === 0 || isRepairing()"
+                (click)="repair()">
+          {{ (isRepairing() ? 'orders.repair.fixing' : 'orders.repair.fix_selected') | translate }}
+        </button>
+      </div>
+
+      <table mat-table [dataSource]="brokenOrders()" class="repair-table mat-elevation-z1">
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let row">
+            <mat-checkbox [checked]="isSelected(row.orderId)"
+                          (change)="toggleSelection(row.orderId)">
+            </mat-checkbox>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="orderId">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.repair.column_order_id' | translate }}</th>
+          <td mat-cell *matCellDef="let row">{{ row.orderId }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="customer">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.repair.column_customer' | translate }}</th>
+          <td mat-cell *matCellDef="let row">{{ row.customerName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.repair.column_date' | translate }}</th>
+          <td mat-cell *matCellDef="let row">{{ row.orderDate | date:'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="brokenItems">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.repair.column_broken_items' | translate }}</th>
+          <td mat-cell *matCellDef="let row">
+            <div *ngFor="let item of row.brokenItems" class="broken-item-row">
+              <span class="broken-item-name">{{ item.productName }}</span>
+              <span class="broken-item-reason">{{ item.reason }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    }
+  }
+
+  @if (repairMessage()) {
+    <p class="repair-success">
+      {{ 'orders.repair.repair_success' | translate: { repaired: repairMessage()!.repaired, skipped: repairMessage()!.skipped } }}
+    </p>
+  }
+  @if (repairError()) {
+    <p class="repair-error">{{ ('orders.repair.' + repairError()) | translate }}</p>
+  }
+</div>

@@ -1,0 +1,122 @@
+.order-detail-container {
+  padding: 28px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7c5c3e;
+  font-weight: 500;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.detail-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(92,62,40,.12);
+  padding: 32px;
+  max-width: 900px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.cancel-reason-row {
+  background: #fff7ed;
+  border-left: 3px solid #f97316;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.field-label {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #8a7060;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding-top: 2px;
+}
+
+.items-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 28px 0 12px;
+  color: #2c1a0e;
+}
+
+.items-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(92,62,40,.08);
+}
+
+.mat-mdc-header-row { background: #f5ede4; }
+
+.mat-mdc-header-cell {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #5a3e28;
+}
+
+.status-badge     { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.status-draft     { background: #f3f0ed; color: #5a3e28; }
+.status-confirmed { background: #dbeafe; color: #1d4ed8; }
+.status-cancel    { background: #fee2e2; color: #b91c1c; }
+.status-returned  { background: #f3e8ff; color: #7c3aed; }
+
+/* ── Price cell with voucher breakdown ───────────────────── */
+.price-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+}
+
+.original-price {
+  font-size: 0.8rem;
+  color: #8a7060;
+  text-decoration: line-through;
+}
+
+.voucher-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #f5ede4;
+  color: #5a3e28;
+  border-radius: 12px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.final-price {
+  font-weight: 700;
+  color: #2c1a0e;
+  font-size: 0.95rem;
+}
+
+/* ── Complimentary gift badge ────────────────────────────── */
+.gift-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 12px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-left: 6px;
+  vertical-align: middle;
+}

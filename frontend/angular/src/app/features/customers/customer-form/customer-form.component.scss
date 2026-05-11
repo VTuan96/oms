@@ -1,0 +1,21 @@
+.customer-form-container {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(92,62,40,.12);
+  padding: 36px 40px;
+  max-width: 600px;
+  margin: 28px auto;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  justify-content: flex-end;
+}

@@ -1,0 +1,51 @@
+<div class="customer-detail-container">
+  <button mat-button class="back-button" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'customers.detail.back' | translate }}
+  </button>
+
+  <app-loading-spinner [isLoading]="isLoading()" />
+
+  @if (!isLoading() && customer()) {
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>{{ customer()!.name }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ customer()!.type === 'PERSON' ? ('customers.detail.type_person' | translate) : ('customers.detail.type_company' | translate) }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="field-row">
+          <span class="field-label">{{ 'customers.detail.label_email' | translate }}:</span>
+          <span>{{ customer()!.mail }}</span>
+        </div>
+        <div class="field-row">
+          <span class="field-label">{{ 'customers.detail.label_phone' | translate }}:</span>
+          <span>{{ customer()!.phone }}</span>
+        </div>
+        <div class="field-row">
+          <span class="field-label">{{ 'customers.detail.label_address' | translate }}:</span>
+          <span>{{ customer()!.address }}</span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-stroked-button color="primary" (click)="viewOrderHistory()">
+          <mat-icon>history</mat-icon>
+          {{ 'common.buttons.view_order_history' | translate }}
+        </button>
+        <button mat-button color="primary" [routerLink]="['/customers', customer()!.id, 'edit']">
+          <mat-icon>edit</mat-icon>
+          {{ 'common.buttons.edit' | translate }}
+        </button>
+        <button mat-raised-button color="warn" (click)="openDeleteDialog()">
+          <mat-icon>delete</mat-icon>
+          {{ 'common.buttons.delete' | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+
+  @if (!isLoading() && !customer()) {
+    <p>{{ 'customers.detail.not_found' | translate }}</p>
+  }
+</div>

@@ -1,0 +1,83 @@
+<div class="history-dialog-title" mat-dialog-title>
+  <mat-icon class="title-icon">history</mat-icon>
+  <span>{{ data.title }}</span>
+</div>
+
+<mat-dialog-content class="history-dialog-content">
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="history-loading">
+    <mat-spinner diameter="36"></mat-spinner>
+    <span class="loading-text">{{ 'history.loading' | translate }}</span>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !isLoading" class="history-error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ 'history.error' | translate }}</span>
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="!isLoading && !error && items.length === 0" class="history-empty">
+    <mat-icon>inbox</mat-icon>
+    <p>{{ data.emptyMessage }}</p>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!isLoading && !error && items.length > 0" class="history-table-wrapper">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th *ngFor="let col of data.columns">{{ col.label }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items; let odd = odd" [class.row-odd]="odd">
+          <td *ngFor="let col of data.columns">
+            <ng-container *ngIf="col.key === 'delta'; else statusCell">
+              <span class="delta-badge" [class.delta-positive]="item[col.key] > 0" [class.delta-negative]="item[col.key] < 0">
+                {{ item[col.key] > 0 ? '+' : '' }}{{ item[col.key] }}
+              </span>
+            </ng-container>
+            <ng-template #statusCell>
+              <ng-container *ngIf="isStatusKey(col.key); else currencyCell">
+                <span *ngIf="item[col.key]" [class]="statusClass(item[col.key])">{{ getTranslatedValue(col.key, item[col.key]) }}</span>
+                <span *ngIf="!item[col.key]" class="muted">—</span>
+              </ng-container>
+            </ng-template>
+            <ng-template #currencyCell>
+              <ng-container *ngIf="isCurrencyColumn(col.key); else defaultCell">
+                <span>{{ formatCurrency(item[col.key]) }}</span>
+              </ng-container>
+            </ng-template>
+            <ng-template #defaultCell>
+              <span [class.muted]="!item[col.key]">{{ getTranslatedValue(col.key, item[col.key]) }}</span>
+            </ng-template>
+          </td>
+          <td>
+            <button *ngIf="shouldShowViewOrder(item)" mat-button color="primary" (click)="navigateToOrder(item)">
+              View Order
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions class="history-dialog-actions">
+  <div class="pagination-controls" *ngIf="!isLoading && !error && totalItems > 0">
+    <button mat-icon-button [disabled]="currentPage === 0" (click)="prevPage()" title="Previous page">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <span class="page-indicator">{{ currentPage + 1 }} / {{ totalPages }}</span>
+    <button mat-icon-button [disabled]="currentPage >= totalPages - 1" (click)="nextPage()" title="Next page">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+    <span class="total-count">{{ totalItems }} {{ totalItems !== 1 ? 'records' : 'record' }}</span>
+  </div>
+  <span class="spacer"></span>
+  <button mat-stroked-button (click)="dialogRef.close()">{{ 'history.close' | translate }}</button>
+</mat-dialog-actions>

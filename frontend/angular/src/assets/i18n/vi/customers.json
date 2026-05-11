@@ -1,0 +1,49 @@
+{
+  "title": "Khách hàng",
+  "list": {
+    "title": "Danh sách khách hàng",
+    "search_by_name": "Tìm kiếm theo tên",
+    "search_customers": "Tìm kiếm khách hàng",
+    "type": "Loại",
+    "type_person": "Cá nhân",
+    "type_company": "Công ty",
+    "column_name": "Tên khách hàng",
+    "column_email": "Email",
+    "column_phone": "Điện thoại",
+    "column_type": "Loại"
+  },
+  "detail": {
+    "back": "Quay lại danh sách",
+    "type_person": "Cá nhân",
+    "type_company": "Công ty",
+    "label_email": "Email",
+    "label_phone": "Điện thoại",
+    "label_address": "Địa chỉ",
+    "not_found": "Không tìm thấy khách hàng."
+  },
+  "form": {
+    "add_title": "Thêm khách hàng",
+    "edit_title": "Chỉnh sửa khách hàng",
+    "label_name": "Tên khách hàng",
+    "placeholder_name": "Nhập tên khách hàng",
+    "error_name_required": "Tên khách hàng là bắt buộc",
+    "label_email": "Email",
+    "placeholder_email": "Nhập địa chỉ email",
+    "label_phone": "Điện thoại",
+    "placeholder_phone": "Nhập số điện thoại",
+    "error_phone_required": "Số điện thoại là bắt buộc",
+    "error_phone_invalid": "Số điện thoại không hợp lệ",
+    "label_address": "Địa chỉ",
+    "placeholder_address": "Nhập địa chỉ",
+    "label_type": "Loại khách hàng",
+    "type_person": "Cá nhân",
+    "type_company": "Công ty",
+    "error_type_required": "Loại khách hàng là bắt buộc"
+  },
+  "toast": {
+    "saved": "Đã lưu khách hàng",
+    "deleted": "Đã xóa khách hàng",
+    "error_save": "Không thể lưu khách hàng",
+    "error_delete": "Không thể xóa khách hàng"
+  }
+}

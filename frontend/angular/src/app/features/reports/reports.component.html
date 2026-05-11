@@ -1,0 +1,220 @@
+<div class="reports-page">
+  <div class="page-header">
+    <h2>{{ 'reports.title' | translate }}</h2>
+  </div>
+
+  <mat-tab-group>
+
+    <!-- Orders Tab -->
+    <mat-tab [label]="'reports.tab_orders' | translate">
+      <div class="report-tab-content">
+
+        <!-- Display mode toggle (Task 7.2) -->
+        <div class="display-mode-toggle">
+          <button
+            [class.active]="displayMode() === 'CUSTOMERS'"
+            (click)="setDisplayMode('CUSTOMERS')">
+            {{ 'reports.display_mode.customers' | translate }}
+          </button>
+          <button
+            [class.active]="displayMode() === 'ORDERS'"
+            (click)="setDisplayMode('ORDERS')">
+            {{ 'reports.display_mode.orders' | translate }}
+          </button>
+        </div>
+
+        <app-date-range-filter
+          [activeFilter]="ordersActiveFilter()"
+          [fromDate]="fromDate()"
+          [toDate]="toDate()"
+          [selectedYear]="ordersSelectedYear()"
+          (filterSelected)="onOrdersFilterSelected($event)"
+          (datesChanged)="onOrdersCustomDatesChanged($event)"
+          (yearSelected)="onOrdersYearSelected($event)">
+        </app-date-range-filter>
+
+        <!-- Status filter chips (Task 7.1) -->
+        <div class="status-filter-chips">
+          @for (chip of statusChips; track chip) {
+            <button
+              class="status-chip"
+              [class.active]="selectedStatuses().includes(chip)"
+              (click)="toggleStatus(chip)">
+              {{ 'reports.status.' + chip.toLowerCase() | translate }}
+            </button>
+          }
+        </div>
+
+        <div class="report-actions">
+          <button mat-raised-button color="primary" (click)="generateOrderReport()" [disabled]="ordersLoading()">
+            {{ 'reports.generate_report' | translate }}
+          </button>
+          @if (orderSummary()) {
+            <button mat-stroked-button (click)="exportOrders()">{{ 'reports.export_csv' | translate }}</button>
+          }
+        </div>
+
+        @if (ordersLoading()) {
+          <div class="loading-container"><mat-spinner diameter="40"></mat-spinner></div>
+        }
+
+        @if (!ordersLoading() && orderSummary()) {
+          <div class="report-summary">
+            <span><strong>{{ 'reports.total_orders' | translate }}:</strong> {{ orderSummary()!.totalOrders }}</span>
+            <span><strong>{{ 'reports.total_revenue' | translate }}:</strong> {{ orderSummary()!.totalRevenue | vndCurrency }}</span>
+          </div>
+
+          <!-- Conditional table rendering based on displayMode() (Task 7.3) -->
+          @if (displayMode() === 'CUSTOMERS') {
+            @if (orderRows.length > 0) {
+              <table mat-table [dataSource]="orderRows" class="report-table">
+                <ng-container matColumnDef="customerName">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_customer' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.customerName }}</td>
+                </ng-container>
+                <ng-container matColumnDef="orderCount">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_orders' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.orderCount }}</td>
+                </ng-container>
+                <ng-container matColumnDef="totalRevenue">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_revenue' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.totalRevenue | vndCurrency }}</td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="orderColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: orderColumns;"></tr>
+              </table>
+            } @else {
+              <p class="empty-state">{{ 'reports.no_data_found' | translate }}</p>
+            }
+          } @else {
+            @if (individualOrderRows.length > 0) {
+              <table mat-table [dataSource]="individualOrderRows" class="report-table">
+                <ng-container matColumnDef="orderId">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_order_id' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.orderId }}</td>
+                </ng-container>
+                <ng-container matColumnDef="customerName">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_customer' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.customerName }}</td>
+                </ng-container>
+                <ng-container matColumnDef="status">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_status' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ 'reports.status.' + row.status.toLowerCase() | translate }}</td>
+                </ng-container>
+                <ng-container matColumnDef="date">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_date' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.date }}</td>
+                </ng-container>
+                <ng-container matColumnDef="totalPrice">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_revenue' | translate }}</th>
+                  <td mat-cell *matCellDef="let row">{{ row.totalPrice | vndCurrency }}</td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="orderDetailColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: orderDetailColumns;"></tr>
+              </table>
+            } @else {
+              <p class="empty-state">{{ 'reports.no_data_found' | translate }}</p>
+            }
+          }
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Inventory Tab -->
+    <mat-tab [label]="'reports.tab_inventory' | translate">
+      <div class="report-tab-content">
+        <div class="report-actions">
+          <button mat-raised-button color="primary" (click)="loadInventory()" [disabled]="inventoryLoading()">
+            {{ 'reports.load_inventory' | translate }}
+          </button>
+          @if (inventoryItems().length > 0) {
+            <button mat-stroked-button (click)="exportInventory()">{{ 'reports.export_csv' | translate }}</button>
+          }
+        </div>
+
+        @if (inventoryLoading()) {
+          <div class="loading-container"><mat-spinner diameter="40"></mat-spinner></div>
+        }
+
+        @if (!inventoryLoading() && inventoryItems().length === 0) {
+          <p class="empty-state">{{ 'reports.no_inventory_loaded' | translate }}</p>
+        }
+
+        @if (!inventoryLoading() && inventoryItems().length > 0) {
+          <table mat-table [dataSource]="inventoryItems()" class="report-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_name' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="code">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_code' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.code }}</td>
+            </ng-container>
+            <ng-container matColumnDef="price">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_price' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.price | vndCurrency }}</td>
+            </ng-container>
+            <ng-container matColumnDef="stock">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_stock' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.stock }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="inventoryColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: inventoryColumns;"></tr>
+          </table>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Sales Tab -->
+    <mat-tab [label]="'reports.tab_sales' | translate">
+      <div class="report-tab-content">
+        <app-date-range-filter
+          [activeFilter]="salesActiveFilter()"
+          [fromDate]="salesFromDate()"
+          [toDate]="salesToDate()"
+          [selectedYear]="salesSelectedYear()"
+          (filterSelected)="onSalesFilterSelected($event)"
+          (datesChanged)="onSalesCustomDatesChanged($event)"
+          (yearSelected)="onSalesYearSelected($event)">
+        </app-date-range-filter>
+
+        <div class="report-actions">
+          <button mat-raised-button color="primary" (click)="loadSales()" [disabled]="salesLoading()">
+            {{ 'reports.load_sales' | translate }}
+          </button>
+          @if (salesItems().length > 0) {
+            <button mat-stroked-button (click)="exportSales()">{{ 'reports.export_csv' | translate }}</button>
+          }
+        </div>
+
+        @if (salesLoading()) {
+          <div class="loading-container"><mat-spinner diameter="40"></mat-spinner></div>
+        }
+
+        @if (!salesLoading() && salesItems().length === 0) {
+          <p class="empty-state">{{ 'reports.no_sales_data' | translate }}</p>
+        }
+
+        @if (!salesLoading() && salesItems().length > 0) {
+          <table mat-table [dataSource]="salesItems()" class="report-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_name' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="code">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_code' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.code }}</td>
+            </ng-container>
+            <ng-container matColumnDef="totalSold">
+              <th mat-header-cell *matHeaderCellDef>{{ 'reports.column_total_sold' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.totalSold }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="salesColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: salesColumns;"></tr>
+          </table>
+        }
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

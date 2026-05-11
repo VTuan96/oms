@@ -1,0 +1,70 @@
+.detail-container { padding: 16px; }
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.info-card { margin-bottom: 16px; }
+
+.info-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  .label { font-weight: 500; }
+}
+
+.summary-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  min-width: 120px;
+  text-align: center;
+  .summary-label { font-size: 12px; color: rgba(0,0,0,0.6); }
+  .summary-value { font-size: 24px; font-weight: 500; }
+  &.success .summary-value { color: #4caf50; }
+  &.failed .summary-value { color: #f44336; }
+}
+
+.reupload-card {
+  margin-bottom: 24px;
+}
+
+.reupload-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.reupload-result {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.result-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: #e0e0e0;
+  font-size: 13px;
+  font-weight: 500;
+  &.success { background: #e8f5e9; color: #2e7d32; }
+  &.failed  { background: #ffebee; color: #c62828; }
+}
+
+.reupload-errors {
+  margin-top: 8px;
+}
+.full-width { width: 100%; }
+.success-text { color: #4caf50; }
+.failed-text { color: #f44336; }
+.error-text { color: #f44336; font-size: 12px; }
+.new-row { color: #2196f3; }
+.deleted-row { color: #ff9800; }
