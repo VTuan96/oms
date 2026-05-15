@@ -1,0 +1,399 @@
+# Sprint Status Tracking - OMS-Web-v2
+# ============================================================
+# REGENERATED FROM CODEBASE ANALYSIS
+# Generated: 2026-05-15
+# Last Updated: 2026-05-15
+# Project: OMS-Web-v2 (Order Management System Web Migration)
+# Tracking System: file-system
+# Story Location: {project-root}/_bmad-output/implementation-artifacts
+# ============================================================
+#
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review
+#   - done: Story completed
+#
+# IMPLEMENTATION ANALYSIS:
+# =======================
+# Backend modules found:
+#   - basket/     -> Epic 4 (Basket System)
+#   - common/     -> Shared utilities
+#   - config/     -> Configuration
+#   - customer/   -> Epic 2 (Customer Management)
+#   - inventory/  -> Epic 8 (Inventory XLSX Import/Export)
+#   - order/      -> Epic 5, 6 (Order Creation & Management) + Epic 9 (History)
+#   - product/    -> Epic 3 (Product Management) + Epic 10 (Product Variants)
+#   - report/     -> Epic 7 (Reporting)
+#   - security/   -> Epic 1 (Authentication)
+#   - user/       -> Epic 1 (Authentication)
+#   - voucher/    -> Epic 11 (Voucher System)
+#
+# Frontend features found:
+#   - auth/       -> Epic 1
+#   - basket/     -> Epic 4
+#   - customers/  -> Epic 2
+#   - dashboard/  -> Standalone feature
+#   - history/    -> Epic 9
+#   - inventory/  -> Epic 8
+#   - orders/     -> Epic 5, 6
+#   - products/   -> Epic 3, 10
+#   - reports/    -> Epic 7
+#   - vouchers/   -> Epic 11
+# ============================================================
+
+generated: 2026-05-15
+last_updated: 2026-05-15
+project: OMS-Web-v2
+project_key: NOKEY
+tracking_system: file-system
+story_location: {project-root}/_bmad-output/implementation-artifacts
+
+development_status:
+
+  # ============================================================================
+  # EPIC 1: User Authentication
+  # Users can securely log in and manage accounts.
+  # FRs covered: FR1, FR2, FR3
+  # Backend: security/, user/
+  # Frontend: auth/
+  # Status: DONE - All modules implemented with JWT, BCrypt, Spring Security
+  # ============================================================================
+
+  epic-1: done
+
+  1-1-user-login: done
+  1-2-jwt-session-management: done
+  1-3-user-account-management: done
+
+  epic-1-retrospective: optional
+
+  # ============================================================================
+  # EPIC 2: Customer Management
+  # Users can add, update, delete, search, and filter customers.
+  # FRs covered: FR4, FR5, FR6
+  # Backend: customer/
+  # Frontend: customers/
+  # Status: DONE - Full CRUD, search, filter, pagination implemented
+  # ============================================================================
+
+  epic-2: done
+
+  2-1-add-new-customer: done
+  2-2-update-customer: done
+  2-3-delete-customer: done
+  2-4-search-customers: done
+  2-5-filter-customers-by-type: done
+  2-6-view-customer-order-history: done
+
+  epic-2-retrospective: optional
+
+  # ============================================================================
+  # EPIC 3: Product Management
+  # Users can add, update, delete, search, filter products, and track stock.
+  # FRs covered: FR7, FR8, FR9
+  # Backend: product/
+  # Frontend: products/
+  # Status: DONE - Full CRUD, search, filter, stock tracking implemented
+  # ============================================================================
+
+  epic-3: done
+
+  3-1-add-new-product: done
+  3-2-update-product: done
+  3-3-delete-product: done
+  3-4-search-products: done
+  3-5-filter-products-by-stock-status: done
+  3-6-track-product-stock: done
+
+  epic-3-retrospective: optional
+
+  # ============================================================================
+  # EPIC 4: Basket System
+  # Users can add products to a basket before placing orders.
+  # FRs covered: FR14, FR15
+  # Backend: basket/
+  # Frontend: basket/
+  # Status: DONE - Add, remove, clear, persistence, voucher application
+  # ============================================================================
+
+  epic-4: done
+
+  4-1-add-product-to-basket: done
+  4-2-view-basket-contents: done
+  4-3-clear-basket: done
+  4-4-remove-item-from-basket: done
+  4-5-basket-persistence: done
+
+  epic-4-retrospective: optional
+
+  # ============================================================================
+  # EPIC 5: Order Creation
+  # Users can place orders for customers using selected products from basket.
+  # FRs covered: FR10
+  # Backend: order/ (OrderService, OrderController)
+  # Frontend: orders/
+  # Status: DONE - Create from basket, stock validation, totals calculation
+  # ============================================================================
+
+  epic-5: done
+
+  5-1-create-order-from-basket: done
+  5-2-order-confirmation: done
+
+  epic-5-retrospective: optional
+
+  # ============================================================================
+  # EPIC 6: Order Management
+  # Users can view and manage existing orders.
+  # FRs covered: FR11, FR12, FR13
+  # Backend: order/ (OrderService, OrderController)
+  # Frontend: orders/
+  # Status: DONE - View, search, filter, update line items, finalize
+  # ============================================================================
+
+  epic-6: done
+
+  6-1-view-orders: done
+  6-2-search-orders: done
+  6-3-filter-orders-by-date: done
+  6-4-view-order-details: done
+  6-5-update-order-line-items: done
+  6-6-finalize-order: done
+
+  epic-6-retrospective: optional
+
+  # ============================================================================
+  # EPIC 7: Reporting & Export
+  # Generate order reports, inventory reports, and sales reports with CSV export.
+  # FRs covered: FR7.1, FR7.2, FR13.1, FR13.2, FR13.3
+  # Backend: report/ (ReportController, ReportService)
+  # Frontend: reports/
+  # Status: DONE - Sales reports, order reports with filters and CSV export
+  # ============================================================================
+
+  epic-7: done
+
+  7-1-order-reports: done
+  7-2-inventory-reports: done
+  7-3-sales-reports: done
+  7-4-csv-export: done
+  7-5-date-range-filters: done
+  7-6-order-status-filters: done
+
+  epic-7-retrospective: optional
+
+  # ============================================================================
+  # EPIC 8: Inventory XLSX Import/Export
+  # Import inventory records from XLSX files with delta-based updates.
+  # Export inventory records to XLSX format.
+  # FRs covered: FR9.1, FR9.2, FR9.3
+  # Backend: inventory/ (InventoryController, InventoryService, XlsxParserService)
+  # Frontend: inventory/
+  # Status: DONE - Import, export, template download, InventoryRow snapshots
+  # ============================================================================
+
+  epic-8: done
+
+  8-1-xlsx-import: done
+  8-2-xlsx-export: done
+  8-3-inventory-record-list: done
+  8-4-xlsx-template-download: done
+  8-5-delta-quantity-updates: done
+
+  epic-8-retrospective: optional
+
+  # ============================================================================
+  # EPIC 9: History Tracking
+  # Record and display order status history and product stock history.
+  # FRs covered: FR11.1, FR11.2, FR11.3
+  # Backend: order/OrderStatusEvent, product/ProductStockEvent
+  # Frontend: history/
+  # Status: DONE - Order status events, product stock events, history endpoints
+  # ============================================================================
+
+  epic-9: done
+
+  9-1-customer-order-history-api: done
+  9-2-order-status-history: done
+  9-3-product-stock-history: done
+  9-4-stock-event-source-enum: done
+
+  epic-9-retrospective: optional
+
+  # ============================================================================
+  # EPIC 10: Product Type Classification & Variants
+  # Products have types (CONTACT_LENS/ACCESSORIES) with variants for powers.
+  # Support for attributes JSON map and metadata JSON map.
+  # FRs covered: FR12.1, FR12.2, FR12.3
+  # Backend: product/ProductType, product/ProductVariant, product/GDiaType
+  # Frontend: products/ (variant selection in forms)
+  # Status: DONE - Product types, variants, attributes, metadata, dia/gdia fields
+  # ============================================================================
+
+  epic-10: done
+
+  10-1-product-type-field: done
+  10-2-product-variants-for-contact-lens: done
+  10-3-attributes-json-map: done
+  10-4-metadata-json-map: done
+  10-5-dia-gdia-gdia-type-fields: done
+  10-6-basket-variant-selection: done
+
+  epic-10-retrospective: optional
+
+  # ============================================================================
+  # EPIC 11: Voucher System
+  # Create and manage vouchers (DISCOUNT/FREE_PRODUCT).
+  # Apply vouchers to basket items with deferred gift selection.
+  # Carry-through to orders with reversal on cancellation.
+  # FRs covered: FR8.1, FR8.2, FR8.3, FR8.4
+  # Backend: voucher/ (Voucher, VoucherApplication, VoucherService, VoucherController)
+  # Frontend: vouchers/
+  # Status: DONE - Full voucher lifecycle, per-item application, reversal logic
+  # ============================================================================
+
+  epic-11: done
+
+  11-1-voucher-crud: done
+  11-2-discount-vouchers: done
+  11-3-free-product-vouchers: done
+  11-4-voucher-application-in-basket: done
+  11-5-deferred-gift-selection: done
+  11-6-voucher-carry-through-to-orders: done
+  11-7-voucher-reversal-on-cancellation: done
+
+  epic-11-retrospective: optional
+
+  # ============================================================================
+  # EPIC 12: Multi-Language Support
+  # Support English and Vietnamese languages with i18n JSON files.
+  # FRs covered: FR10.1, FR10.2
+  # Backend: Not required (frontend-only feature)
+  # Frontend: i18n files in assets/i18n/
+  # Status: IMPLEMENTED - Language switching, localStorage persistence
+  # ============================================================================
+
+  epic-12: done
+
+  12-1-language-switching: done
+  12-2-translation-files: done
+  12-3-navbar-language-control: done
+
+  epic-12-retrospective: optional
+
+  # ============================================================================
+  # EPIC 13: Basket Customer Search Enhancement
+  # Phone-number autocomplete for customer selection in basket.
+  # Inline customer creation from basket.
+  # FRs covered: FR14.1, FR14.2
+  # Backend: customer/ (phone search endpoint)
+  # Frontend: basket/add-customer-dialog/
+  # Status: DONE - Autocomplete search, inline add customer modal
+  # ============================================================================
+
+  epic-13: done
+
+  13-1-phone-autocomplete-search: done
+  13-2-inline-add-customer: done
+
+  epic-13-retrospective: optional
+
+  # ============================================================================
+  # STANDALONE FEATURES
+  # These features are implemented but not tracked as formal epics.
+  # ============================================================================
+
+  # Dashboard Feature
+  # Frontend: dashboard/
+  # Status: IMPLEMENTED
+  dashboard-feature: done
+
+  # Common Utilities
+  # Backend: common/ (ApiError)
+  # Status: IMPLEMENTED
+  common-utilities: done
+
+  # Configuration
+  # Backend: config/
+  # Status: IMPLEMENTED
+  configuration: done
+
+# ============================================================================
+# SUMMARY
+# ============================================================================
+#
+# IMPLEMENTATION STATUS:
+# ======================
+# Total Epics: 13
+# Completed Epics: 13
+# In Progress: 0
+# Backlog: 0
+#
+# FEATURE COVERAGE FROM PRD:
+# ==========================
+# FR-1.x (User Management & Authentication): ✅ DONE
+# FR-2.x (Customer Management): ✅ DONE
+# FR-3.x (Product Management): ✅ DONE
+# FR-4.x (Order Management): ✅ DONE
+# FR-5.x (Basket Management): ✅ DONE
+# FR-6.x (Data Integrity & Validation): ✅ DONE (embedded in all modules)
+# FR-7.x (Reporting & Export): ✅ DONE (Epic 7)
+# FR-8.x (Voucher Management): ✅ DONE (Epic 11)
+# FR-9.x (Inventory XLSX Import/Export): ✅ DONE (Epic 8)
+# FR-10.x (Multi-Language Support): ✅ DONE (Epic 12)
+# FR-11.x (History Tracking): ✅ DONE (Epic 9)
+# FR-12.x (Product Type Classification & Variants): ✅ DONE (Epic 10)
+# FR-13.x (Reporting Enhancements): ✅ DONE (Epic 7)
+# FR-14.x (Basket Customer Search): ✅ DONE (Epic 13)
+#
+# BACKEND MODULES IMPLEMENTED:
+# ============================
+# ✅ basket/         - Basket management with voucher integration
+# ✅ common/         - API error handling
+# ✅ config/         - Spring configuration
+# ✅ customer/       - Customer CRUD with search/filter
+# ✅ inventory/      - XLSX import/export
+# ✅ order/          - Order creation, management, status events
+# ✅ product/        - Product CRUD, variants, stock events
+# ✅ report/         - Sales and order reports
+# ✅ security/       - JWT authentication, Spring Security
+# ✅ user/           - User management
+# ✅ voucher/        - Voucher system with application/reversal
+#
+# FRONTEND FEATURES IMPLEMENTED:
+# ==============================
+# ✅ auth/           - Login with JWT
+# ✅ basket/         - Basket UI with add-customer dialog
+# ✅ customers/      - Customer management UI
+# ✅ dashboard/      - Dashboard page
+# ✅ history/        - Order and stock history modals
+# ✅ inventory/      - Inventory import/export UI
+# ✅ orders/         - Order management UI
+# ✅ products/       - Product management with variants
+# ✅ reports/        - Sales and order reports UI
+# ✅ vouchers/       - Voucher management UI
+#
+# NOTES:
+# ======
+# - All planned features from the PRD have been implemented
+# - The original sprint plan (Epics 1-6) covered the core migration
+# - Epics 7-13 represent post-initial-release enhancements
+# - Property-based tests exist in multiple modules (*.pbt.spec.ts files)
+# - All epics marked as DONE based on codebase analysis
+#
+# NEXT STEPS:
+# ===========
+# 1. Run integration tests to verify all features work together
+# 2. Conduct retrospectives for each epic (optional)
+# 3. Update PRD if any gaps are discovered during testing
+# 4. Consider performance testing for large datasets
+# 5. Document any deviations from PRD requirements
