@@ -1,10 +1,10 @@
----
+﻿---
 stepsCompleted: ["step-01-validate-prerequisites", "step-02-design-epics", "step-03-create-stories", "step-04-implementation-complete"]
 inputDocuments: ["prd.md", "architecture.md"]
 implementationStatus: "COMPLETE"
-totalEpics: 13
+totalEpics: 14
 completedEpics: 13
-lastUpdated: "2026-05-15"
+lastUpdated: "2026-05-19"
 ---
 
 # OMS-Web-v2 - Epic Breakdown
@@ -96,6 +96,17 @@ FR38: Orders report tab SHALL provide multi-select status filter chips: Confirme
 FR39: Basket customer selection SHALL use a phone-number autocomplete search input instead of a dropdown, call GET /api/v1/customers?phone={term} with debouncing, display results in autocomplete dropdown.
 
 FR40: Basket SHALL provide an inline "Add Customer" modal accessible from the search input, automatically select new customer on successful creation.
+
+
+FR55: System SHALL add currentPoint (INT, DEFAULT 0) and lifetimePoint (INT, DEFAULT 0) fields to the Customer entity for tracking point balances.
+
+FR56: System SHALL earn points when an order transitions from DRAFT to CONFIRMED. Points earned = order.totalPrice. Both currentPoint and lifetimePoint increase. A PointTransaction (type=EARN) is created. Idempotency enforced via order.orderPointStatus (PENDING - System SHALL ensure lifetimePoint never decreases. Only currentPoint is reduced during point reversal or deduction.
+
+FR58: System SHALL reverse earned points when a confirmed order transitions to RETURNED. Points deducted from currentPoint only. PointTransaction (type=REVERSE) created. Original EARN marked REVERSED. Idempotency via orderPointStatus (EARNED - System SHALL allow administrators to manually adjust customer points (positive/negative) with required description. PointTransaction recorded. Negative balance prevented. Positive adjustments affect both currentPoint and lifetimePoint; negative adjustments affect currentPoint only.
+
+FR60: System SHALL provide paginated point transaction history per customer, sorted by most recent first, with type, amount, balance after, description, status, and timestamp.
+
+FR61: System SHALL use pessimistic locking (SELECT FOR UPDATE) on customer rows during point mutations, with @Retryable on CannotAcquireLockException (3 retries, 50ms backoff).
 
 ### NonFunctional Requirements
 
@@ -261,6 +272,12 @@ Support English and Vietnamese languages with i18n JSON files.
 Phone-number autocomplete for customer selection in basket. Inline customer creation from basket.
 **FRs covered:** FR39, FR40.
 **Status:** ✅ DONE
+
+
+### Epic 14: Loyalty Point System
+Customers earn points when orders are confirmed. Points reversed on returns with audit trail.
+**FRs covered:** FR55, FR56, FR57, FR58, FR59, FR60, FR61.
+
 
 <!-- Repeat for each epic in epics_list (N = 1, 2, 3...) -->
 
@@ -1136,3 +1153,97 @@ So that I don't have to navigate away to add a customer.
 **When** I click "Add Customer"
 **Then** an inline modal appears for creating a new customer
 **And** on successful creation, the new customer is automatically selected
+
+## Epic 14: Loyalty Point System
+
+Customers earn points when orders are confirmed. Points reversed on returns with audit trail.
+
+### Story 14.1: Customer Point Fields & Database Schema
+
+As a system,
+I want customer entities to have currentPoint and lifetimePoint fields,
+So that point balances can be tracked per customer.
+
+**Acceptance Criteria:**
+
+**Given** a customer exists in the system
+**When** I query their point summary
+**Then** I see currentPoint and lifetimePoint values (defaulting to 0)
+
+### Story 14.2: Earn Points on Order Confirmation
+
+As a customer,
+I want to earn points when my order is confirmed,
+So that I accumulate loyalty rewards.
+
+**Acceptance Criteria:**
+
+**Given** an order in DRAFT status
+**When** the order transitions to CONFIRMED
+**Then** points equal to order.totalPrice are earned
+**And** currentPoint is increased
+**And** lifetimePoint is increased
+**And** a PointTransaction (type=EARN) is recorded
+
+**Given** an order was already confirmed (CONFIRMED)
+**When** confirmation is attempted again
+**Then** points are NOT earned again (idempotent)
+
+### Story 14.3: Reverse Points on Order Return
+
+As a system,
+I want points to be reversed when an order is returned,
+So that customers don't keep points for returned purchases.
+
+**Acceptance Criteria:**
+
+**Given** an order with EARNED points
+**When** the order transitions to RETURNED
+**Then** earned points are deducted from currentPoint
+**And** lifetimePoint remains unchanged
+**And** a PointTransaction (type=REVERSE) is recorded
+**And** the original EARN transaction is marked REVERSED
+
+**Given** points were already reversed for an order
+**When** reversal is attempted again
+**Then** no duplicate reversal occurs (idempotent)
+
+### Story 14.4: Point Transaction History
+
+As a user,
+I want to view a customer's point transaction history,
+So that I can audit all point changes.
+
+**Acceptance Criteria:**
+
+**Given** a customer has point transactions
+**When** I query their transaction history
+**Then** I see all transactions with type, amount, description, and timestamp
+**And** results are paginated and sorted by most recent first
+
+### Story 14.5: Manual Point Adjustment
+
+As an administrator,
+I want to manually adjust a customer's points,
+So that I can correct errors or grant bonus points.
+
+**Acceptance Criteria:**
+
+**Given** an administrator requests a point adjustment
+**When** I submit a positive or negative amount with a description
+**Then** the customer's point balance is updated
+**And** an audit trail PointTransaction is recorded
+**And** negative balance is prevented
+
+### Story 14.6: Concurrency Protection for Point Updates
+
+As a system,
+I want pessimistic locking on customer point updates,
+So that concurrent operations don't corrupt balances.
+
+**Acceptance Criteria:**
+
+**Given** multiple concurrent point operations on the same customer
+**When** operations execute simultaneously
+**Then** point balances remain consistent
+**And** lock contention is handled with retry

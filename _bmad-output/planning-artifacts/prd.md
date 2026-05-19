@@ -1,4 +1,4 @@
----
+﻿---
 stepsCompleted: ["step-01-init", "step-02-vision-goals", "step-03-personas", "step-04-functional-requirements", "step-05-non-functional-requirements", "step-06-success-metrics", "step-07-constraints", "step-08-implementation-complete"]
 inputDocuments: ["docs/project-overview.md", "docs/architecture.md", "docs/data-models.md", "_bmad-output/project-context.md"]
 workflowType: 'prd'
@@ -370,6 +370,50 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 **FR-14.2: Inline Customer Creation**
 - Basket SHALL provide an inline "Add Customer" modal accessible from the search input
 - On successful creation, the new customer SHALL be automatically selected in the basket
+
+
+### 3.15 Loyalty Point System
+
+**FR-15.1: Customer Point Fields**
+- System SHALL add currentPoint (INT, DEFAULT 0) and lifetimePoint (INT, DEFAULT 0) fields to the Customer entity for tracking point balances
+
+**FR-15.2: Point Earning on Order Confirmation**
+- System SHALL earn points when an order transitions from DRAFT to CONFIRMED
+- Points earned SHALL equal order.totalPrice
+- Both currentPoint and lifetimePoint SHALL increase by the earned amount
+- A PointTransaction record (type=EARN, status=SUCCESS) SHALL be created
+- Idempotency SHALL be enforced via order.orderPointStatus (PENDING -> EARNED)
+- Duplicate CONFIRMED attempts SHALL NOT double-earn points
+
+**FR-15.3: Lifetime Point Immutability**
+- System SHALL ensure lifetimePoint never decreases
+- Only currentPoint SHALL be reduced during point reversal or admin deduction
+
+**FR-15.4: Point Reversal on Order Return**
+- System SHALL reverse earned points when a confirmed order transitions to RETURNED
+- Earned points SHALL be deducted from currentPoint only (lifetimePoint unchanged)
+- A PointTransaction record (type=REVERSE, status=SUCCESS) SHALL be created
+- The original EARN transaction SHALL be marked REVERSED for audit integrity
+- Idempotency SHALL be enforced via order.orderPointStatus (EARNED -> REVERSED)
+- Duplicate RETURNED attempts SHALL NOT double-deduct points
+
+**FR-15.5: Manual Point Adjustment**
+- System SHALL allow administrators to manually adjust customer points (positive or negative)
+- A description SHALL be required for each adjustment
+- A PointTransaction record (type=ADJUST or DEDUCT) SHALL be created with createdBy field
+- Negative currentPoint balance SHALL be prevented
+- Positive adjustments SHALL affect both currentPoint and lifetimePoint
+- Negative adjustments SHALL affect currentPoint only
+
+**FR-15.6: Point Transaction History**
+- System SHALL provide paginated point transaction history per customer
+- Results SHALL be sorted by most recent first
+- Each transaction SHALL include type, pointChange, balanceAfter, description, status, and createdAt
+
+**FR-15.7: Concurrency Protection**
+- System SHALL use pessimistic locking (SELECT ... FOR UPDATE) on customer rows during point mutations
+- System SHALL retry on CannotAcquireLockException (3 retries, 50ms backoff)
+- System SHALL serialize concurrent point operations to prevent race conditions
 
 ---
 

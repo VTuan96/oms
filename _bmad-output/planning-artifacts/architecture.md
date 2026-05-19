@@ -1,4 +1,4 @@
----
+﻿---
 stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8]
 inputDocuments: ['_bmad-output/planning-artifacts/prd.md', '_bmad-output/project-context.md', 'docs/architecture.md', 'docs/data-models.md', 'docs/project-overview.md']
 workflowType: 'architecture'
@@ -580,6 +580,22 @@ All entity primary keys were migrated from `Integer`/`Long` to `String` UUID (Fl
   `INVENTORY_IMPORT`, `INVENTORY_EXPORT`, `ORDER_DEDUCTION`, `ORDER_CANCELLATION`, `VOUCHER_DEDUCTION`, `VOUCHER_REVERSAL`
 - Customer order history is served from the existing order data via `GET /api/customers/{id}/orders`
 - All three history views have corresponding frontend modals
+
+
+### Loyalty Point System
+
+- Customer entity extended with currentPoint (usable balance) and lifetimePoint (total ever earned, immutable) fields â€” both INT with DEFAULT 0
+- Order entity extended with orderPointStatus enum (PENDING, EARNED, REVERSED) for idempotency control
+- PointTransaction entity follows the established event/audit pattern:
+  - UUID PK, loose FK references (customerId, orderId)
+  - Fields: type (EARN/DEDUCT/ADJUST/REVERSE), pointChange (int), balanceAfter (int), description, status (SUCCESS/FAILED/REVERSED), createdAt, createdBy
+- LoyaltyService manages all point operations with @Transactional and @Retryable on pessimistic lock contention
+- Points earned on CONFIRMED (order.totalPrice points), reversed on RETURNED (lifetimePoint unchanged)
+- Manual admin adjustments supported via dedicated endpoint with required reason/description
+- Concurrency: CustomerRepository.findByIdForUpdate() uses @Lock(PESSIMISTIC_WRITE) with @Retryable(retryFor = CannotAcquireLockException.class, maxAttempts = 3, backoff = 50ms)
+- State machine: PENDING -> EARNED (on CONFIRMED) -> REVERSED (on RETURNED)
+- New Flyway migration V28 adds columns to customer and order tables, creates point_transaction table
+- Frontend: points display on customer detail, paginated transaction history, admin adjustment form
 
 ### Production Deployment
 

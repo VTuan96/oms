@@ -397,3 +397,22 @@ development_status:
 # 3. Update PRD if any gaps are discovered during testing
 # 4. Consider performance testing for large datasets
 # 5. Document any deviations from PRD requirements
+
+  # ============================================================================
+  # EPIC 14: Loyalty Point System
+  # Customers earn points on order confirmation. Points reversed on returns.
+  # Admin manual adjustments with full audit trail.
+  # FRs covered: FR55, FR56, FR57, FR58, FR59, FR60, FR61
+  # Backend: loyalty/
+  # ============================================================================
+
+  epic-14: backlog
+
+  14-1-customer-point-fields-db: backlog
+  14-2-earn-points-on-confirmation: backlog
+  14-3-reverse-points-on-return: backlog
+  14-4-point-transaction-history: backlog
+  14-5-manual-point-adjustment: backlog
+  14-6-concurrency-protection: backlog
+
+  epic-14-retrospective: optional
