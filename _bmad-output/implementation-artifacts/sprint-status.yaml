@@ -56,6 +56,7 @@ project: OMS-Web-v2
 project_key: NOKEY
 tracking_system: file-system
 story_location: {project-root}/_bmad-output/implementation-artifacts
+current_epic: 14
 
 development_status:
 
@@ -406,13 +407,13 @@ development_status:
   # Backend: loyalty/
   # ============================================================================
 
-  epic-14: backlog
+  epic-14: in-progress
 
-  14-1-customer-point-fields-db: backlog
-  14-2-earn-points-on-confirmation: backlog
-  14-3-reverse-points-on-return: backlog
-  14-4-point-transaction-history: backlog
-  14-5-manual-point-adjustment: backlog
-  14-6-concurrency-protection: backlog
+  14-1-customer-point-fields-db: ready-for-dev
+  14-2-earn-points-on-confirmation: ready-for-dev
+  14-3-reverse-points-on-return: ready-for-dev
+  14-4-point-transaction-history: ready-for-dev
+  14-5-manual-point-adjustment: ready-for-dev
+  14-6-concurrency-protection: ready-for-dev
 
   epic-14-retrospective: optional
