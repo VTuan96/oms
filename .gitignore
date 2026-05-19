@@ -36,3 +36,8 @@ replay_pid*
 /frontend/angular/.angular/cache
 /swing/.idea
 /frontend/angular/dist
+/.kiro
+/.agents
+/.github
+/.commandcode
+/.vscode

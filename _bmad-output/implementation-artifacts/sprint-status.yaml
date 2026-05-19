@@ -2,7 +2,7 @@
 # ============================================================
 # REGENERATED FROM CODEBASE ANALYSIS
 # Generated: 2026-05-15
-# Last Updated: 2026-05-15
+# Last Updated: 2026-05-19
 # Project: OMS-Web-v2 (Order Management System Web Migration)
 # Tracking System: file-system
 # Story Location: {project-root}/_bmad-output/implementation-artifacts
@@ -51,7 +51,7 @@
 # ============================================================
 
 generated: 2026-05-15
-last_updated: 2026-05-15
+last_updated: 2026-05-19
 project: OMS-Web-v2
 project_key: NOKEY
 tracking_system: file-system
@@ -336,7 +336,7 @@ development_status:
 # Total Epics: 13
 # Completed Epics: 13
 # In Progress: 0
-# Backlog: 0
+# Backlog: 52
 #
 # FEATURE COVERAGE FROM PRD:
 # ==========================
