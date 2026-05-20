@@ -4,16 +4,21 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
+import { DecimalPipe } from '@angular/common';
 
 import { CustomerService } from '../customer.service';
 import { Customer } from '../customer.model';
 import { ToastService } from '../../../core/services/toast.service';
 import { TranslationService } from '../../../core/services/translation.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { HistoryModalComponent, HistoryModalConfig } from '../../../shared/components/history-modal/history-modal.component';
 import { HistoryService } from '../../history/history.service';
+import { TransactionHistoryComponent } from '../../loyalty/transaction-history/transaction-history.component';
+import { AdjustPointsDialogComponent } from '../../loyalty/adjust-points-dialog/adjust-points-dialog.component';
+import { LoyaltyService } from '../../loyalty/loyalty.service';
 
 @Component({
   selector: 'app-customer-detail',
@@ -24,7 +29,9 @@ import { HistoryService } from '../../history/history.service';
     MatCardModule,
     MatIconModule,
     LoadingSpinnerComponent,
+    DecimalPipe,
     TranslatePipe,
+    TransactionHistoryComponent,
   ],
   templateUrl: './customer-detail.component.html',
   styleUrl: './customer-detail.component.scss',
@@ -41,6 +48,8 @@ export class CustomerDetailComponent implements OnInit {
     private toastService: ToastService,
     private t: TranslationService,
     private historyService: HistoryService,
+    private authService: AuthService,
+    private loyaltyService: LoyaltyService,
   ) {}
 
   ngOnInit(): void {
@@ -57,6 +66,11 @@ export class CustomerDetailComponent implements OnInit {
         },
       });
     }
+  }
+
+  get isAdmin(): boolean {
+    const user = this.authService.currentUser();
+    return user?.role === 'ADMIN';
   }
 
   goBack(): void {
@@ -112,5 +126,37 @@ export class CustomerDetailComponent implements OnInit {
     };
 
     this.dialog.open(HistoryModalComponent, { data: config, width: '800px' });
+  }
+
+  openAdjustPointsDialog(): void {
+    const customerId = this.route.snapshot.paramMap.get('id');
+    if (!customerId) return;
+
+    const dialogRef = this.dialog.open(AdjustPointsDialogComponent, {
+      width: '400px',
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loyaltyService.adjustPoints(customerId, result).subscribe({
+          next: () => {
+            this.toastService.showSuccess('Points adjusted successfully');
+            this.refreshCustomer();
+          },
+          error: (err) => {
+            const msg = err?.error?.message || 'Failed to adjust points';
+            this.toastService.showError(msg);
+          },
+        });
+      }
+    });
+  }
+
+  private refreshCustomer(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) return;
+    this.customerService.getById(id).subscribe({
+      next: (response) => this.customer.set(response.data),
+    });
   }
 }

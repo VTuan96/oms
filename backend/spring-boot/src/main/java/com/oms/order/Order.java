@@ -38,6 +38,10 @@ public class Order {
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "order_point_status", length = 20)
+    private OrderPointStatus orderPointStatus;
+
     @Column(name = "customer_id", length = 36, nullable = false)
     private String customerId;
 }

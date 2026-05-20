@@ -27,8 +27,29 @@
           <span class="field-label">{{ 'customers.detail.label_address' | translate }}:</span>
           <span>{{ customer()!.address }}</span>
         </div>
+
+        <div class="points-section">
+          <div class="points-row">
+            <div class="points-box">
+              <div class="points-value">{{ customer()!.currentPoint | number }}</div>
+              <div class="points-label">Current Points</div>
+            </div>
+            <div class="points-box">
+              <div class="points-value">{{ customer()!.lifetimePoint | number }}</div>
+              <div class="points-label">Lifetime Points</div>
+            </div>
+          </div>
+        </div>
+
+        <app-transaction-history [customerId]="customer()!.id" />
       </mat-card-content>
       <mat-card-actions align="end">
+        @if (isAdmin) {
+          <button mat-raised-button color="accent" (click)="openAdjustPointsDialog()">
+            <mat-icon>stars</mat-icon>
+            Adjust Points
+          </button>
+        }
         <button mat-stroked-button color="primary" (click)="viewOrderHistory()">
           <mat-icon>history</mat-icon>
           {{ 'common.buttons.view_order_history' | translate }}

@@ -3,6 +3,7 @@ package com.oms.order;
 import com.oms.common.PagedResponse;
 import com.oms.customer.Customer;
 import com.oms.customer.CustomerRepository;
+import com.oms.loyalty.LoyaltyService;
 import com.oms.order.dto.CartItemResponse;
 import com.oms.order.dto.CreateOrderRequest;
 import com.oms.order.dto.OrderDetailResponse;
@@ -50,6 +51,7 @@ public class OrderService {
     private final VoucherApplicationRepository voucherApplicationRepository;
     private final OrderStatusEventRepository orderStatusEventRepository;
     private final ProductStockEventRepository productStockEventRepository;
+    private final LoyaltyService loyaltyService;
 
     public OrderService(OrderRepository orderRepository,
                         CartRepository cartRepository,
@@ -60,7 +62,8 @@ public class OrderService {
                         @Lazy VoucherService voucherService,
                         VoucherApplicationRepository voucherApplicationRepository,
                         OrderStatusEventRepository orderStatusEventRepository,
-                        ProductStockEventRepository productStockEventRepository) {
+                        ProductStockEventRepository productStockEventRepository,
+                        LoyaltyService loyaltyService) {
         this.orderRepository = orderRepository;
         this.cartRepository = cartRepository;
         this.customerRepository = customerRepository;
@@ -71,6 +74,7 @@ public class OrderService {
         this.voucherApplicationRepository = voucherApplicationRepository;
         this.orderStatusEventRepository = orderStatusEventRepository;
         this.productStockEventRepository = productStockEventRepository;
+        this.loyaltyService = loyaltyService;
     }
 
     @Retryable(retryFor = CannotAcquireLockException.class, maxAttempts = 3, backoff = @Backoff(delay = 50))
@@ -124,6 +128,7 @@ public class OrderService {
         order.setStatus(OrderStatus.DRAFT);
         order.setTotalPrice(totalPrice);
         order.setTotalQuantity(totalQuantity);
+        order.setOrderPointStatus(OrderPointStatus.PENDING);
         order = orderRepository.save(order);
 
         // Task 5.1 — record initial DRAFT status event
@@ -267,12 +272,15 @@ public class OrderService {
         // Task 5.2 — record status transition event
         orderStatusEventRepository.save(new OrderStatusEvent(order.getId(), fromStatus, newStatus, reason));
 
-        if (newStatus == OrderStatus.CANCELLED) {
+        if (newStatus == OrderStatus.CONFIRMED) {
+            loyaltyService.earnPoints(order);
+        } else if (newStatus == OrderStatus.CANCELLED) {
             restoreStockOnCancellation(order);
             voucherService.reverseApplicationsForOrder(order);
         } else if (newStatus == OrderStatus.RETURNED) {
             restoreStockOnCancellation(order);
             voucherService.reverseApplicationsForOrder(order);
+            loyaltyService.reversePoints(order);
         }
 
         return toResponse(order, null);

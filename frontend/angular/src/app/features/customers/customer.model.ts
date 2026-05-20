@@ -7,6 +7,8 @@ export interface Customer {
   phone: string;
   address: string;
   type: CustomerType;
+  currentPoint: number;
+  lifetimePoint: number;
 }
 
 export interface PagedResponse<T> {

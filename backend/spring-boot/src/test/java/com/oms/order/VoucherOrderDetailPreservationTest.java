@@ -294,11 +294,12 @@ class VoucherOrderDetailPreservationTest {
 
         com.oms.order.OrderStatusEventRepository mockStatusEventRepo = org.mockito.Mockito.mock(com.oms.order.OrderStatusEventRepository.class);
         com.oms.product.ProductStockEventRepository mockStockEventRepo = org.mockito.Mockito.mock(com.oms.product.ProductStockEventRepository.class);
+        com.oms.loyalty.LoyaltyService mockLoyaltyService = org.mockito.Mockito.mock(com.oms.loyalty.LoyaltyService.class);
 
         OrderService standaloneService = new OrderService(
                 mockOrderRepo, mockCartRepo, mockCustomerRepo, mockProductRepo,
                 mockVariantRepo, mockProductService, mockVoucherService, mockVaRepo,
-                mockStatusEventRepo, mockStockEventRepo);
+                mockStatusEventRepo, mockStockEventRepo, mockLoyaltyService);
 
         // Build a minimal Cart with null voucherApplicationId
         Product product = new Product();

@@ -30,4 +30,10 @@ public class Customer {
 
     @Enumerated(EnumType.STRING)
     private CustomerType type;
+
+    @Column(name = "current_point")
+    private int currentPoint;
+
+    @Column(name = "lifetime_point")
+    private int lifetimePoint;
 }

@@ -14,4 +14,6 @@ public class CustomerResponse {
     private String phone;
     private String address;
     private String type;
+    private int currentPoint;
+    private int lifetimePoint;
 }

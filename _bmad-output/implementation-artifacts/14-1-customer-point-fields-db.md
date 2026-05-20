@@ -1,6 +1,6 @@
 # Story 14.1: Customer Point Fields & Database Schema
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -24,27 +24,27 @@ so that point balances can be tracked per customer.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create Flyway migration V28 (AC: #2, #3, #4)
-  - [ ] 1.1 Add `current_point INT DEFAULT 0` to `customer` table
-  - [ ] 1.2 Add `lifetime_point INT DEFAULT 0` to `customer` table
-  - [ ] 1.3 Add `order_point_status VARCHAR(20) NULL` to `order` table
-  - [ ] 1.4 Create `point_transaction` table with columns: `id CHAR(36) PK`, `customer_id CHAR(36) NOT NULL`, `order_id CHAR(36) NULL`, `type VARCHAR(20) NOT NULL`, `point_change INT NOT NULL`, `balance_after INT NOT NULL`, `description VARCHAR(500) NULL`, `status VARCHAR(20) NOT NULL DEFAULT 'SUCCESS'`, `created_at TIMESTAMP NOT NULL`, `created_by VARCHAR(100) NULL`
-- [ ] Task 2: Update `Customer.java` entity (AC: #5)
-  - [ ] 2.1 Add `private int currentPoint = 0;` field
-  - [ ] 2.2 Add `private int lifetimePoint = 0;` field
-- [ ] Task 3: Update `Order.java` entity (AC: #6)
-  - [ ] 3.1 Add `@Enumerated(EnumType.STRING) private OrderPointStatus orderPointStatus;` field
-  - [ ] 3.2 Create `OrderPointStatus` enum: `PENDING`, `EARNED`, `REVERSED`
-- [ ] Task 4: Create loyalty domain package (AC: #7, #8, #9)
-  - [ ] 4.1 Create `com.oms.loyalty` package
-  - [ ] 4.2 Create `PointTransactionType` enum: `EARN`, `DEDUCT`, `ADJUST`, `REVERSE`
-  - [ ] 4.3 Create `PointTransactionStatus` enum: `SUCCESS`, `FAILED`, `REVERSED`
-  - [ ] 4.4 Create `PointTransaction.java` entity (UUID PK, loose FK references, `createdAt`, all fields per schema)
-- [ ] Task 5: Update API response (AC: #10)
-  - [ ] 5.1 Update `CustomerResponse` DTO to include `currentPoint` and `lifetimePoint`
-  - [ ] 5.2 Update response mapping in `CustomerService`
-- [ ] Task 6: Update frontend model (AC: #11)
-  - [ ] 6.1 Add `currentPoint: number;` and `lifetimePoint: number;` to `customer.model.ts`
+- [x] Task 1: Create Flyway migration V28 (AC: #2, #3, #4)
+  - [x] 1.1 Add `current_point INT DEFAULT 0` to `customer` table
+  - [x] 1.2 Add `lifetime_point INT DEFAULT 0` to `customer` table
+  - [x] 1.3 Add `order_point_status VARCHAR(20) NULL` to `order` table
+  - [x] 1.4 Create `point_transaction` table with columns: `id CHAR(36) PK`, `customer_id CHAR(36) NOT NULL`, `order_id CHAR(36) NULL`, `type VARCHAR(20) NOT NULL`, `point_change INT NOT NULL`, `balance_after INT NOT NULL`, `description VARCHAR(500) NULL`, `status VARCHAR(20) NOT NULL DEFAULT 'SUCCESS'`, `created_at TIMESTAMP NOT NULL`, `created_by VARCHAR(100) NULL`
+- [x] Task 2: Update `Customer.java` entity (AC: #5)
+  - [x] 2.1 Add `private int currentPoint = 0;` field
+  - [x] 2.2 Add `private int lifetimePoint = 0;` field
+- [x] Task 3: Update `Order.java` entity (AC: #6)
+  - [x] 3.1 Add `@Enumerated(EnumType.STRING) private OrderPointStatus orderPointStatus;` field
+  - [x] 3.2 Create `OrderPointStatus` enum: `PENDING`, `EARNED`, `REVERSED`
+- [x] Task 4: Create loyalty domain package (AC: #7, #8, #9)
+  - [x] 4.1 Create `com.oms.loyalty` package
+  - [x] 4.2 Create `PointTransactionType` enum: `EARN`, `DEDUCT`, `ADJUST`, `REVERSE`
+  - [x] 4.3 Create `PointTransactionStatus` enum: `SUCCESS`, `FAILED`, `REVERSED`
+  - [x] 4.4 Create `PointTransaction.java` entity (UUID PK, loose FK references, `createdAt`, all fields per schema)
+- [x] Task 5: Update API response (AC: #10)
+  - [x] 5.1 Update `CustomerResponse` DTO to include `currentPoint` and `lifetimePoint`
+  - [x] 5.2 Update response mapping in `CustomerService`
+- [x] Task 6: Update frontend model (AC: #11)
+  - [x] 6.1 Add `currentPoint: number;` and `lifetimePoint: number;` to `customer.model.ts`
 
 ## Dev Notes
 
@@ -107,10 +107,23 @@ CREATE TABLE point_transaction (
 
 ### Agent Model Used
 
-{{agent_model_name_version}}
+Claude (CommandCodeBot)
 
 ### Debug Log References
 
 ### Completion Notes List
 
+All 6 tasks completed. Schema: V28 migration adds `current_point`/`lifetime_point` to customer, `order_point_status` to order, and creates `point_transaction` table. Backend entities updated (Customer, Order) with new fields. New `com.oms.loyalty` package with `PointTransaction`, `PointTransactionType`, `PointTransactionStatus`. `CustomerResponse` DTO and `CustomerService.toResponse()` updated. Frontend `Customer` model extended. Compilation passes (both backend + frontend). All pre-existing tests pass (200/202 — 2 pre-existing failures in AdminOrderRepairService unrelated to this change).
+
 ### File List
+
+- `backend/spring-boot/src/main/resources/db/migration/V28__add_loyalty_point_schema.sql` (NEW)
+- `backend/spring-boot/src/main/java/com/oms/customer/Customer.java` (MODIFIED — added currentPoint, lifetimePoint)
+- `backend/spring-boot/src/main/java/com/oms/customer/dto/CustomerResponse.java` (MODIFIED — added currentPoint, lifetimePoint)
+- `backend/spring-boot/src/main/java/com/oms/customer/CustomerService.java` (MODIFIED — updated toResponse())
+- `backend/spring-boot/src/main/java/com/oms/order/Order.java` (MODIFIED — added orderPointStatus)
+- `backend/spring-boot/src/main/java/com/oms/order/OrderPointStatus.java` (NEW)
+- `backend/spring-boot/src/main/java/com/oms/loyalty/PointTransaction.java` (NEW)
+- `backend/spring-boot/src/main/java/com/oms/loyalty/PointTransactionType.java` (NEW)
+- `backend/spring-boot/src/main/java/com/oms/loyalty/PointTransactionStatus.java` (NEW)
+- `frontend/angular/src/app/features/customers/customer.model.ts` (MODIFIED — added currentPoint, lifetimePoint)

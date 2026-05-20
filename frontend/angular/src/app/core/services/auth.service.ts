@@ -7,6 +7,7 @@ export interface CurrentUser {
   id: number;
   name: string;
   mail: string;
+  role: string;
 }
 
 const ACCESS_TOKEN_KEY = 'oms_token';

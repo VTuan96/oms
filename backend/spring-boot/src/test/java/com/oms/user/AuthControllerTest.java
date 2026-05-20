@@ -44,7 +44,7 @@ class AuthControllerTest {
     @Test
     void refresh_validToken_returnsNewToken() {
         setUpSecurityContext();
-        LoginResponse.UserDto userDto = new LoginResponse.UserDto("11111111-1111-1111-1111-111111111111", "Admin", "admin@oms.com");
+        LoginResponse.UserDto userDto = new LoginResponse.UserDto("11111111-1111-1111-1111-111111111111", "Admin", "admin@oms.com", "ADMIN");
         LoginResponse loginResponse = new LoginResponse("new-jwt-token", userDto);
         when(userService.refreshToken("admin@oms.com")).thenReturn(loginResponse);
 

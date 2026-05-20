@@ -52,6 +52,12 @@ class OrderStatusTest {
     @Mock
     private OrderStatusEventRepository orderStatusEventRepository;
 
+    @Mock
+    private com.oms.product.ProductStockEventRepository productStockEventRepository;
+
+    @Mock
+    private com.oms.loyalty.LoyaltyService loyaltyService;
+
     @InjectMocks
     private OrderService orderService;
 
@@ -72,6 +78,7 @@ class OrderStatusTest {
     @Test
     void updateStatus_draftToConfirmed_valid() {
         order.setStatus(OrderStatus.DRAFT);
+        order.setOrderPointStatus(OrderPointStatus.PENDING);
         when(orderRepository.findById("11111111-1111-1111-1111-111111111111")).thenReturn(Optional.of(order));
         when(orderRepository.save(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
 
@@ -95,6 +102,7 @@ class OrderStatusTest {
     @Test
     void updateStatus_confirmedToReturned_valid() {
         order.setStatus(OrderStatus.CONFIRMED);
+        order.setOrderPointStatus(OrderPointStatus.EARNED);
         when(orderRepository.findById("11111111-1111-1111-1111-111111111111")).thenReturn(Optional.of(order));
         when(orderRepository.save(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
         when(cartRepository.findByOrderId(any())).thenReturn(java.util.List.of());

@@ -35,7 +35,7 @@ public class UserService {
         }
 
         String token = jwtUtil.generateToken(user.getMail());
-        LoginResponse.UserDto userDto = new LoginResponse.UserDto(user.getId(), user.getName(), user.getMail());
+        LoginResponse.UserDto userDto = new LoginResponse.UserDto(user.getId(), user.getName(), user.getMail(), user.getRole());
         return new LoginResponse(token, userDto);
     }
 
@@ -44,7 +44,7 @@ public class UserService {
                 .orElseThrow(() -> new BadCredentialsException("User not found"));
 
         String token = jwtUtil.generateToken(user.getMail());
-        LoginResponse.UserDto userDto = new LoginResponse.UserDto(user.getId(), user.getName(), user.getMail());
+        LoginResponse.UserDto userDto = new LoginResponse.UserDto(user.getId(), user.getName(), user.getMail(), user.getRole());
         return new LoginResponse(token, userDto);
     }
 

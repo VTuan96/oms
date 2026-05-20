@@ -75,7 +75,9 @@ public class CustomerService {
                 customer.getMail(),
                 customer.getPhone(),
                 customer.getAddress(),
-                customer.getType() != null ? customer.getType().name() : null
+                customer.getType() != null ? customer.getType().name() : null,
+                customer.getCurrentPoint(),
+                customer.getLifetimePoint()
         );
     }
 
