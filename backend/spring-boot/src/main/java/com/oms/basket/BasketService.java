@@ -8,6 +8,7 @@ import com.oms.customer.CustomerRepository;
 import com.oms.order.Cart;
 import com.oms.order.CartRepository;
 import com.oms.order.Order;
+import com.oms.order.OrderPointStatus;
 import com.oms.order.OrderRepository;
 import com.oms.order.OrderService;
 import com.oms.order.OrderStatus;
@@ -168,6 +169,7 @@ public class BasketService {
         order.setStatus(OrderStatus.DRAFT);
         order.setTotalPrice(totalPrice);
         order.setTotalQuantity(totalQuantity);
+        order.setOrderPointStatus(OrderPointStatus.PENDING);
         order = orderRepository.save(order);
 
         // Record initial DRAFT status event
@@ -185,7 +187,7 @@ public class BasketService {
             cart.setCreatedAt(LocalDateTime.now());
             cart = cartRepository.save(cart);
 
-            // Deduct stock on order creation (complimentary free-gift items are skipped — stock was already deducted at voucher application time)
+            // Deduct stock on order creation (complimentary free-gift items are skipped â€” stock was already deducted at voucher application time)
             if (!isFreeGift(basket)) {
                 if (basket.getVariantId() != null) {
                     orderService.decrementVariantQuantity(basket.getVariantId(), basket.getQuantity());
@@ -193,7 +195,7 @@ public class BasketService {
                             basket.getProductId(), basket.getVariantId(), -basket.getQuantity(),
                             StockEventSource.ORDER_DEDUCTION, order.getId()));
                 } else {
-                    // ACCESSORIES — deduct totalQuantity directly
+                    // ACCESSORIES â€” deduct totalQuantity directly
                     Product product = productRepository.findById(basket.getProductId())
                             .orElseThrow(() -> new EntityNotFoundException("Product not found: " + basket.getProductId()));
                     if (product.getTotalQuantity() < basket.getQuantity()) {
@@ -248,7 +250,7 @@ public class BasketService {
         if (basket.getVoucherApplicationId() == null) return true; // legacy free gift
         java.util.Optional<VoucherApplication> va = voucherApplicationRepository.findById(basket.getVoucherApplicationId());
         if (va.isEmpty()) return true; // defensive: treat as gift if record missing
-        return va.get().getVoucherType() != VoucherType.DISCOUNT; // FREE_PRODUCT → true; DISCOUNT → false
+        return va.get().getVoucherType() != VoucherType.DISCOUNT; // FREE_PRODUCT â†’ true; DISCOUNT â†’ false
     }
 
     public BasketItemResponse toResponse(Basket basket, Product product) {
