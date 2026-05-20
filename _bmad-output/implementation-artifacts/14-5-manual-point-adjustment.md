@@ -1,6 +1,6 @@
 # Story 14.5: Manual Point Adjustment
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

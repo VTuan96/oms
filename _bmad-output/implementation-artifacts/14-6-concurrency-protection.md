@@ -1,6 +1,6 @@
 # Story 14.6: Concurrency Protection for Point Updates
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

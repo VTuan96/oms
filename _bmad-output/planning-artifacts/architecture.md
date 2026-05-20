@@ -1,4 +1,4 @@
-﻿---
+---
 stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8]
 inputDocuments: ['_bmad-output/planning-artifacts/prd.md', '_bmad-output/project-context.md', 'docs/architecture.md', 'docs/data-models.md', 'docs/project-overview.md']
 workflowType: 'architecture'
@@ -9,8 +9,8 @@ lastStep: 8
 status: 'implemented'
 completedAt: 'May 2026'
 implementationStatus: 'COMPLETE'
-totalEpics: 13
-completedEpics: 13
+totalEpics: 14
+completedEpics: 14
 ---
 
 # Architecture Decision Document — Order Management System Web Migration

@@ -1,6 +1,6 @@
 # Story 14.2: Earn Points on Order Confirmation
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

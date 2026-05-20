@@ -3,8 +3,8 @@ stepsCompleted: ["step-01-validate-prerequisites", "step-02-design-epics", "step
 inputDocuments: ["prd.md", "architecture.md"]
 implementationStatus: "COMPLETE"
 totalEpics: 14
-completedEpics: 13
-lastUpdated: "2026-05-19"
+completedEpics: 14
+lastUpdated: "2026-05-20"
 ---
 
 # OMS-Web-v2 - Epic Breakdown
@@ -67,7 +67,7 @@ FR24: System SHALL carry voucher applications through to the created order and m
 
 FR25: System SHALL support importing inventory records from XLSX files using delta-based quantity updates, read product metadata from fixed columns: col 2=product_code, col 3=product_name, col 6=type, col 7=price, col 10=cost_price, create or update products and variants as needed, snapshot each import row as an InventoryRow (price, cost_price, type at import time).
 
-FR26: System SHALL support exporting inventory records to XLSX with column layout: col 2=product_code, col 4=power, col 5=quantity, col 6=type, subtract stock on export (export deduction), calculate total_value as sum of column 11 × 1000.
+FR26: System SHALL support exporting inventory records to XLSX with column layout: col 2=product_code, col 4=power, col 5=quantity, col 6=type, subtract stock on export (export deduction), calculate total_value as sum of column 11 Ã— 1000.
 
 FR27: System SHALL list inventory records with detail view, provide a downloadable XLSX template, default type=IMPORT and date=today when not provided, accept an optional date (LocalDateTime, defaults to now) in CreateOrderRequest.
 
@@ -81,7 +81,7 @@ FR31: System SHALL record status change events in an OrderStatusEvent entity, pr
 
 FR32: System SHALL record stock change events in a ProductStockEvent entity with StockEventSource enum (INVENTORY_IMPORT, INVENTORY_EXPORT, ORDER_DEDUCTION, ORDER_CANCELLATION, VOUCHER_DEDUCTION, VOUCHER_REVERSAL), provide GET /api/products/{id}/history returning the stock event log, display a product inventory history modal.
 
-FR33: Products SHALL have a type field: CONTACT_LENS or ACCESSORIES, CONTACT_LENS products use per-power variants (ProductVariant entity) with power values 0–8 in 0.5 increments, ACCESSORIES products use a direct total_quantity field, UI forms adapt displayed fields based on product type.
+FR33: Products SHALL have a type field: CONTACT_LENS or ACCESSORIES, CONTACT_LENS products use per-power variants (ProductVariant entity) with power values 0â€“8 in 0.5 increments, ACCESSORIES products use a direct total_quantity field, UI forms adapt displayed fields based on product type.
 
 FR34: Products SHALL support attributes JSON map and metadata JSON map, packaging_color metadata stores a hex color value with color picker in product form, CONTACT_LENS products support dia, gdia, and gdia_type fields with validation, CRUD, XLSX, and filter support.
 
@@ -211,72 +211,73 @@ FR39-40: Epic 13 - Basket Customer Search
 ### Epic 1: User Authentication
 Users can securely log in and manage accounts.
 **FRs covered:** FR1, FR2, FR3.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 2: Customer Management
 Users can add, update, delete, search, and filter customers.
 **FRs covered:** FR4, FR5, FR6.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 3: Product Management
 Users can add, update, delete, search, filter products, and track stock.
 **FRs covered:** FR7, FR8, FR9.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 4: Basket System
 Users can add products to a basket before placing orders.
 **FRs covered:** FR14, FR15.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 5: Order Creation
 Users can place orders for customers using selected products from basket.
 **FRs covered:** FR10.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 6: Order Management
 Users can view and manage existing orders.
 **FRs covered:** FR11, FR12, FR13.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 7: Reporting & Export
 Generate order reports, inventory reports, and sales reports with CSV export.
 **FRs covered:** FR19, FR20, FR36, FR37, FR38.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 8: Inventory XLSX Import/Export
 Import inventory records from XLSX files with delta-based updates. Export inventory records to XLSX format.
 **FRs covered:** FR25, FR26, FR27.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 9: History Tracking
 Record and display order status history and product stock history.
 **FRs covered:** FR30, FR31, FR32.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 10: Product Type Classification & Variants
 Products have types (CONTACT_LENS/ACCESSORIES) with variants for powers. Support for attributes and metadata.
 **FRs covered:** FR33, FR34, FR35.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 11: Voucher System
 Create and manage vouchers (DISCOUNT/FREE_PRODUCT). Apply vouchers to basket items with deferred gift selection.
 **FRs covered:** FR21, FR22, FR23, FR24.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 12: Multi-Language Support
 Support English and Vietnamese languages with i18n JSON files.
 **FRs covered:** FR28, FR29.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 ### Epic 13: Basket Customer Search Enhancement
 Phone-number autocomplete for customer selection in basket. Inline customer creation from basket.
 **FRs covered:** FR39, FR40.
-**Status:** ✅ DONE
+**Status:** âœ… DONE
 
 
 ### Epic 14: Loyalty Point System
 Customers earn points when orders are confirmed. Points reversed on returns with audit trail.
 **FRs covered:** FR55, FR56, FR57, FR58, FR59, FR60, FR61.
+**Status:** ✅ DONE
 
 
 <!-- Repeat for each epic in epics_list (N = 1, 2, 3...) -->
@@ -930,7 +931,7 @@ So that each power has its own stock quantity.
 
 **Given** I create a CONTACT_LENS product
 **When** I define variants
-**Then** variants are created for power values 0–8 in 0.5 increments
+**Then** variants are created for power values 0â€“8 in 0.5 increments
 **And** each variant has its own quantity
 
 ### Story 10.3: Attributes JSON Map

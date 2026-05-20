@@ -1,19 +1,19 @@
-﻿---
+---
 stepsCompleted: ["step-01-init", "step-02-vision-goals", "step-03-personas", "step-04-functional-requirements", "step-05-non-functional-requirements", "step-06-success-metrics", "step-07-constraints", "step-08-implementation-complete"]
 inputDocuments: ["docs/project-overview.md", "docs/architecture.md", "docs/data-models.md", "_bmad-output/project-context.md"]
 workflowType: 'prd'
 projectType: 'brownfield'
 implementationStatus: 'COMPLETE'
-totalEpics: 13
-completedEpics: 13
-lastUpdated: '2026-05-15'
+totalEpics: 14
+completedEpics: 14
+lastUpdated: '2026-05-20'
 ---
 
 # Product Requirements Document - Order Management System Web Migration
 
 **Author:** OB Team
 **Date:** May 2026 (Updated)
-**Project:** Order Management System (Swing → Spring Boot + Angular)
+**Project:** Order Management System (Swing â†’ Spring Boot + Angular)
 **Status:** Updated
 
 ---
@@ -26,12 +26,12 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 
 ### Strategic Goals
 
-1. **Modernize Technology Stack** — Replace desktop-only Swing UI with web-based architecture enabling multi-user concurrent access and cloud deployment
-2. **Maintain Business Continuity** — Preserve all existing domain logic, business rules, and data integrity during migration
-3. **Improve User Experience** — Deliver responsive, intuitive web UI with real-time updates and improved accessibility
-4. **Enable Scalability** — Build stateless REST API and decoupled frontend to support horizontal scaling and microservices evolution
-5. **Establish Security Foundation** — Implement proper authentication (JWT), password hashing (BCrypt), and secure credential management
-6. **Reduce Technical Debt** — Eliminate hardcoded credentials, plain-text passwords, and manual SQL in favor of framework-managed patterns
+1. **Modernize Technology Stack** â€” Replace desktop-only Swing UI with web-based architecture enabling multi-user concurrent access and cloud deployment
+2. **Maintain Business Continuity** â€” Preserve all existing domain logic, business rules, and data integrity during migration
+3. **Improve User Experience** â€” Deliver responsive, intuitive web UI with real-time updates and improved accessibility
+4. **Enable Scalability** â€” Build stateless REST API and decoupled frontend to support horizontal scaling and microservices evolution
+5. **Establish Security Foundation** â€” Implement proper authentication (JWT), password hashing (BCrypt), and secure credential management
+6. **Reduce Technical Debt** â€” Eliminate hardcoded credentials, plain-text passwords, and manual SQL in favor of framework-managed patterns
 
 ### Success Criteria
 
@@ -288,7 +288,7 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL support exporting inventory records to XLSX
 - Export column layout: col 2=product_code, col 4=power, col 5=quantity, col 6=type
 - Export SHALL subtract stock (export deduction)
-- `total_value` SHALL equal the sum of column 11 × 1000
+- `total_value` SHALL equal the sum of column 11 Ã— 1000
 
 **FR-9.3: Inventory Record Management**
 - System SHALL list inventory records with detail view
@@ -330,7 +330,7 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 
 **FR-12.1: Product Types**
 - Products SHALL have a `type` field: CONTACT_LENS or ACCESSORIES
-- CONTACT_LENS products SHALL use per-power variants (`ProductVariant` entity) with power values 0–8 in 0.5 increments
+- CONTACT_LENS products SHALL use per-power variants (`ProductVariant` entity) with power values 0â€“8 in 0.5 increments
 - ACCESSORIES products SHALL use a direct `total_quantity` field
 - UI forms SHALL adapt displayed fields based on product type
 
@@ -528,7 +528,7 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 |---|---|---|
 | Feature Parity | 100% | All Swing features replicated in web stack |
 | Data Migration | 100% | All existing data migrated without loss |
-| Test Coverage | ≥70% | Code coverage for business logic |
+| Test Coverage | â‰¥70% | Code coverage for business logic |
 | API Documentation | 100% | All endpoints documented with examples |
 
 ### 5.2 Performance Metrics
@@ -538,7 +538,7 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 | API Response Time (p95) | <200ms | Monitored via APM tools |
 | Page Load Time | <2s | Measured via browser DevTools |
 | Database Query Time (p95) | <100ms | Monitored via query logs |
-| Concurrent Users | ≥50 | Load testing results |
+| Concurrent Users | â‰¥50 | Load testing results |
 
 ### 5.3 Reliability Metrics
 
@@ -553,8 +553,8 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 
 | Metric | Target | Measurement |
 |---|---|---|
-| User Satisfaction | ≥4.0/5.0 | Post-launch survey |
-| Feature Usage | ≥80% | Analytics tracking |
+| User Satisfaction | â‰¥4.0/5.0 | Post-launch survey |
+| Feature Usage | â‰¥80% | Analytics tracking |
 | Support Tickets | <5/week | Help desk tracking |
 | Training Completion | 100% | User training records |
 
@@ -563,7 +563,7 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 | Metric | Target | Measurement |
 |---|---|---|
 | Order Processing Time | -30% | Compared to Swing app |
-| Customer Satisfaction | ≥4.2/5.0 | Customer feedback |
+| Customer Satisfaction | â‰¥4.2/5.0 | Customer feedback |
 | System Cost | -20% | Infrastructure cost reduction |
 | Time to Market | <6 months | Project timeline |
 
@@ -612,7 +612,7 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 **C-3.1: Team & Skills**
 - Development team has Spring Boot experience but limited Angular expertise
 - DevOps team has Docker/Kubernetes experience
-- QA team is small (2 people) — automation is critical
+- QA team is small (2 people) â€” automation is critical
 
 **C-3.2: Stakeholder Availability**
 - Business stakeholders available for requirements review 2 hours/week
@@ -652,14 +652,14 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 
 The following items are explicitly out of scope for this migration project:
 
-- **Mobile Native Apps** — Web-responsive design only; no iOS/Android native apps
-- **Advanced Analytics** — Basic reporting only; no BI/data warehouse integration
-- **Multi-Tenancy** — Single-tenant deployment; no SaaS multi-tenant architecture
-- **Workflow Automation** — No workflow engine or approval processes
-- **Integration with External Systems** — No ERP, CRM, or third-party integrations
-- **Advanced Permissions** — Basic role-based access control only; no fine-grained permissions
-- **Real-Time Collaboration** — No concurrent editing or real-time updates
-- **Mobile Offline Support** — No offline-first capabilities
+- **Mobile Native Apps** â€” Web-responsive design only; no iOS/Android native apps
+- **Advanced Analytics** â€” Basic reporting only; no BI/data warehouse integration
+- **Multi-Tenancy** â€” Single-tenant deployment; no SaaS multi-tenant architecture
+- **Workflow Automation** â€” No workflow engine or approval processes
+- **Integration with External Systems** â€” No ERP, CRM, or third-party integrations
+- **Advanced Permissions** â€” Basic role-based access control only; no fine-grained permissions
+- **Real-Time Collaboration** â€” No concurrent editing or real-time updates
+- **Mobile Offline Support** â€” No offline-first capabilities
 
 ---
 
@@ -688,16 +688,16 @@ The following items are explicitly out of scope for this migration project:
 
 The system is ready for production launch when:
 
-1. ✓ All functional requirements implemented and tested
-2. ✓ Performance benchmarks met (response time, throughput, concurrent users)
-3. ✓ Security audit completed with no critical findings
-4. ✓ Data migration validated with 100% accuracy
-5. ✓ User acceptance testing passed with ≥95% pass rate
-6. ✓ Documentation complete (API, deployment, user guides)
-7. ✓ Monitoring and alerting configured
-8. ✓ Disaster recovery plan tested
-9. ✓ Support team trained and ready
-10. ✓ Stakeholder sign-off obtained
+1. âœ“ All functional requirements implemented and tested
+2. âœ“ Performance benchmarks met (response time, throughput, concurrent users)
+3. âœ“ Security audit completed with no critical findings
+4. âœ“ Data migration validated with 100% accuracy
+5. âœ“ User acceptance testing passed with â‰¥95% pass rate
+6. âœ“ Documentation complete (API, deployment, user guides)
+7. âœ“ Monitoring and alerting configured
+8. âœ“ Disaster recovery plan tested
+9. âœ“ Support team trained and ready
+10. âœ“ Stakeholder sign-off obtained
 
 ---
 
@@ -711,7 +711,7 @@ The following features and bugfixes were implemented after the initial migration
 |---|---|
 | **Voucher Module** | Full voucher system: DISCOUNT and FREE_PRODUCT types, per-basket-item application, immutable VoucherApplication snapshot, carry-through to orders, reversal on cancellation |
 | **Voucher Deferred Gift Selection** | FREE_PRODUCT vouchers with no pre-set product; gift category (CONTACT_LENS/ACCESSORIES) set on voucher, product selected at basket application time |
-| **Product Type Classification & Variants** | `Product.type` (CONTACT_LENS/ACCESSORIES); ProductVariant entity for per-power quantities (0–8 in 0.5 steps); `attributes` and `metadata` JSON columns; `packaging_color` hex metadata |
+| **Product Type Classification & Variants** | `Product.type` (CONTACT_LENS/ACCESSORIES); ProductVariant entity for per-power quantities (0â€“8 in 0.5 steps); `attributes` and `metadata` JSON columns; `packaging_color` hex metadata |
 | **Product Attributes & CONTACT_LENS Fields** | `dia`, `gdia`, `gdia_type` fields on CONTACT_LENS products with validation, CRUD, XLSX, and filter support |
 | **Inventory XLSX Import/Export** | Delta-based XLSX import creating/updating products and variants; fixed-column XLSX export; InventoryRow price/cost_price/type snapshots; template download |
 | **Product List & Variant Updates** | Product list sorted by name ascending; variant view mode toggle (`GET /api/v1/products/variants`); XLSX column remapping (col 2=code, col 3=name) |
@@ -720,19 +720,20 @@ The following features and bugfixes were implemented after the initial migration
 | **Basket & Order Improvements** | `CreateOrderRequest` optional `date` field; `InventoryRequest` defaults type=IMPORT and date=today; order cancellation restores variant quantities with pessimistic locking and retry |
 | **History Tracking** | Customer order history; OrderStatusEvent entity with status change log; ProductStockEvent entity with StockEventSource enum; frontend modals for all three |
 | **Multi-Language Support** | English and Vietnamese i18n; TranslationService with localStorage persistence; language switcher in navbar; JSON translation files per feature module; default language Vietnamese |
-| **Reports — Sales Tab** | New Sales tab: `GET /api/v1/reports/sales` and CSV export; table shows product name, code, totalSold |
-| **Reports — Date Range Filters** | Predefined date range buttons on Orders and Sales tabs (This Week, This Month, Last Month, Last 3 Months, This Year, Last Year, Custom Date, Custom Year); auto-trigger on click; active filter highlight |
-| **Reports — Order Status Filter** | Multi-select status filter chips (Confirmed, Cancelled, Returned); `statuses` repeatable query param; CSV export respects filter; Customers vs. Orders display mode toggle |
-| **Timestamp Migration** | `order.date` and `cart.date` migrated from DATE to TIMESTAMP (`created_at`); `basket` gained `created_at`; Java LocalDate → LocalDateTime; frontend displays `dd/MM/yyyy HH:mm` |
+| **Reports â€” Sales Tab** | New Sales tab: `GET /api/v1/reports/sales` and CSV export; table shows product name, code, totalSold |
+| **Reports â€” Date Range Filters** | Predefined date range buttons on Orders and Sales tabs (This Week, This Month, Last Month, Last 3 Months, This Year, Last Year, Custom Date, Custom Year); auto-trigger on click; active filter highlight |
+| **Reports â€” Order Status Filter** | Multi-select status filter chips (Confirmed, Cancelled, Returned); `statuses` repeatable query param; CSV export respects filter; Customers vs. Orders display mode toggle |
+| **Timestamp Migration** | `order.date` and `cart.date` migrated from DATE to TIMESTAMP (`created_at`); `basket` gained `created_at`; Java LocalDate â†’ LocalDateTime; frontend displays `dd/MM/yyyy HH:mm` |
 | **UUID Entity Migration** | All entity PKs migrated from Integer/Long to UUID String (CHAR(36)); FK constraints dropped; application-layer referential integrity; Flyway V18 |
-| **Price Display Cleanup** | Removed ×1000 multiplication from VND Currency Pipe; prices display as-is; removed price unit hint text from product and voucher forms |
+| **Loyalty Point System** | Points earned on order confirmation (totalPrice); reversed on return (currentPoint only); manual admin adjustments; paginated transaction history; concurrency protection via @Retryable + PESSIMISTIC_WRITE lock |
+| **Price Display Cleanup** | Removed Ã—1000 multiplication from VND Currency Pipe; prices display as-is; removed price unit hint text from product and voucher forms |
 
 ### 10.2 Bugfix Summary
 
 | Bugfix | Description |
 |---|---|
 | **CORS Production Fix** | Added `https://admin.lensbox.vn` to CORS allowed origins in SecurityConfig |
-| **Database Schema CHAR→VARCHAR Fix** | Flyway V19 migration converting CHAR(36) to VARCHAR(36) for all UUID columns |
+| **Database Schema CHARâ†’VARCHAR Fix** | Flyway V19 migration converting CHAR(36) to VARCHAR(36) for all UUID columns |
 | **Frontend UUID ID Type Fix** | All Angular models changed from `number` to `string` for ID fields |
 | **Hibernate Column Mapping Fix** | Removed duplicate logical column mappings in Order, Cart, Basket entities (raw FK fields conflicting with @ManyToOne) |
 | **i18n Loading Fix** | Fixed TranslationService fetch() handling of 304 Not Modified responses causing empty translation resources |
