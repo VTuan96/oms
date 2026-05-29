@@ -30,8 +30,10 @@ public class VoucherController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<VoucherResponse>>> findAll(
+            @RequestParam(required = false) String code,
+            @RequestParam(required = false) VoucherStatus status,
             @RequestParam(required = false) GiftCategory giftCategory) {
-        List<VoucherResponse> vouchers = voucherService.findAll();
+        List<VoucherResponse> vouchers = voucherService.findAll(code, status);
         if (giftCategory != null) {
             vouchers = vouchers.stream()
                     .filter(v -> giftCategory == v.getGiftCategory())

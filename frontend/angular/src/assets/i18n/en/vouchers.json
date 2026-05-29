@@ -2,6 +2,8 @@
   "list": {
     "title": "Vouchers",
     "add_voucher": "Add Voucher",
+    "search_code": "Search voucher code",
+    "code_placeholder": "Enter voucher code",
     "column_code": "Code",
     "column_type": "Type",
     "column_status": "Status",

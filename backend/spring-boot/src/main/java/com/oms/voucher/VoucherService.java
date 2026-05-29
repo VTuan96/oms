@@ -130,8 +130,8 @@ public class VoucherService {
         return toResponse(voucher);
     }
 
-    public List<VoucherResponse> findAll() {
-        return voucherRepository.findAll().stream()
+    public List<VoucherResponse> findAll(String code, VoucherStatus status) {
+        return voucherRepository.findAll(VoucherSpecification.withFilters(code, status)).stream()
                 .map(this::toResponse)
                 .toList();
     }

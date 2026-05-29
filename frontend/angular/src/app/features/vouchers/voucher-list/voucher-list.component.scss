@@ -19,6 +19,45 @@
   }
 }
 
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+
+  .search-field {
+    width: 280px;
+  }
+}
+
+.status-filter-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.status-chip {
+  padding: 6px 16px;
+  border: 1px solid #d4c4b0;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #5a3e28;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f5ede4;
+  }
+
+  &.active {
+    background: #5a3e28;
+    color: #fff;
+    border-color: #5a3e28;
+  }
+}
+
 .app-card {
   background: #fff;
   border-radius: 12px;

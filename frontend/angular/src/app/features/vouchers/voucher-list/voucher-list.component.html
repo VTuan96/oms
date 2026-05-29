@@ -6,6 +6,24 @@
     </button>
   </div>
 
+  <div class="filters">
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label>{{ 'vouchers.list.search_code' | translate }}</mat-label>
+      <input matInput [formControl]="searchControl" [placeholder]="'vouchers.list.code_placeholder' | translate" />
+    </mat-form-field>
+
+    <div class="status-filter-chips">
+      @for (chip of statusChips; track chip) {
+        <button
+          class="status-chip"
+          [class.active]="statusFilter() === chip"
+          (click)="toggleStatus(chip)">
+          {{ getTranslatedStatus(chip) }}
+        </button>
+      }
+    </div>
+  </div>
+
   @if (isLoading()) {
     <div class="loading-container">
       <mat-spinner diameter="40"></mat-spinner>
@@ -40,9 +58,7 @@
               [class.badge-active]="v.status === 'ACTIVE'"
               [class.badge-used]="v.status === 'USED'"
               [class.badge-expired]="v.status === 'EXPIRED'">
-              {{ v.status === 'ACTIVE' ? ('vouchers.status_active' | translate)
-                : v.status === 'USED' ? ('vouchers.status_used' | translate)
-                : ('vouchers.status_expired' | translate) }}
+              {{ getTranslatedStatus(v.status) }}
             </span>
           </td>
         </ng-container>

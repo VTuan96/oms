@@ -2,6 +2,8 @@
   "list": {
     "title": "Phiếu giảm giá",
     "add_voucher": "Thêm phiếu giảm giá",
+    "search_code": "Tìm mã phiếu giảm giá",
+    "code_placeholder": "Nhập mã phiếu giảm giá",
     "column_code": "Mã",
     "column_type": "Loại",
     "column_status": "Trạng thái",

@@ -11,8 +11,10 @@ export class VoucherService {
 
   constructor(private http: HttpClient) {}
 
-  getAll(giftCategory?: GiftCategory): Observable<{ data: Voucher[] }> {
+  getAll(code?: string, status?: string, giftCategory?: GiftCategory): Observable<{ data: Voucher[] }> {
     let params = new HttpParams();
+    if (code) params = params.set('code', code);
+    if (status) params = params.set('status', status);
     if (giftCategory) params = params.set('giftCategory', giftCategory);
     return this.http.get<{ data: Voucher[] }>(this.baseUrl, { params });
   }

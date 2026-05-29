@@ -2,7 +2,7 @@
 # ============================================================
 # REGENERATED FROM CODEBASE ANALYSIS
 # Generated: 2026-05-15
-# Last Updated: 2026-05-19
+# Last Updated: 2026-05-29
 # Project: OMS-Web-v2 (Order Management System Web Migration)
 # Tracking System: file-system
 # Story Location: {project-root}/_bmad-output/implementation-artifacts
@@ -51,7 +51,7 @@
 # ============================================================
 
 generated: 2026-05-15
-last_updated: 2026-05-20
+last_updated: 2026-05-29
 project: OMS-Web-v2
 project_key: NOKEY
 tracking_system: file-system
@@ -271,6 +271,7 @@ development_status:
   11-5-deferred-gift-selection: done
   11-6-voucher-carry-through-to-orders: done
   11-7-voucher-reversal-on-cancellation: done
+  11-8-voucher-search-filter: done
 
   epic-11-retrospective: optional
 
@@ -326,7 +327,7 @@ development_status:
   # Configuration
   # Backend: config/
   # Status: IMPLEMENTED
-  configuration: done                               
+  configuration: done
 
   # ============================================================================
   # EPIC 14: Loyalty Point System

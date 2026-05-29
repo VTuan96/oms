@@ -1,9 +1,9 @@
 # Story 6.2: Search Orders
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-05-29
 
 ---
 
@@ -33,11 +33,20 @@ So that I can find specific orders.
 
 **Files:**
 - `backend/spring-boot/src/main/java/com/oms/order/OrderController.java`
+- `backend/spring-boot/src/main/java/com/oms/order/OrderSpecification.java`
 
 ---
 
 ## Definition of Done
 
-- [ ] Search endpoint
-- [ ] Frontend search
-- [ ] Unit tests passing
+- [x] Search endpoint
+- [x] Frontend search
+- [x] Unit tests passing
+
+---
+
+## Change History
+
+| Date | Change | Details |
+|---|---|---|
+| 2026-05-29 | Bug fix — customer name search | Added `Customer` subquery in `OrderSpecification.withFilters()` — `customerName` param was being ignored. Fixed frontend search-by-customer to now filter orders by customer name via DB query. |
