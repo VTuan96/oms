@@ -24,7 +24,6 @@
         </div>
 
         <app-date-range-filter
-          [activeFilter]="ordersActiveFilter()"
           [fromDate]="fromDate()"
           [toDate]="toDate()"
           [selectedYear]="ordersSelectedYear()"
@@ -169,7 +168,6 @@
     <mat-tab [label]="'reports.tab_sales' | translate">
       <div class="report-tab-content">
         <app-date-range-filter
-          [activeFilter]="salesActiveFilter()"
           [fromDate]="salesFromDate()"
           [toDate]="salesToDate()"
           [selectedYear]="salesSelectedYear()"

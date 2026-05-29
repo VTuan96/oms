@@ -23,10 +23,6 @@ interface FilterOption {
   translationKey: string;
 }
 
-/**
- * Component for selecting date ranges with predefined filter buttons.
- * Emits events when filters are selected or custom dates are changed.
- */
 @Component({
   selector: 'app-date-range-filter',
   standalone: true,
@@ -37,7 +33,6 @@ interface FilterOption {
 export class DateRangeFilterComponent {
   private dateRangeCalculator = inject(DateRangeCalculatorService);
 
-  @Input() activeFilter: string | null = null;
   @Input() fromDate: string = '';
   @Input() toDate: string = '';
   @Input() selectedYear: number = new Date().getFullYear();
@@ -45,6 +40,8 @@ export class DateRangeFilterComponent {
   @Output() filterSelected = new EventEmitter<DateRangeSelection>();
   @Output() datesChanged = new EventEmitter<DateRangeChange>();
   @Output() yearSelected = new EventEmitter<number>();
+
+  activeFilter = signal<string | null>(null);
 
   monthFilters: FilterOption[] = [
     { name: 'thisWeek', label: 'This Week', translationKey: 'reports.filters.this_week' },
@@ -62,8 +59,7 @@ export class DateRangeFilterComponent {
 
   selectFilter(filterName: string): void {
     if (filterName === 'custom' || filterName === 'customYear') {
-      // For custom filters, just set activeFilter without emitting
-      this.activeFilter = filterName;
+      this.activeFilter.set(filterName);
       return;
     }
 
@@ -91,7 +87,7 @@ export class DateRangeFilterComponent {
         return;
     }
 
-    this.activeFilter = filterName;
+    this.activeFilter.set(filterName);
     this.filterSelected.emit({
       from: dateRange.from,
       to: dateRange.to,
@@ -101,14 +97,12 @@ export class DateRangeFilterComponent {
 
   onFromDateChange(event: Event): void {
     const target = event.target as HTMLInputElement;
-    this.activeFilter = null;
     this.fromDate = target.value;
     this.datesChanged.emit({ from: target.value, to: this.toDate });
   }
 
   onToDateChange(event: Event): void {
     const target = event.target as HTMLInputElement;
-    this.activeFilter = null;
     this.toDate = target.value;
     this.datesChanged.emit({ from: this.fromDate, to: target.value });
   }
@@ -118,7 +112,7 @@ export class DateRangeFilterComponent {
     const year = parseInt(target.value, 10);
     if (!isNaN(year)) {
       this.selectedYear = year;
-      this.activeFilter = 'customYear';
+      this.activeFilter.set('customYear');
       const dateRange = this.dateRangeCalculator.getCustomYear(year);
       this.yearSelected.emit(year);
       this.filterSelected.emit({

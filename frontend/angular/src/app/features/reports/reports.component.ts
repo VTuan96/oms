@@ -41,7 +41,6 @@ export class ReportsComponent {
   // Orders tab state
   fromDate = signal('');
   toDate = signal('');
-  ordersActiveFilter = signal<string | null>(null);
   ordersSelectedYear = signal(new Date().getFullYear());
   orderSummary = signal<OrderReportSummary | null>(null);
   ordersLoading = signal(false);
@@ -58,7 +57,6 @@ export class ReportsComponent {
   // Sales tab state
   salesFromDate = signal('');
   salesToDate = signal('');
-  salesActiveFilter = signal<string | null>(null);
   salesSelectedYear = signal(new Date().getFullYear());
   salesItems = signal<SalesReportItem[]>([]);
   salesLoading = signal(false);
@@ -83,10 +81,6 @@ export class ReportsComponent {
   }
 
   onOrdersFilterSelected(range: { from: string; to: string; filterName: string }): void {
-    this.ordersActiveFilter.set(range.filterName);
-    if (range.filterName === 'custom' || range.filterName === 'customYear') {
-      return; // just show the input, don't trigger report
-    }
     this.fromDate.set(range.from);
     this.toDate.set(range.to);
     this.generateOrderReport();
@@ -95,16 +89,10 @@ export class ReportsComponent {
   onOrdersCustomDatesChanged(range: { from: string; to: string }): void {
     this.fromDate.set(range.from);
     this.toDate.set(range.to);
-    this.ordersActiveFilter.set(null);
   }
 
   onOrdersYearSelected(year: number): void {
-    const range = { from: `${year}-01-01`, to: `${year}-12-31` };
     this.ordersSelectedYear.set(year);
-    this.fromDate.set(range.from);
-    this.toDate.set(range.to);
-    this.ordersActiveFilter.set('customYear');
-    this.generateOrderReport();
   }
 
   loadInventory(): void {
@@ -146,10 +134,6 @@ export class ReportsComponent {
   }
 
   onSalesFilterSelected(range: { from: string; to: string; filterName: string }): void {
-    this.salesActiveFilter.set(range.filterName);
-    if (range.filterName === 'custom' || range.filterName === 'customYear') {
-      return; // just show the input, don't trigger load
-    }
     this.salesFromDate.set(range.from);
     this.salesToDate.set(range.to);
     this.loadSales();
@@ -158,16 +142,10 @@ export class ReportsComponent {
   onSalesCustomDatesChanged(range: { from: string; to: string }): void {
     this.salesFromDate.set(range.from);
     this.salesToDate.set(range.to);
-    this.salesActiveFilter.set(null);
   }
 
   onSalesYearSelected(year: number): void {
-    const range = { from: `${year}-01-01`, to: `${year}-12-31` };
     this.salesSelectedYear.set(year);
-    this.salesFromDate.set(range.from);
-    this.salesToDate.set(range.to);
-    this.salesActiveFilter.set('customYear');
-    this.loadSales();
   }
 
   exportSales(): void {

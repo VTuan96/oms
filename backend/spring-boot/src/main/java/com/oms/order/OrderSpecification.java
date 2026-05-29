@@ -1,6 +1,8 @@
 package com.oms.order;
 
+import com.oms.customer.Customer;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
@@ -12,8 +14,6 @@ public class OrderSpecification {
 
     private OrderSpecification() {}
 
-    // Note: customerName filter is not supported after JPA relationship removal.
-    // Customer name filtering must be done at the service layer if needed.
     public static Specification<Order> withFilters(String customerName, LocalDate from, LocalDate to) {
         return withFilters(customerName, from, to, null);
     }
@@ -21,6 +21,14 @@ public class OrderSpecification {
     public static Specification<Order> withFilters(String customerName, LocalDate from, LocalDate to, String orderId) {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (customerName != null && !customerName.isBlank()) {
+                Subquery<String> customerSubquery = query.subquery(String.class);
+                var customerRoot = customerSubquery.from(Customer.class);
+                customerSubquery.select(customerRoot.get("id"))
+                    .where(cb.like(cb.lower(customerRoot.get("name")), "%" + customerName.toLowerCase() + "%"));
+                predicates.add(root.get("customerId").in(customerSubquery));
+            }
 
             if (from != null) {
                 predicates.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from.atStartOfDay()));
