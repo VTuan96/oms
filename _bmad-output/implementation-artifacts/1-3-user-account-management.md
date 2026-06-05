@@ -3,7 +3,7 @@
 **Epic:** 1 - User Authentication  
 **Status:** ready-for-dev  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-05
 
 ---
 
@@ -19,23 +19,25 @@ So that I can control who has access to the system.
 
 ### AC1: Create User Account
 **Given** I am an administrator  
-**When** I create a new user account with unique email  
-**Then** the account is created with hashed password
+**When** I create a new user with a unique email, name, and password  
+**Then** the account is created with the password stored as a BCrypt hash  
+**And** I see a success message
 
 ### AC2: Prevent Duplicate Email
-**Given** I try to create an account with existing email  
-**When** I submit  
-**Then** I see an error and account is not created
+**Given** a user with email "test@example.com" already exists  
+**When** I try to create another user with the same email  
+**Then** I see an error "Email already exists" and the account is not created
 
 ### AC3: Update User Profile
-**Given** I update a user's profile  
-**When** I save changes  
+**Given** I select a user to edit  
+**When** I modify their name and/or email and save  
 **Then** the user's information is updated
 
 ### AC4: Deactivate User
-**Given** I deactivate a user account  
+**Given** I select a user to deactivate  
 **When** I confirm deactivation  
-**Then** the user can no longer log in
+**Then** the user's `active` flag is set to `false`  
+**And** the user can no longer log in
 
 ---
 
@@ -44,48 +46,47 @@ So that I can control who has access to the system.
 ### Backend (Spring Boot)
 
 **API Endpoints:**
-- `POST /api/v1/users` - Create user
-- `GET /api/v1/users/{id}` - Get user details
-- `PUT /api/v1/users/{id}` - Update user
-- `DELETE /api/v1/users/{id}` - Deactivate user
+- `POST /api/v1/users` — Create user (name, email, password)
+- `GET /api/v1/users/{id}` — Get user details
+- `PUT /api/v1/users/{id}` — Update user
+- `DELETE /api/v1/users/{id}` — Soft delete (sets active=false)
 
-**Implementation Details:**
-- User entity: id, email, passwordHash, name, active, createdAt
-- BCrypt password hashing
-- Email uniqueness validation
-- Soft delete (deactivate) rather than hard delete
+**Entities:**
+- `User` — id (CHAR(36) UUID), email (VARCHAR(255) UNIQUE), password_hash (VARCHAR(255) BCrypt), name (VARCHAR(255)), active (BOOLEAN DEFAULT TRUE), created_at (TIMESTAMP)
 
-**Files:**
-- `backend/spring-boot/src/main/java/com/oms/user/User.java`
-- `backend/spring-boot/src/main/java/com/oms/user/UserController.java`
-- `backend/spring-boot/src/main/java/com/oms/user/UserService.java`
-- `backend/spring-boot/src/main/java/com/oms/user/UserRepository.java`
+**Implementation:**
+- Email uniqueness validated via `UserRepository.findByEmail()` before save
+- Passwords hashed with `BCryptPasswordEncoder` (strength 10)
+- Soft delete: `active` field set to `false`, record retained
+
+**Key Files:**
+- `UserController` — REST endpoints for user CRUD
+- `UserService` — business logic, email uniqueness, BCrypt hashing
+- `UserRepository` — extends `JpaRepository<User, String>`, `findByEmail()`
 
 ### Frontend (Angular)
 
 **Components:**
-- User list component
-- User form component (create/edit)
-- User detail component
-
-**Files:**
-- `frontend/angular/src/app/features/users/user-list.component.ts`
-- `frontend/angular/src/app/features/users/user-form.component.ts`
+- `UserListComponent` — table view of users
+- `UserFormComponent` — create/edit form with reactive forms
 
 ---
 
 ## Dependencies
 
-- Preceded By: 1-1-user-login
-- Followed By: None
+### Preceded By
+- 1-1-user-login
+
+### Followed By
+- None
 
 ---
 
 ## Definition of Done
 
 - [ ] User CRUD endpoints implemented
-- [ ] BCrypt password hashing
 - [ ] Email uniqueness validation
-- [ ] Soft delete implementation
+- [ ] BCrypt password hashing (strength 10)
+- [ ] Soft delete (active=false)
 - [ ] Frontend user management UI
 - [ ] Unit tests passing

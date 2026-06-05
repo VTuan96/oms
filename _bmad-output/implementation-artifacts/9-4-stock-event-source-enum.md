@@ -3,25 +3,35 @@
 **Epic:** 9 - History Tracking  
 **Status:** ready-for-dev  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-05
 
 ---
 
 ## Story Statement
 
 As a system,  
-I want to categorize stock events,  
-So that users understand why stock changed.
+I want every stock change event tagged with a source category,  
+So that users can understand why inventory levels changed.
 
 ---
 
 ## Acceptance Criteria
 
-### AC1: Event Source Tracking
+### AC1: Six Source Categories
 **Given** a stock change occurs  
-**When** the event is recorded  
-**Then** it is tagged with a source  
-**And** the source is visible in history
+**When** the `ProductStockEvent` is created  
+**Then** it is tagged with one of these sources:
+- `INVENTORY_IMPORT` — stock added via XLSX import
+- `INVENTORY_EXPORT` — stock deducted via XLSX export
+- `ORDER_DEDUCTION` — stock deducted when order is created
+- `ORDER_CANCELLATION` — stock restored when order is cancelled or returned
+- `VOUCHER_DEDUCTION` — stock deducted when a FREE_PRODUCT voucher is applied
+- `VOUCHER_REVERSAL` — stock restored when a FREE_PRODUCT voucher is removed or order cancelled
+
+### AC2: Source Visible in History UI
+**Given** I am viewing the product stock history  
+**When** I look at each event  
+**Then** the source is displayed as a human-readable label (e.g., "Inventory Import", "Order Deduction")
 
 ---
 
@@ -41,13 +51,36 @@ public enum StockEventSource {
 }
 ```
 
-**Files:**
-- `backend/spring-boot/src/main/java/com/oms/product/StockEventSource.java`
+**Implementation:**
+- Serialized as string in database (`@Enumerated(EnumType.STRING)`)
+- Used in `ProductStockEvent.source` field
+- Each source corresponds to a specific code path that changes stock:
+  - `InventoryService.processImport()` → INVENTORY_IMPORT
+  - `InventoryService.processExport()` → INVENTORY_EXPORT
+  - `OrderService.createOrder()` → ORDER_DEDUCTION
+  - `OrderService.restoreStockOnCancellation()` → ORDER_CANCELLATION
+  - `VoucherService.applyVoucher()` → VOUCHER_DEDUCTION
+  - `VoucherService.removeVoucher()` / `reverseApplicationsForOrder()` → VOUCHER_REVERSAL
+
+**Key Files:**
+- `StockEventSource` enum in `com.oms.product` package
+
+---
+
+## Dependencies
+
+### Preceded By
+- 3-1-add-new-product
+
+### Followed By
+- 3-6-track-product-stock, 9-3-product-stock-history, 8-1-xlsx-import, 8-2-xlsx-export, 6-6-finalize-order, 11-4-voucher-application-in-basket
 
 ---
 
 ## Definition of Done
 
-- [ ] StockEventSource enum
-- [ ] Event creation on all stock changes
+- [ ] `StockEventSource` enum with 6 values
+- [ ] Serialized as string in database
+- [ ] Used consistently across all stock-changing operations
+- [ ] Human-readable labels in API responses
 - [ ] Unit tests passing

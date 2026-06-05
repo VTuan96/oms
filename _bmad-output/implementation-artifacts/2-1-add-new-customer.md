@@ -3,7 +3,7 @@
 **Epic:** 2 - Customer Management  
 **Status:** ready-for-dev  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-05
 
 ---
 
@@ -20,13 +20,18 @@ So that I can store customer information for future orders.
 ### AC1: Create Customer with Valid Data
 **Given** I am on the customer management screen  
 **When** I enter valid customer details (name, phone, email, address, type) and save  
-**Then** the customer is added to the database  
+**Then** the customer is added to the database with UUID id  
 **And** I see a success message
 
 ### AC2: Validation Errors
-**Given** I enter invalid data (missing required fields or invalid email)  
+**Given** I enter invalid data (missing name, missing phone, invalid email format)  
 **When** I try to save  
-**Then** I see validation errors and customer is not saved
+**Then** I see validation errors and the customer is not saved
+
+### AC3: Duplicate Phone Prevention
+**Given** a customer with phone "0123456789" already exists  
+**When** I try to create another customer with the same phone  
+**Then** I see an error and the customer is not created
 
 ---
 
@@ -37,41 +42,46 @@ So that I can store customer information for future orders.
 **API Endpoint:**
 - `POST /api/v1/customers`
 - Request: `{ "name": "string", "phone": "string", "email": "string", "address": "string", "type": "PERSON|COMPANY" }`
-- Response: `CustomerResponse`
+- Response: `ApiResponse<CustomerResponse>` wrapping `CustomerResponse`
+
+**Entities:**
+- `Customer` — id (CHAR(36) UUID, @PrePersist generator), name, phone (unique), email, address, type (enum `CustomerType`: PERSON, COMPANY), currentPoint (int, default 0), lifetimePoint (int, default 0), createdAt
 
 **Implementation:**
-- Customer entity with UUID id
-- Bean validation (@NotBlank, @Email)
-- Email uniqueness check
-- Enum type: PERSON, COMPANY
+- Bean Validation: `@NotBlank` on name and phone, `@Email` on email
+- `CustomerSpecification` for JPA query building
+- Response wrapped in `ApiResponse<T>` with `{ "data": { ... } }` format
 
-**Files:**
-- `backend/spring-boot/src/main/java/com/oms/customer/Customer.java`
-- `backend/spring-boot/src/main/java/com/oms/customer/CustomerController.java`
-- `backend/spring-boot/src/main/java/com/oms/customer/CustomerService.java`
+**Key Files:**
+- `CustomerController` — REST endpoints
+- `CustomerService` — business logic, `toResponse()` mapping
+- `CustomerRepository` — extends `JpaRepository<Customer, String>`
+- `CustomerRequest` / `CustomerResponse` DTOs in `dto/` subpackage
 
 ### Frontend (Angular)
 
 **Components:**
-- Customer form with reactive forms
-- Validation: required fields, email format
-- Type selector (PERSON/COMPANY)
+- `CustomerFormComponent` — reactive form with name, phone, email, address fields, type selector (PERSON/COMPANY dropdown)
+- `CustomerListComponent` — table view with add button
 
-**Files:**
-- `frontend/angular/src/app/features/customers/customer-form/customer-form.component.ts`
+**Model:**
+- `customer.model.ts` — `Customer` interface with `currentPoint: number`, `lifetimePoint: number`
 
 ---
 
 ## Dependencies
 
-- Preceded By: 1-1-user-login
-- Followed By: 2-2-update-customer, 2-3-delete-customer
+### Preceded By
+- 1-1-user-login
+
+### Followed By
+- 2-2-update-customer, 2-3-delete-customer, 2-6-view-customer-order-history
 
 ---
 
 ## Definition of Done
 
-- [ ] Create customer endpoint
-- [ ] Frontend form with validation
-- [ ] Email uniqueness check
+- [ ] `POST /api/v1/customers` endpoint with validation
+- [ ] Phone uniqueness check
+- [ ] Frontend form with reactive validation
 - [ ] Unit tests passing

@@ -3,24 +3,34 @@
 **Epic:** 11 - Voucher System  
 **Status:** ready-for-dev  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-05
 
 ---
 
 ## Story Statement
 
 As a system,  
-I want voucher applications to persist in orders,  
-So that discount history is maintained.
+I want voucher application data to persist when a basket is converted to an order,  
+So that discount history is maintained and visible in order details.
 
 ---
 
 ## Acceptance Criteria
 
-### AC1: Carry to Order
-**Given** a basket has applied vouchers  
-**When** an order is created from the basket  
-**Then** VoucherApplication data is visible in order details
+### AC1: Voucher Data on Order Line Items
+**Given** basket items have vouchers applied  
+**When** the basket is converted to an order  
+**Then** the `VoucherApplication` data is linked to the corresponding order line items
+
+### AC2: Voucher Info in Order Detail API
+**Given** an order has line items with applied vouchers  
+**When** I query `GET /api/v1/orders/{id}`  
+**Then** each line item response includes: voucherCode, voucherType, discountType, discountAmount, originalPrice
+
+### AC3: Voucher Info Displayed in UI
+**Given** I view an order detail that has vouchers applied  
+**When** I look at the line items  
+**Then** I see the applied voucher code, type, and discount amount per item
 
 ---
 
@@ -29,16 +39,38 @@ So that discount history is maintained.
 ### Backend (Spring Boot)
 
 **Implementation:**
-- Copy VoucherApplication to CartItem on order creation
-- Include in OrderDetailResponse
+- During `BasketService.convertToOrder()`:
+  1. For each basket item with a `voucherApplicationId`, copy the `VoucherApplication` record
+  2. Link the copied application to the new order line item (via `cartItem.voucherApplicationId`)
+  3. Original basket `VoucherApplication` records retained for audit
+- `OrderDetailResponse` includes nested `appliedVoucher` object per line item
 
-**Files:**
-- `backend/spring-boot/src/main/java/com/oms/basket/BasketService.java`
+**Key Files:**
+- `BasketService` — `convertToOrder()` copies VoucherApplication to order line items
+- `OrderDetailResponse` — includes `AppliedVoucherResponse` per item
+- `AppliedVoucherResponse` DTO — voucherCode, voucherType, discountType, discountAmount, originalPrice
+
+### Frontend (Angular)
+
+**Components:**
+- `OrderDetailComponent` — displays voucher badge per line item with discount info
+- Shows original price with strikethrough and discounted price when voucher applied
+
+---
+
+## Dependencies
+
+### Preceded By
+- 11-4-voucher-application-in-basket, 5-1-create-order-from-basket
+
+### Followed By
+- 11-7-voucher-reversal-on-cancellation
 
 ---
 
 ## Definition of Done
 
-- [ ] Voucher carry-through
-- [ ] Order detail includes vouchers
+- [ ] VoucherApplication copied to order line items during basket conversion
+- [ ] `GET /api/v1/orders/{id}` includes voucher info per line item
+- [ ] Frontend order detail displays voucher badges
 - [ ] Unit tests passing

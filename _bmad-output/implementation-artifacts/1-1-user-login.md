@@ -3,7 +3,7 @@
 **Epic:** 1 - User Authentication  
 **Status:** ready-for-dev  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-05
 
 ---
 
@@ -19,14 +19,20 @@ So that I can access the system.
 
 ### AC1: Successful Login
 **Given** I am on the login screen  
-**When** I enter valid email and password and submit  
-**Then** I am authenticated and receive a JWT token  
+**When** I enter a valid email and password and submit  
+**Then** I receive a JWT token (type: Bearer, expires in 24h)  
 **And** I am redirected to the main application
 
 ### AC2: Invalid Credentials
-**Given** I enter invalid credentials  
-**When** I submit  
-**Then** I see an error message and remain on login screen
+**Given** I enter an invalid email or password  
+**When** I submit the login form  
+**Then** I see an error message "Invalid email or password"  
+**And** I remain on the login screen
+
+### AC3: Form Validation
+**Given** I leave the email or password field empty  
+**When** I click submit  
+**Then** I see "required" validation errors on both fields
 
 ---
 
@@ -36,89 +42,36 @@ So that I can access the system.
 
 **API Endpoint:**
 - `POST /api/v1/auth/login`
-- Request body: `{ "email": "string", "password": "string" }`
-- Response: `{ "token": "string", "type": "Bearer" }`
+- Request: `{ "email": "string", "password": "string" }`
+- Response (200): `{ "token": "string", "type": "Bearer" }`
+- Error (401): `ApiError { status: 401, message: "Invalid email or password", timestamp, errors: [] }`
 
-**Implementation Details:**
-- Use Spring Security with JWT (jjwt library)
-- BCrypt password hashing (minimum 10 rounds)
-- Token expiration: 24 hours
-- Validate credentials against User table
-- Return descriptive error messages for invalid credentials
+**Entities:**
+- `User` — id (CHAR(36) UUID PK), email (VARCHAR(255) UNIQUE), password_hash (VARCHAR(255) BCrypt), name (VARCHAR(255)), active (BOOLEAN DEFAULT TRUE), created_at (TIMESTAMP)
 
-**Files to Create/Update:**
-- `backend/spring-boot/src/main/java/com/oms/security/AuthController.java` (NEW)
-- `backend/spring-boot/src/main/java/com/oms/security/JwtUtil.java` (NEW)
-- `backend/spring-boot/src/main/java/com/oms/security/JwtAuthFilter.java` (NEW)
-- `backend/spring-boot/src/main/java/com/oms/security/UserDetailsServiceImpl.java` (NEW)
-- `backend/spring-boot/src/main/java/com/oms/config/SecurityConfig.java` (NEW)
-- `backend/spring-boot/src/main/java/com/oms/user/User.java` (NEW - Entity)
-- `backend/spring-boot/src/main/java/com/oms/user/UserRepository.java` (NEW)
-- `backend/spring-boot/src/main/java/com/oms/common/ApiError.java` (NEW - shared error format)
+**Security:**
+- Spring Security 6.x with `SecurityFilterChain` bean (not deprecated `WebSecurityConfigurerAdapter`)
+- BCrypt password hashing with strength 10
+- `JwtAuthFilter` extends `OncePerRequestFilter`, skips `/api/v1/auth/login`, validates `Authorization: Bearer <token>` header
+- `UserDetailsServiceImpl` implements `UserDetailsService`, loads user by email
+- `JwtUtil` — `generateToken(email)`, `extractEmail(token)`, `validateToken(token)`, `extractExpiration(token)`
+- `SecurityConfig` permits `/api/v1/auth/**` and `/h2-console/**`, all other endpoints require authentication
 
-**Database:**
-- Table: `user` (id, email, password_hash, name, active)
-- Passwords stored as BCrypt hashes
+**API Patterns:**
+- Error format: `ApiError { status, message, timestamp, errors[] }`
+- CORS configured for Angular frontend origin
 
 ### Frontend (Angular)
 
-**Component:**
-- `frontend/angular/src/app/features/auth/login/login.component.ts`
-- `frontend/angular/src/app/features/auth/login/login.component.html`
+**Components:**
+- `LoginComponent` — reactive FormGroup with email/password fields, validation (required, email format), error message display, submit calls `AuthService.login()`
+- `AuthService` — `login(token)` stores token in localStorage under `'token'` key, `logout()` clears token, `getToken()`, `isLoggedIn()`
+- `AuthInterceptor` (functional HttpInterceptorFn) — adds `Authorization: Bearer <token>` header to all requests, catches 401 → calls logout and navigates to `/login`
+- `AuthGuard` (CanActivate) — checks `AuthService.isLoggedIn()`, redirects to `/login` if not authenticated
 
-**Implementation Details:**
-- Reactive form with email and password fields
-- Form validation: required fields, email format
-- Error handling: display API error messages
-- On success: store JWT in localStorage, navigate to dashboard
-- HttpInterceptor for automatic token attachment to subsequent requests
-
-**Files to Create/Update:**
-- `frontend/angular/src/app/features/auth/login/login.component.ts` (NEW)
-- `frontend/angular/src/app/features/auth/login/login.component.html` (NEW)
-- `frontend/angular/src/app/core/services/auth.service.ts` (NEW)
-- `frontend/angular/src/app/core/interceptors/auth.interceptor.ts` (NEW)
-- `frontend/angular/src/app/core/guards/auth.guard.ts` (NEW)
-- `frontend/angular/src/app/app.routes.ts` (UPDATE - add auth routes)
-
----
-
-## Architecture Compliance
-
-### Security Requirements
-- JWT tokens expire after 24 hours (FR2)
-- Passwords hashed using BCrypt with minimum 10 rounds (FR1, NFR4)
-- All API endpoints (except login) require valid JWT token (NFR4)
-- Rate limiting on login endpoint for brute-force protection (NFR4)
-
-### API Patterns
-- REST endpoint: `POST /api/v1/auth/login`
-- Error format: `ApiError {status, message, timestamp, errors[]}`
-- CORS configured for Angular frontend origin
-
-### Data Formats
-- JSON field naming: camelCase
-- Dates: ISO 8601 string
-- Enums: serialized as strings
-
----
-
-## Testing Requirements
-
-### Backend Tests
-- Unit tests for JwtUtil (token generation/validation)
-- Integration tests for AuthController
-- Test BCrypt password hashing
-- Test JWT expiration handling
-
-### Frontend Tests
-- Unit tests for AuthService
-- E2E tests for login flow
-- Test form validation
-- Test error handling
-
-### Test Coverage Target
-- Minimum 70% coverage for business logic
+**Routes:**
+- `/login` → `LoginComponent` (lazy loaded)
+- Protected routes wrapped with `AuthGuard`
 
 ---
 
@@ -134,40 +87,13 @@ So that I can access the system.
 
 ---
 
-## Implementation Notes
-
-### Backend Implementation
-1. Add dependencies: `spring-boot-starter-security`, `jjwt-api`, `jjwt-impl`, `jjwt-jackson`
-2. Create User entity with JPA annotations
-3. Implement UserDetailsServiceImpl for Spring Security
-4. Create JwtUtil for token generation and validation
-5. Create JwtAuthFilter to validate tokens on each request
-6. Create AuthController with login endpoint
-7. Configure SecurityConfig with JWT filter chain
-
-### Frontend Implementation
-1. Create AuthService with login method
-2. Create LoginComponent with reactive form
-3. Implement AuthInterceptor for automatic token attachment
-4. Create AuthGuard for route protection
-5. Configure routes with lazy loading
-
-### Key Considerations
-- Ensure proper CORS configuration for Angular dev server (localhost:4200)
-- Handle 401 responses globally via HttpInterceptor
-- Store token securely (localStorage or sessionStorage)
-- Implement token refresh mechanism (deferred to Story 1.2)
-
----
-
 ## Definition of Done
 
-- [ ] Backend login endpoint implemented and tested
-- [ ] Frontend login form implemented with validation
-- [ ] JWT token generation and validation working
-- [ ] BCrypt password hashing implemented
-- [ ] Error handling consistent across frontend and backend
-- [ ] Unit tests passing (70%+ coverage)
-- [ ] Integration tests passing
-- [ ] Code review approved
-- [ ] Story status updated to "done" in sprint-status.yaml
+- [ ] `POST /api/v1/auth/login` endpoint returns JWT token on valid credentials
+- [ ] Returns 401 with descriptive error on invalid credentials
+- [ ] BCrypt password hashing (strength 10)
+- [ ] `JwtAuthFilter` validates Bearer tokens on all protected endpoints
+- [ ] Frontend login form with reactive form validation
+- [ ] `AuthInterceptor` attaches token to all API requests
+- [ ] `AuthGuard` protects routes
+- [ ] Unit tests passing

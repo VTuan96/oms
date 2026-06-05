@@ -1,54 +1,67 @@
 # Story 14.3: Reverse Points on Order Return
 
-Status: done
+**Epic:** 14 - Loyalty Point System  
+**Status:** ready-for-dev  
+**Created:** 2026-05-19  
+**Last Updated:** 2026-06-05
 
-## Story
+---
 
-As a system,
-I want points to be reversed when an order is returned,
-so that customers don't keep points for returned purchases.
+## Story Statement
+
+As a system,  
+I want to reverse earned points when a confirmed order is returned,  
+So that customers don't keep points for returned purchases.
+
+---
 
 ## Acceptance Criteria
 
-1. **Given** an order with `orderPointStatus = EARNED`, **When** the order transitions to RETURNED, **Then** earned points are deducted from `currentPoint`, `lifetimePoint` remains unchanged, a `PointTransaction` (type=REVERSE) is recorded, and the original EARN transaction is marked REVERSED.
-2. **Given** points were already reversed for an order, **When** reversal is attempted again, **Then** no duplicate reversal occurs — idempotent via `orderPointStatus` check.
-3. Reversal executes within the same `@Transactional` boundary as `CONFIRMED → RETURNED` status change in `OrderService.updateStatus()`.
-4. `LoyaltyService.reversePoints()` method encapsulates the reversal logic.
-5. `PointTransaction` reversal record: `type=REVERSE`, `pointChange=-originalAmount`, `balanceAfter=customer.currentPoint (after)`, `status=SUCCESS`, `customerId`, `orderId`.
-6. Original EARN `PointTransaction` `status` is updated to `REVERSED`.
-7. `orderPointStatus` transitions from `EARNED` to `REVERSED`.
+### AC1: Points Reversed on Return
+**Given** an order with orderPointStatus=EARNED transitions to RETURNED  
+**When** the return is processed  
+**Then** the original earned points are deducted from `customer.currentPoint` only  
+**And** `customer.lifetimePoint` remains unchanged (per FR57: lifetimePoint never decreases)  
+**And** a `PointTransaction` (type=REVERSE, pointChange=-originalAmount, status=SUCCESS) is recorded  
+**And** the original EARN `PointTransaction` status is updated to REVERSED
 
-## Tasks / Subtasks
+### AC2: Idempotent — No Double Reversal
+**Given** points were already reversed for an order (orderPointStatus=REVERSED)  
+**When** reversal is attempted again  
+**Then** no duplicate reversal occurs — `LoyaltyService.reversePoints()` returns early
 
-- [ ] Task 1: Implement `LoyaltyService.reversePoints()` (AC: #4, #5, #6)
-  - [ ] 1.1 Check `order.getOrderPointStatus() != OrderPointStatus.EARNED` → return (idempotency guard)
-  - [ ] 1.2 Find original EARN `PointTransaction` by `orderId` and type `EARN` with status `SUCCESS`
-  - [ ] 1.3 If no original EARN found → throw `IllegalStateException`
-  - [ ] 1.4 Load customer, deduct `originalAmount` from `currentPoint` only (NOT `lifetimePoint`)
-  - [ ] 1.5 Save customer
-  - [ ] 1.6 Create REVERSE `PointTransaction`: pointChange = `-originalAmount`, balanceAfter = new currentPoint
-  - [ ] 1.7 Save REVERSE PointTransaction
-  - [ ] 1.8 Mark original EARN transaction status = `REVERSED` and save
-  - [ ] 1.9 Set `order.setOrderPointStatus(OrderPointStatus.REVERSED)` and save order
-- [ ] Task 2: Wire into OrderService.updateStatus (AC: #3)
-  - [ ] 2.1 In `updateStatus()` CONFIRMED→RETURNED branch: call `loyaltyService.reversePoints(order)`
-  - [ ] 2.2 Place after `restoreStockOnCancellation(order)` and `voucherService.reverseApplicationsForOrder(order)` but within same transaction
-- [ ] Task 3: Verify idempotency (AC: #2, #7)
-  - [ ] 3.1 `orderPointStatus` gate prevents re-reversal if status is already REVERSED
-  - [ ] 3.2 Status transition validation prevents RETURNED→RETURNED (only CONFIRMED→RETURNED is valid)
+### AC3: Same Transaction
+**Given** reversal is triggered by order status change  
+**When** the operation executes  
+**Then** point reversal, stock restoration, and voucher reversal happen within the same `@Transactional` boundary
 
-## Dev Notes
+### AC4: Lifetime Point Persistence
+**Given** a customer earned 1000 points and the order is returned  
+**When** reversal completes  
+**Then** `currentPoint` decreases by 1000  
+**And** `lifetimePoint` stays at 1000 (never decreases)
 
-### Integration Point
+---
 
-The `OrderService.updateStatus()` method already handles `CONFIRMED → RETURNED` transitions. Add the `loyaltyService.reversePoints(order)` call in the RETURNED block, alongside the existing stock reversal and voucher reversal:
+## Technical Requirements
 
+### Backend (Spring Boot)
+
+**Implementation:**
+- `LoyaltyService.reversePoints(Order order)` — `@Transactional` method:
+  1. Idempotency guard: if `order.getOrderPointStatus() != EARNED`, return
+  2. Find original EARN `PointTransaction` by orderId + type=EARN + status=SUCCESS
+  3. If not found → throw `IllegalStateException`
+  4. Load customer via `customerRepository.findByIdForUpdate()`
+  5. `customer.currentPoint -= originalAmount` (NOT lifetimePoint)
+  6. Save customer
+  7. Create REVERSE PointTransaction: pointChange=-originalAmount, balanceAfter=currentPoint
+  8. Mark original EARN transaction status = REVERSED, save
+  9. `order.setOrderPointStatus(OrderPointStatus.REVERSED)`, save order
+- Wired into `OrderService.updateStatus()` — called in RETURNED branch
+
+**Integration in OrderService.updateStatus():**
 ```java
-if (newStatus == OrderStatus.CONFIRMED) {
-    loyaltyService.earnPoints(order);
-} else if (newStatus == OrderStatus.CANCELLED) {
-    restoreStockOnCancellation(order);
-    voucherService.reverseApplicationsForOrder(order);
 } else if (newStatus == OrderStatus.RETURNED) {
     restoreStockOnCancellation(order);
     voucherService.reverseApplicationsForOrder(order);
@@ -56,56 +69,29 @@ if (newStatus == OrderStatus.CONFIRMED) {
 }
 ```
 
-### Key Design Decision — lifetimePoint Persistence
+**Key Files:**
+- `LoyaltyService.java` — `reversePoints()` method
+- `PointTransactionRepository.java` — add `findByOrderIdAndTypeAndStatus()` query
+- `OrderService.java` — inject and call in RETURNED branch
 
-Per FR57: `lifetimePoint` never decreases. Only `currentPoint` is reduced. This means:
-- Customer earns 1000 points → `currentPoint=1000`, `lifetimePoint=1000`
-- Order returned → `currentPoint=0`, `lifetimePoint=1000` (unchanged)
+---
 
-This preserves the lifetime earning metric while revoking available points.
+## Dependencies
 
-### Finding Original EARN Transaction
+### Preceded By
+- 14-2-earn-points-on-confirmation, 6-6-finalize-order
 
-Query by `orderId` + `type=EARN` + `status=SUCCESS`:
+### Followed By
+- None
 
-```java
-Optional<PointTransaction> originalEarn = pointTransactionRepository
-    .findByOrderIdAndTypeAndStatus(order.getId(), PointTransactionType.EARN, PointTransactionStatus.SUCCESS);
-```
+---
 
-Add this method to `PointTransactionRepository`.
+## Definition of Done
 
-### Architecture Compliance
-
-- `lifetimePoint` is immutable downward — never decremented
-- `currentPoint` is the spendable balance — reduced on reversal and deduction
-- All point mutations happen within `OrderService.updateStatus()` `@Transactional` boundary
-- Status transition validation already exists in `updateStatus()` — no duplicate transition possible
-- Two-layer idempotency: status gate + `orderPointStatus` gate
-
-### Files Being Modified
-
-| File | Change |
-|------|--------|
-| `backend/.../order/OrderService.java` | ADD `loyaltyService.reversePoints(order)` in RETURNED transition |
-| `backend/.../loyalty/LoyaltyService.java` | ADD `reversePoints()` method |
-| `backend/.../loyalty/PointTransactionRepository.java` | ADD `findByOrderIdAndTypeAndStatus()` query method |
-
-### References
-
-- [Source: _bmad-output/planning-artifacts/architecture.md#Loyalty Point System] — state machine: PENDING → EARNED → REVERSED
-- [Source: _bmad-output/planning-artifacts/epics.md#FR58]
-- [Source: backend/.../order/OrderService.java#updateStatus()] — existing transition handler (line ~330)
-- [Source: Story 14.2] — `earnPoints()` implementation that this story reverses
-
-## Dev Agent Record
-
-### Agent Model Used
-
-{{agent_model_name_version}}
-
-### Debug Log References
-
-### Completion Notes List
-
-### File List
+- [ ] `LoyaltyService.reversePoints()` with idempotency check
+- [ ] Only currentPoint decreased, lifetimePoint unchanged
+- [ ] Original EARN transaction marked REVERSED
+- [ ] REVERSE PointTransaction created
+- [ ] orderPointStatus: EARNED → REVERSED
+- [ ] Wired into OrderService RETURNED branch
+- [ ] Unit tests passing

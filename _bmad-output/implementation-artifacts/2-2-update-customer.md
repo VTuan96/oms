@@ -3,7 +3,7 @@
 **Epic:** 2 - Customer Management  
 **Status:** ready-for-dev  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-05
 
 ---
 
@@ -23,8 +23,8 @@ So that I can keep customer records current.
 **Then** the customer information is updated  
 **And** I see a success message
 
-### AC2: Prevent Duplicate Email
-**Given** I try to update to a duplicate email  
+### AC2: Prevent Duplicate Phone
+**Given** I try to update a customer's phone to one that already exists  
 **When** I save  
 **Then** I see an error and changes are not saved
 
@@ -36,33 +36,33 @@ So that I can keep customer records current.
 
 **API Endpoint:**
 - `PUT /api/v1/customers/{id}`
-- Request: `CustomerRequest`
-- Response: `CustomerResponse`
+- Request: `CustomerRequest` (name, phone, email, address, type)
+- Response: `ApiResponse<CustomerResponse>`
 
-**Files:**
-- `backend/spring-boot/src/main/java/com/oms/customer/CustomerController.java`
-- `backend/spring-boot/src/main/java/com/oms/customer/CustomerService.java`
+**Key Files:**
+- `CustomerController` — PUT endpoint
+- `CustomerService` — update logic, phone uniqueness check, `toResponse()` mapping
 
 ### Frontend (Angular)
 
 **Components:**
-- Reuse customer form component for edit mode
-- Pre-populate form with existing data
-
-**Files:**
-- `frontend/angular/src/app/features/customers/customer-form/customer-form.component.ts`
+- `CustomerFormComponent` — reused for edit mode, pre-populates form with existing data via route param `id`
 
 ---
 
 ## Dependencies
 
-- Preceded By: 2-1-add-new-customer
-- Followed By: None
+### Preceded By
+- 2-1-add-new-customer
+
+### Followed By
+- None
 
 ---
 
 ## Definition of Done
 
-- [ ] Update customer endpoint
-- [ ] Edit form pre-population
+- [ ] `PUT /api/v1/customers/{id}` endpoint with validation
+- [ ] Phone uniqueness check on update
+- [ ] Frontend form pre-population for edit mode
 - [ ] Unit tests passing
