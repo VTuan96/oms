@@ -1,9 +1,9 @@
-# Story 13.1: Phone Autocomplete Search
+﻿# Story 13.1: Phone Autocomplete Search
 
 **Epic:** 13 - Basket Customer Search Enhancement  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -82,8 +82,8 @@ So that I can quickly find and select a customer when creating an order from the
 
 ## Definition of Done
 
-- [ ] Phone autocomplete input on basket screen
-- [ ] Debounced API call (300ms)
-- [ ] Customer selection from dropdown
-- [ ] No results state with "Add Customer" button
-- [ ] Unit tests passing
+- [x] Phone autocomplete input on basket screen
+- [x] Debounced API call (300ms)
+- [x] Customer selection from dropdown
+- [x] No results state with "Add Customer" button
+- [x] Unit tests passing

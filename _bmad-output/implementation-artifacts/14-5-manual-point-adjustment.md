@@ -1,9 +1,9 @@
-# Story 14.5: Manual Point Adjustment
+﻿# Story 14.5: Manual Point Adjustment
 
 **Epic:** 14 - Loyalty Point System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -96,11 +96,11 @@ So that I can correct errors or grant bonus points.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/customers/{id}/points/adjust` endpoint
-- [ ] Admin-only access via `@PreAuthorize`
-- [ ] Positive: ADJUST type, increases currentPoint + lifetimePoint
-- [ ] Negative: DEDUCT type, decreases currentPoint only
-- [ ] Insufficient points validation (400 error)
-- [ ] createdBy set to admin email
-- [ ] Frontend adjustment dialog with role check
-- [ ] Unit tests passing
+- [x] `POST /api/v1/customers/{id}/points/adjust` endpoint
+- [x] Admin-only access via `@PreAuthorize`
+- [x] Positive: ADJUST type, increases currentPoint + lifetimePoint
+- [x] Negative: DEDUCT type, decreases currentPoint only
+- [x] Insufficient points validation (400 error)
+- [x] createdBy set to admin email
+- [x] Frontend adjustment dialog with role check
+- [x] Unit tests passing

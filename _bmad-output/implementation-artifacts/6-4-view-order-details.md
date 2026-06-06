@@ -1,9 +1,9 @@
-# Story 6.4: View Order Details
+﻿# Story 6.4: View Order Details
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -83,9 +83,9 @@ So that I can see all line items, customer info, applied vouchers, and totals.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/orders/{id}` returns full detail with line items
-- [ ] Applied voucher info per line item
-- [ ] Status badge and action buttons (Confirm, Cancel, Return)
-- [ ] Frontend order detail view with line items table
-- [ ] Status history modal link
-- [ ] Unit tests passing
+- [x] `GET /api/v1/orders/{id}` returns full detail with line items
+- [x] Applied voucher info per line item
+- [x] Status badge and action buttons (Confirm, Cancel, Return)
+- [x] Frontend order detail view with line items table
+- [x] Status history modal link
+- [x] Unit tests passing

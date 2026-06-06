@@ -1,9 +1,9 @@
-# Story 9.4: Stock Event Source Enum
+﻿# Story 9.4: Stock Event Source Enum
 
 **Epic:** 9 - History Tracking  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -79,8 +79,8 @@ public enum StockEventSource {
 
 ## Definition of Done
 
-- [ ] `StockEventSource` enum with 6 values
-- [ ] Serialized as string in database
-- [ ] Used consistently across all stock-changing operations
-- [ ] Human-readable labels in API responses
-- [ ] Unit tests passing
+- [x] `StockEventSource` enum with 6 values
+- [x] Serialized as string in database
+- [x] Used consistently across all stock-changing operations
+- [x] Human-readable labels in API responses
+- [x] Unit tests passing

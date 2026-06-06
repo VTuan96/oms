@@ -1,9 +1,9 @@
-# Story 7.3: Sales Reports
+﻿# Story 7.3: Sales Reports
 
 **Epic:** 7 - Reporting & Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -75,8 +75,8 @@ So that I can identify top-selling products.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/reports/sales` with date range filter
-- [ ] Aggregated by product with total sold quantity
-- [ ] Sorted by total sold descending
-- [ ] Frontend sales report table
-- [ ] Unit tests passing
+- [x] `GET /api/v1/reports/sales` with date range filter
+- [x] Aggregated by product with total sold quantity
+- [x] Sorted by total sold descending
+- [x] Frontend sales report table
+- [x] Unit tests passing

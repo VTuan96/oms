@@ -1,9 +1,9 @@
-# Story 5.2: Order Confirmation
+﻿# Story 5.2: Order Confirmation
 
 **Epic:** 5 - Order Creation  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -71,8 +71,8 @@ So that I know the order was placed successfully and can review the details.
 
 ## Definition of Done
 
-- [ ] Order creation response includes order summary
-- [ ] Frontend success notification after order creation
-- [ ] Navigation to order detail screen
-- [ ] Basket cleared after order
-- [ ] Unit tests passing
+- [x] Order creation response includes order summary
+- [x] Frontend success notification after order creation
+- [x] Navigation to order detail screen
+- [x] Basket cleared after order
+- [x] Unit tests passing

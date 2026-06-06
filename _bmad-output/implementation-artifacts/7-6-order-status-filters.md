@@ -1,9 +1,9 @@
-# Story 7.6: Order Status Filters
+﻿# Story 7.6: Order Status Filters
 
 **Epic:** 7 - Reporting & Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -70,8 +70,8 @@ So that I can view only specific order states like Confirmed, Cancelled, or Retu
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/reports/orders?statuses=` multi-value filter
-- [ ] Status filter chips in frontend (Confirmed, Cancelled, Returned)
-- [ ] Multi-select toggle behavior
-- [ ] CSV export respects status filter
-- [ ] Unit tests passing
+- [x] `GET /api/v1/reports/orders?statuses=` multi-value filter
+- [x] Status filter chips in frontend (Confirmed, Cancelled, Returned)
+- [x] Multi-select toggle behavior
+- [x] CSV export respects status filter
+- [x] Unit tests passing

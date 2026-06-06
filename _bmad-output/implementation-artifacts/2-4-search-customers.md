@@ -1,9 +1,9 @@
-# Story 2.4: Search Customers
+﻿# Story 2.4: Search Customers
 
 **Epic:** 2 - Customer Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -67,7 +67,7 @@ So that I can quickly find specific customers.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/customers` with name/phone search params
-- [ ] Pagination (default 20/page)
-- [ ] Frontend search input with debouncing
-- [ ] Unit tests passing
+- [x] `GET /api/v1/customers` with name/phone search params
+- [x] Pagination (default 20/page)
+- [x] Frontend search input with debouncing
+- [x] Unit tests passing

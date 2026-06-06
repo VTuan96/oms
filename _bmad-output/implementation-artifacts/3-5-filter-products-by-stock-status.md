@@ -1,9 +1,9 @@
-# Story 3.5: Filter Products by Stock Status
+﻿# Story 3.5: Filter Products by Stock Status
 
 **Epic:** 3 - Product Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -74,7 +74,7 @@ So that I can identify low stock or out of stock items.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/products?inStock=` filter parameter
-- [ ] Stock logic handles both CONTACT_LENS (variant sum) and ACCESSORIES (totalQuantity)
-- [ ] Frontend stock filter dropdown
-- [ ] Unit tests passing
+- [x] `GET /api/v1/products?inStock=` filter parameter
+- [x] Stock logic handles both CONTACT_LENS (variant sum) and ACCESSORIES (totalQuantity)
+- [x] Frontend stock filter dropdown
+- [x] Unit tests passing

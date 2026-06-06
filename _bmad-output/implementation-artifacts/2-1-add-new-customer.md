@@ -1,9 +1,9 @@
-# Story 2.1: Add New Customer
+﻿# Story 2.1: Add New Customer
 
 **Epic:** 2 - Customer Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -81,7 +81,7 @@ So that I can store customer information for future orders.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/customers` endpoint with validation
-- [ ] Phone uniqueness check
-- [ ] Frontend form with reactive validation
-- [ ] Unit tests passing
+- [x] `POST /api/v1/customers` endpoint with validation
+- [x] Phone uniqueness check
+- [x] Frontend form with reactive validation
+- [x] Unit tests passing

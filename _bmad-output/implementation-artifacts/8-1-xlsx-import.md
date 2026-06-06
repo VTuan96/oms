@@ -1,9 +1,9 @@
-# Story 8.1: XLSX Import
+﻿# Story 8.1: XLSX Import
 
 **Epic:** 8 - Inventory XLSX Import/Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -112,11 +112,11 @@ So that I can update product stock levels and metadata in bulk.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/inventory` accepts XLSX upload
-- [ ] Fixed column mapping for product code, name, type, price, cost, power, quantity
-- [ ] Delta-based quantity update (additive)
-- [ ] Product and variant creation/update from import rows
-- [ ] Row-level status tracking (SUCCESS/PARTIAL/FAILED)
-- [ ] ProductStockEvent created per stock change
-- [ ] Frontend upload UI with file picker
-- [ ] Unit tests passing
+- [x] `POST /api/v1/inventory` accepts XLSX upload
+- [x] Fixed column mapping for product code, name, type, price, cost, power, quantity
+- [x] Delta-based quantity update (additive)
+- [x] Product and variant creation/update from import rows
+- [x] Row-level status tracking (SUCCESS/PARTIAL/FAILED)
+- [x] ProductStockEvent created per stock change
+- [x] Frontend upload UI with file picker
+- [x] Unit tests passing

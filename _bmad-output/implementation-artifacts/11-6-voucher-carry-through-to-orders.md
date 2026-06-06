@@ -1,9 +1,9 @@
-# Story 11.6: Voucher Carry-Through to Orders
+﻿# Story 11.6: Voucher Carry-Through to Orders
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -70,7 +70,7 @@ So that discount history is maintained and visible in order details.
 
 ## Definition of Done
 
-- [ ] VoucherApplication copied to order line items during basket conversion
-- [ ] `GET /api/v1/orders/{id}` includes voucher info per line item
-- [ ] Frontend order detail displays voucher badges
-- [ ] Unit tests passing
+- [x] VoucherApplication copied to order line items during basket conversion
+- [x] `GET /api/v1/orders/{id}` includes voucher info per line item
+- [x] Frontend order detail displays voucher badges
+- [x] Unit tests passing

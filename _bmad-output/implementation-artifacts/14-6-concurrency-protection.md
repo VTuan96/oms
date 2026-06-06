@@ -1,9 +1,9 @@
-# Story 14.6: Concurrency Protection for Point Updates
+﻿# Story 14.6: Concurrency Protection for Point Updates
 
 **Epic:** 14 - Loyalty Point System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -81,9 +81,9 @@ So that concurrent operations don't corrupt point balances.
 
 ## Definition of Done
 
-- [ ] `CustomerRepository.findByIdForUpdate()` with PESSIMISTIC_WRITE
-- [ ] All LoyaltyService mutating methods use pessimistic lock
-- [ ] @Retryable on earnPoints, reversePoints, adjustPoints
-- [ ] @EnableRetry on application class
-- [ ] spring-retry dependency in pom.xml
-- [ ] Unit tests passing
+- [x] `CustomerRepository.findByIdForUpdate()` with PESSIMISTIC_WRITE
+- [x] All LoyaltyService mutating methods use pessimistic lock
+- [x] @Retryable on earnPoints, reversePoints, adjustPoints
+- [x] @EnableRetry on application class
+- [x] spring-retry dependency in pom.xml
+- [x] Unit tests passing

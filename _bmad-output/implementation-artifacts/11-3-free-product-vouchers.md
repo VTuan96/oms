@@ -1,9 +1,9 @@
-# Story 11.3: Free Product Vouchers
+﻿# Story 11.3: Free Product Vouchers
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -82,10 +82,10 @@ So that customers receive free items as part of a promotion.
 
 ## Definition of Done
 
-- [ ] FREE_PRODUCT voucher adds zero-price basket item
-- [ ] Stock decremented with ProductStockEvent (VOUCHER_DEDUCTION)
-- [ ] Deferred gift selection flow
-- [ ] VoucherApplication snapshot with free product fields
-- [ ] Stock validation before applying
-- [ ] Frontend gift selection modal
-- [ ] Unit tests passing
+- [x] FREE_PRODUCT voucher adds zero-price basket item
+- [x] Stock decremented with ProductStockEvent (VOUCHER_DEDUCTION)
+- [x] Deferred gift selection flow
+- [x] VoucherApplication snapshot with free product fields
+- [x] Stock validation before applying
+- [x] Frontend gift selection modal
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 10.4: Metadata JSON Map
+﻿# Story 10.4: Metadata JSON Map
 
 **Epic:** 10 - Product Type Classification & Variants  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -73,8 +73,8 @@ So that I can track visual and supplementary product characteristics.
 
 ## Definition of Done
 
-- [ ] `Product.metadata` JSON column
-- [ ] Color picker for `packaging_color` key
-- [ ] Hex color value storage
-- [ ] Frontend key-value editor with color picker
-- [ ] Unit tests passing
+- [x] `Product.metadata` JSON column
+- [x] Color picker for `packaging_color` key
+- [x] Hex color value storage
+- [x] Frontend key-value editor with color picker
+- [x] Unit tests passing

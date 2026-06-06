@@ -1,9 +1,9 @@
-# Story 8.5: Delta Quantity Updates
+﻿# Story 8.5: Delta Quantity Updates
 
 **Epic:** 8 - Inventory XLSX Import/Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -74,9 +74,9 @@ So that I can process multiple import files over time and build up inventory inc
 
 ## Definition of Done
 
-- [ ] Import uses additive delta for stock
-- [ ] Export uses subtractive delta for stock
-- [ ] ProductStockEvent created per delta with correct source
-- [ ] InventoryRow snapshots price, cost_price, type
-- [ ] Export validates sufficient stock
-- [ ] Unit tests passing
+- [x] Import uses additive delta for stock
+- [x] Export uses subtractive delta for stock
+- [x] ProductStockEvent created per delta with correct source
+- [x] InventoryRow snapshots price, cost_price, type
+- [x] Export validates sufficient stock
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 7.5: Date Range Filters
+﻿# Story 7.5: Date Range Filters
 
 **Epic:** 7 - Reporting & Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -77,9 +77,9 @@ So that I can quickly filter reports by common time periods without manually pic
 
 ## Definition of Done
 
-- [ ] Predefined date range buttons (This Week through Last Year)
-- [ ] Custom date picker mode
-- [ ] Auto-trigger report refresh on selection
-- [ ] Active filter highlighting
-- [ ] Reusable component across report tabs
-- [ ] Unit tests passing
+- [x] Predefined date range buttons (This Week through Last Year)
+- [x] Custom date picker mode
+- [x] Auto-trigger report refresh on selection
+- [x] Active filter highlighting
+- [x] Reusable component across report tabs
+- [x] Unit tests passing

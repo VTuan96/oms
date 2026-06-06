@@ -1,9 +1,9 @@
-# Story 11.8: Voucher Search & Status Filter
+﻿# Story 11.8: Voucher Search & Status Filter
 
 **Epic:** 11 - Voucher System
-**Status:** ready-for-dev
+**Status:** done
 **Created:** 2026-05-29
-**Last Updated:** 2026-05-29
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -79,9 +79,9 @@ So that I can quickly find active vouchers without scrolling through all entries
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/vouchers` supports `code` and `status` query params with DB-level filtering
-- [ ] Voucher list shows search bar with debounced code search
-- [ ] Voucher list shows ACTIVE/USED/EXPIRED status chips, default ACTIVE selected
-- [ ] Search and status filter combine correctly (AND logic)
-- [ ] Backend compiles clean (`mvn compile`)
-- [ ] Frontend builds clean (`ng build`)
+- [x] `GET /api/v1/vouchers` supports `code` and `status` query params with DB-level filtering
+- [x] Voucher list shows search bar with debounced code search
+- [x] Voucher list shows ACTIVE/USED/EXPIRED status chips, default ACTIVE selected
+- [x] Search and status filter combine correctly (AND logic)
+- [x] Backend compiles clean (`mvn compile`)
+- [x] Frontend builds clean (`ng build`)

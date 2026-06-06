@@ -1,9 +1,9 @@
-# Story 3.6: Track Product Stock
+﻿# Story 3.6: Track Product Stock
 
 **Epic:** 3 - Product Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -82,8 +82,8 @@ So that I can manage inventory effectively.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/products/{id}/history` endpoint with pagination
-- [ ] `ProductStockEvent` entity with all 6 source types
-- [ ] Stock events created on all stock-changing operations
-- [ ] Frontend stock history modal
-- [ ] Unit tests passing
+- [x] `GET /api/v1/products/{id}/history` endpoint with pagination
+- [x] `ProductStockEvent` entity with all 6 source types
+- [x] Stock events created on all stock-changing operations
+- [x] Frontend stock history modal
+- [x] Unit tests passing

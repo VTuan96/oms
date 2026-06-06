@@ -1,9 +1,9 @@
-# Story 4.4: Remove Item from Basket
+﻿# Story 4.4: Remove Item from Basket
 
 **Epic:** 4 - Basket System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -76,9 +76,9 @@ So that I can adjust my selection without clearing everything.
 
 ## Definition of Done
 
-- [ ] `DELETE /api/v1/baskets/{basketId}/items/{itemId}` endpoint
-- [ ] Voucher reversal on item removal
-- [ ] Stock restoration for FREE_PRODUCT vouchers
-- [ ] Confirmation dialog in frontend
-- [ ] Basket total recalculated after removal
-- [ ] Unit tests passing
+- [x] `DELETE /api/v1/baskets/{basketId}/items/{itemId}` endpoint
+- [x] Voucher reversal on item removal
+- [x] Stock restoration for FREE_PRODUCT vouchers
+- [x] Confirmation dialog in frontend
+- [x] Basket total recalculated after removal
+- [x] Unit tests passing

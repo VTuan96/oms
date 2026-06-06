@@ -1,9 +1,9 @@
-# Story 3.1: Add New Product
+﻿# Story 3.1: Add New Product
 
 **Epic:** 3 - Product Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -97,9 +97,9 @@ So that I can offer it for sale.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/products` endpoint with validation
-- [ ] Product code uniqueness check
-- [ ] Auto-variant generation for CONTACT_LENS (0.0–8.0 in 0.5 steps)
-- [ ] Direct quantity for ACCESSORIES
-- [ ] Frontend dynamic form based on product type
-- [ ] Unit tests passing
+- [x] `POST /api/v1/products` endpoint with validation
+- [x] Product code uniqueness check
+- [x] Auto-variant generation for CONTACT_LENS (0.0–8.0 in 0.5 steps)
+- [x] Direct quantity for ACCESSORIES
+- [x] Frontend dynamic form based on product type
+- [x] Unit tests passing

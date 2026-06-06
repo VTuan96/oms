@@ -1,9 +1,9 @@
-# Story 11.1: Voucher CRUD
+﻿# Story 11.1: Voucher CRUD
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -105,8 +105,8 @@ public enum GiftCategory { CONTACT_LENS, ACCESSORIES }
 
 ## Definition of Done
 
-- [ ] Voucher CRUD endpoints with validation
-- [ ] Code uniqueness check
-- [ ] All 4 enums: VoucherType, VoucherStatus, DiscountType, GiftCategory
-- [ ] Frontend voucher list and form
-- [ ] Unit tests passing
+- [x] Voucher CRUD endpoints with validation
+- [x] Code uniqueness check
+- [x] All 4 enums: VoucherType, VoucherStatus, DiscountType, GiftCategory
+- [x] Frontend voucher list and form
+- [x] Unit tests passing

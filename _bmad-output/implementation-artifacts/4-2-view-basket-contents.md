@@ -1,9 +1,9 @@
-# Story 4.2: View Basket Contents
+﻿# Story 4.2: View Basket Contents
 
 **Epic:** 4 - Basket System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -82,8 +82,8 @@ So that I can see selected products, quantities, and totals before placing an or
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/baskets` returns all items with product/variant details
-- [ ] Total amount calculation
-- [ ] Empty basket state handling
-- [ ] Frontend basket view with item table and totals
-- [ ] Unit tests passing
+- [x] `GET /api/v1/baskets` returns all items with product/variant details
+- [x] Total amount calculation
+- [x] Empty basket state handling
+- [x] Frontend basket view with item table and totals
+- [x] Unit tests passing

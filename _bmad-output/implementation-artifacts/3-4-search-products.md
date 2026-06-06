@@ -1,9 +1,9 @@
-# Story 3.4: Search Products
+﻿# Story 3.4: Search Products
 
 **Epic:** 3 - Product Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -70,7 +70,7 @@ So that I can quickly find specific products.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/products` with name/code search params
-- [ ] Pagination (default 20/page)
-- [ ] Frontend search input with debouncing
-- [ ] Unit tests passing
+- [x] `GET /api/v1/products` with name/code search params
+- [x] Pagination (default 20/page)
+- [x] Frontend search input with debouncing
+- [x] Unit tests passing

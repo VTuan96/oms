@@ -1,9 +1,9 @@
-# Story 2.5: Filter Customers by Type
+﻿# Story 2.5: Filter Customers by Type
 
 **Epic:** 2 - Customer Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -61,7 +61,7 @@ So that I can view specific customer segments.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/customers?type=` filter parameter
-- [ ] Frontend type filter dropdown
-- [ ] Combined search + filter
-- [ ] Unit tests passing
+- [x] `GET /api/v1/customers?type=` filter parameter
+- [x] Frontend type filter dropdown
+- [x] Combined search + filter
+- [x] Unit tests passing

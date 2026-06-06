@@ -1,9 +1,9 @@
-# Story 14.3: Reverse Points on Order Return
+﻿# Story 14.3: Reverse Points on Order Return
 
 **Epic:** 14 - Loyalty Point System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -88,10 +88,10 @@ So that customers don't keep points for returned purchases.
 
 ## Definition of Done
 
-- [ ] `LoyaltyService.reversePoints()` with idempotency check
-- [ ] Only currentPoint decreased, lifetimePoint unchanged
-- [ ] Original EARN transaction marked REVERSED
-- [ ] REVERSE PointTransaction created
-- [ ] orderPointStatus: EARNED → REVERSED
-- [ ] Wired into OrderService RETURNED branch
-- [ ] Unit tests passing
+- [x] `LoyaltyService.reversePoints()` with idempotency check
+- [x] Only currentPoint decreased, lifetimePoint unchanged
+- [x] Original EARN transaction marked REVERSED
+- [x] REVERSE PointTransaction created
+- [x] orderPointStatus: EARNED → REVERSED
+- [x] Wired into OrderService RETURNED branch
+- [x] Unit tests passing

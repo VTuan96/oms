@@ -1,9 +1,9 @@
-# Story 7.4: CSV Export
+﻿# Story 7.4: CSV Export
 
 **Epic:** 7 - Reporting & Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -78,8 +78,8 @@ So that I can analyze data in external tools like Excel.
 
 ## Definition of Done
 
-- [ ] CSV export for Orders, Inventory, and Sales reports
-- [ ] Exports respect active filters
-- [ ] Proper CSV headers and formatting
-- [ ] Frontend export buttons with blob download
-- [ ] Unit tests passing
+- [x] CSV export for Orders, Inventory, and Sales reports
+- [x] Exports respect active filters
+- [x] Proper CSV headers and formatting
+- [x] Frontend export buttons with blob download
+- [x] Unit tests passing

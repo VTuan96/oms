@@ -1,9 +1,9 @@
-# Story 8.2: XLSX Export
+﻿# Story 8.2: XLSX Export
 
 **Epic:** 8 - Inventory XLSX Import/Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -82,9 +82,9 @@ So that I can share or archive inventory snapshots externally.
 
 ## Definition of Done
 
-- [ ] XLSX export with fixed column layout matching import format
-- [ ] Export deduction (stock reduced by exported quantity)
-- [ ] ProductStockEvent (INVENTORY_EXPORT) per deduction
-- [ ] InventoryRecord and InventoryRow created for export
-- [ ] Frontend export button with blob download
-- [ ] Unit tests passing
+- [x] XLSX export with fixed column layout matching import format
+- [x] Export deduction (stock reduced by exported quantity)
+- [x] ProductStockEvent (INVENTORY_EXPORT) per deduction
+- [x] InventoryRecord and InventoryRow created for export
+- [x] Frontend export button with blob download
+- [x] Unit tests passing

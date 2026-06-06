@@ -1,9 +1,9 @@
-# Story 8.4: XLSX Template Download
+﻿# Story 8.4: XLSX Template Download
 
 **Epic:** 8 - Inventory XLSX Import/Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -56,7 +56,7 @@ So that I can prepare import files with the correct column structure.
 
 ## Definition of Done
 
-- [ ] Template download button on inventory screen
-- [ ] XLSX template with correct column headers
-- [ ] Frontend download triggers browser save
-- [ ] Unit tests passing
+- [x] Template download button on inventory screen
+- [x] XLSX template with correct column headers
+- [x] Frontend download triggers browser save
+- [x] Unit tests passing

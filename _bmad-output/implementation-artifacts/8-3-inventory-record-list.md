@@ -1,9 +1,9 @@
-# Story 8.3: Inventory Record List
+﻿# Story 8.3: Inventory Record List
 
 **Epic:** 8 - Inventory XLSX Import/Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -76,8 +76,8 @@ So that I can see the history of all imports and exports.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/inventory` paginated record list
-- [ ] `GET /api/v1/inventory/{id}` record detail with rows
-- [ ] Row status color coding (SUCCESS/FAILED/PARTIAL)
-- [ ] Frontend list and detail views
-- [ ] Unit tests passing
+- [x] `GET /api/v1/inventory` paginated record list
+- [x] `GET /api/v1/inventory/{id}` record detail with rows
+- [x] Row status color coding (SUCCESS/FAILED/PARTIAL)
+- [x] Frontend list and detail views
+- [x] Unit tests passing

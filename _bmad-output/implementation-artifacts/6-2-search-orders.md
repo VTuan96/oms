@@ -1,9 +1,9 @@
-# Story 6.2: Search Orders
+﻿# Story 6.2: Search Orders
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -72,8 +72,8 @@ So that I can find specific orders quickly.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/orders?customerName=&orderId=` search params
-- [ ] Partial match on customer name and order ID
-- [ ] Combined with date/status filters
-- [ ] Frontend debounced search input
-- [ ] Unit tests passing
+- [x] `GET /api/v1/orders?customerName=&orderId=` search params
+- [x] Partial match on customer name and order ID
+- [x] Combined with date/status filters
+- [x] Frontend debounced search input
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 2.6: View Customer Order History
+﻿# Story 2.6: View Customer Order History
 
 **Epic:** 2 - Customer Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -64,7 +64,7 @@ So that I can see their past purchases.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/customers/{id}/orders` endpoint with pagination
-- [ ] Frontend order history modal
-- [ ] Navigation to order detail
-- [ ] Unit tests passing
+- [x] `GET /api/v1/customers/{id}/orders` endpoint with pagination
+- [x] Frontend order history modal
+- [x] Navigation to order detail
+- [x] Unit tests passing

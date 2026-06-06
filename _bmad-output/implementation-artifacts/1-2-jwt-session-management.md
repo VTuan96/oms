@@ -1,9 +1,9 @@
-# Story 1.2: JWT Session Management
+﻿# Story 1.2: JWT Session Management
 
 **Epic:** 1 - User Authentication  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -75,8 +75,8 @@ So that I stay authenticated without re-entering credentials.
 
 ## Definition of Done
 
-- [ ] `JwtAuthFilter` validates tokens on all protected endpoints
-- [ ] 401 response on expired/invalid tokens
-- [ ] `AuthInterceptor` attaches Bearer token to all requests
-- [ ] Logout clears token and redirects to login
-- [ ] Unit tests passing
+- [x] `JwtAuthFilter` validates tokens on all protected endpoints
+- [x] 401 response on expired/invalid tokens
+- [x] `AuthInterceptor` attaches Bearer token to all requests
+- [x] Logout clears token and redirects to login
+- [x] Unit tests passing

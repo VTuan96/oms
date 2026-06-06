@@ -1,9 +1,9 @@
-# Story 6.3: Filter Orders by Date
+﻿# Story 6.3: Filter Orders by Date
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -69,8 +69,8 @@ So that I can see orders from specific time periods.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/orders?from=&to=` date range filter
-- [ ] Predefined date range buttons
-- [ ] Custom date picker
-- [ ] Frontend filter UI with active highlight
-- [ ] Unit tests passing
+- [x] `GET /api/v1/orders?from=&to=` date range filter
+- [x] Predefined date range buttons
+- [x] Custom date picker
+- [x] Frontend filter UI with active highlight
+- [x] Unit tests passing

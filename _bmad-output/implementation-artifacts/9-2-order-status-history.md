@@ -1,9 +1,9 @@
-# Story 9.2: Order Status History
+﻿# Story 9.2: Order Status History
 
 **Epic:** 9 - History Tracking  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -77,8 +77,8 @@ So that I can track its progression through the fulfillment lifecycle.
 
 ## Definition of Done
 
-- [ ] `OrderStatusEvent` created on every status transition
-- [ ] `GET /api/v1/orders/{id}/history` returns event list
-- [ ] Sorted by timestamp descending
-- [ ] Frontend status history modal
-- [ ] Unit tests passing
+- [x] `OrderStatusEvent` created on every status transition
+- [x] `GET /api/v1/orders/{id}/history` returns event list
+- [x] Sorted by timestamp descending
+- [x] Frontend status history modal
+- [x] Unit tests passing

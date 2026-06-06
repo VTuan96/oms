@@ -1,9 +1,9 @@
-# Story 10.1: Product Type Field
+﻿# Story 10.1: Product Type Field
 
 **Epic:** 10 - Product Type Classification & Variants  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -87,7 +87,7 @@ public enum ProductType {
 
 ## Definition of Done
 
-- [ ] `ProductType` enum with CONTACT_LENS and ACCESSORIES
-- [ ] Type field on Product entity with `@Enumerated(EnumType.STRING)`
-- [ ] Form adapts based on type selection
-- [ ] Unit tests passing
+- [x] `ProductType` enum with CONTACT_LENS and ACCESSORIES
+- [x] Type field on Product entity with `@Enumerated(EnumType.STRING)`
+- [x] Form adapts based on type selection
+- [x] Unit tests passing

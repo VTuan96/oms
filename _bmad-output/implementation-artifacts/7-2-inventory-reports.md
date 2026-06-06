@@ -1,9 +1,9 @@
-# Story 7.2: Inventory Reports
+﻿# Story 7.2: Inventory Reports
 
 **Epic:** 7 - Reporting & Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -74,8 +74,8 @@ So that I can see current stock levels and product data at a glance.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/reports/inventory` returns all products with stock data
-- [ ] Stock calculated correctly per product type
-- [ ] Total value calculation
-- [ ] Frontend inventory report table
-- [ ] Unit tests passing
+- [x] `GET /api/v1/reports/inventory` returns all products with stock data
+- [x] Stock calculated correctly per product type
+- [x] Total value calculation
+- [x] Frontend inventory report table
+- [x] Unit tests passing

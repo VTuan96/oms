@@ -1,9 +1,9 @@
-# Story 5.1: Create Order from Basket
+﻿# Story 5.1: Create Order from Basket
 
 **Epic:** 5 - Order Creation  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -106,11 +106,11 @@ So that I can finalize a customer's purchase.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/baskets/convert` creates order with line items
-- [ ] Stock validation before order creation
-- [ ] Stock decrement with ProductStockEvent (ORDER_DEDUCTION)
-- [ ] `orderPointStatus` set to PENDING on new orders
-- [ ] Voucher applications carried through to order line items
-- [ ] Basket cleared after successful order
-- [ ] Frontend customer selection and order creation flow
-- [ ] Unit tests passing
+- [x] `POST /api/v1/baskets/convert` creates order with line items
+- [x] Stock validation before order creation
+- [x] Stock decrement with ProductStockEvent (ORDER_DEDUCTION)
+- [x] `orderPointStatus` set to PENDING on new orders
+- [x] Voucher applications carried through to order line items
+- [x] Basket cleared after successful order
+- [x] Frontend customer selection and order creation flow
+- [x] Unit tests passing

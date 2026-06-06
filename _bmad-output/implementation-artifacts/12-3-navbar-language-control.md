@@ -1,9 +1,9 @@
-# Story 12.3: Navbar Language Control
+﻿# Story 12.3: Navbar Language Control
 
 **Epic:** 12 - Multi-Language Support  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -67,9 +67,9 @@ So that I can easily switch languages from any screen.
 
 ## Definition of Done
 
-- [ ] Language switcher in navbar visible on all screens
-- [ ] Dropdown/toggle with VI and EN options
-- [ ] Instant language update on selection
-- [ ] Current language displayed
-- [ ] Persistence via localStorage
-- [ ] Unit tests passing
+- [x] Language switcher in navbar visible on all screens
+- [x] Dropdown/toggle with VI and EN options
+- [x] Instant language update on selection
+- [x] Current language displayed
+- [x] Persistence via localStorage
+- [x] Unit tests passing

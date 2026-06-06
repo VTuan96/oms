@@ -1,9 +1,9 @@
-# Story 14.2: Earn Points on Order Confirmation
+﻿# Story 14.2: Earn Points on Order Confirmation
 
 **Epic:** 14 - Loyalty Point System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -86,10 +86,10 @@ if (newStatus == OrderStatus.CONFIRMED) {
 
 ## Definition of Done
 
-- [ ] `LoyaltyService.earnPoints()` with idempotency check
-- [ ] Points added to both currentPoint and lifetimePoint
-- [ ] PointTransaction (EARN) created
-- [ ] orderPointStatus: PENDING → EARNED
-- [ ] Wired into OrderService.updateStatus() CONFIRMED branch
-- [ ] Pessimistic locking on customer row
-- [ ] Unit tests passing
+- [x] `LoyaltyService.earnPoints()` with idempotency check
+- [x] Points added to both currentPoint and lifetimePoint
+- [x] PointTransaction (EARN) created
+- [x] orderPointStatus: PENDING → EARNED
+- [x] Wired into OrderService.updateStatus() CONFIRMED branch
+- [x] Pessimistic locking on customer row
+- [x] Unit tests passing

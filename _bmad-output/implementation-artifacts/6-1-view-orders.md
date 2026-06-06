@@ -1,9 +1,9 @@
-# Story 6.1: View Orders
+﻿# Story 6.1: View Orders
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -76,8 +76,8 @@ So that I can monitor order history and status.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/orders` endpoint with pagination
-- [ ] Sorted by date descending
-- [ ] Frontend order list table with status badges
-- [ ] Navigation to order detail on row click
-- [ ] Unit tests passing
+- [x] `GET /api/v1/orders` endpoint with pagination
+- [x] Sorted by date descending
+- [x] Frontend order list table with status badges
+- [x] Navigation to order detail on row click
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 3.3: Delete Product
+﻿# Story 3.3: Delete Product
 
 **Epic:** 3 - Product Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -67,8 +67,8 @@ So that I can remove discontinued items.
 
 ## Definition of Done
 
-- [ ] `DELETE /api/v1/products/{id}` endpoint
-- [ ] Order existence check prevents deletion
-- [ ] Cascade delete of ProductVariant records
-- [ ] Confirmation dialog in frontend
-- [ ] Unit tests passing
+- [x] `DELETE /api/v1/products/{id}` endpoint
+- [x] Order existence check prevents deletion
+- [x] Cascade delete of ProductVariant records
+- [x] Confirmation dialog in frontend
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 11.7: Voucher Reversal on Cancellation
+﻿# Story 11.7: Voucher Reversal on Cancellation
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -89,10 +89,10 @@ if (newStatus == OrderStatus.CANCELLED) {
 
 ## Definition of Done
 
-- [ ] `VoucherService.reverseApplicationsForOrder()` restores stock for FREE_PRODUCT vouchers
-- [ ] VoucherApplication deleted on reversal
-- [ ] Voucher status reset to ACTIVE
-- [ ] ProductStockEvent (VOUCHER_REVERSAL) created per stock restoration
-- [ ] Works for both CANCELLED and RETURNED status transitions
-- [ ] All side effects in same transaction
-- [ ] Unit tests passing
+- [x] `VoucherService.reverseApplicationsForOrder()` restores stock for FREE_PRODUCT vouchers
+- [x] VoucherApplication deleted on reversal
+- [x] Voucher status reset to ACTIVE
+- [x] ProductStockEvent (VOUCHER_REVERSAL) created per stock restoration
+- [x] Works for both CANCELLED and RETURNED status transitions
+- [x] All side effects in same transaction
+- [x] Unit tests passing

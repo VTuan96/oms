@@ -1,9 +1,9 @@
-# Story 6.6: Finalize Order
+﻿# Story 6.6: Finalize Order
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -107,10 +107,10 @@ So that the order status progresses through its lifecycle.
 
 ## Definition of Done
 
-- [ ] `PATCH /api/v1/orders/{id}/status` with transition validation
-- [ ] DRAFT → CONFIRMED: points earned, OrderStatusEvent recorded
-- [ ] CANCELLED/RETURNED: stock restored, vouchers reversed, points reversed
-- [ ] Invalid transitions rejected with error
-- [ ] Confirmation dialogs in frontend
-- [ ] Action buttons conditional on order status
-- [ ] Unit tests passing
+- [x] `PATCH /api/v1/orders/{id}/status` with transition validation
+- [x] DRAFT → CONFIRMED: points earned, OrderStatusEvent recorded
+- [x] CANCELLED/RETURNED: stock restored, vouchers reversed, points reversed
+- [x] Invalid transitions rejected with error
+- [x] Confirmation dialogs in frontend
+- [x] Action buttons conditional on order status
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 10.6: Basket Variant Selection
+﻿# Story 10.6: Basket Variant Selection
 
 **Epic:** 10 - Product Type Classification & Variants  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -80,10 +80,10 @@ So that I order the correct optical power.
 
 ## Definition of Done
 
-- [ ] Variant selector for CONTACT_LENS products before basket add
-- [ ] Power options with stock quantities displayed
-- [ ] Stock validation per variant
-- [ ] variantId stored on BasketItem
-- [ ] ACCESSORIES products skip variant selector
-- [ ] Frontend variant dropdown with stock display
-- [ ] Unit tests passing
+- [x] Variant selector for CONTACT_LENS products before basket add
+- [x] Power options with stock quantities displayed
+- [x] Stock validation per variant
+- [x] variantId stored on BasketItem
+- [x] ACCESSORIES products skip variant selector
+- [x] Frontend variant dropdown with stock display
+- [x] Unit tests passing

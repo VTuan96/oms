@@ -1,9 +1,9 @@
-# Story 9.3: Product Stock History
+﻿# Story 9.3: Product Stock History
 
 **Epic:** 9 - History Tracking  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -85,8 +85,8 @@ So that I can understand why and when inventory levels changed.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/products/{id}/history` with optional variantId filter
-- [ ] ProductStockEvent created at every stock-changing operation
-- [ ] Source labels displayed as human-readable text
-- [ ] Frontend stock history modal with variant filter
-- [ ] Unit tests passing
+- [x] `GET /api/v1/products/{id}/history` with optional variantId filter
+- [x] ProductStockEvent created at every stock-changing operation
+- [x] Source labels displayed as human-readable text
+- [x] Frontend stock history modal with variant filter
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 12.2: Translation Files
+﻿# Story 12.2: Translation Files
 
 **Epic:** 12 - Multi-Language Support  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -83,8 +83,8 @@ So that translations can be maintained and extended separately from code.
 
 ## Definition of Done
 
-- [ ] `en.json` and `vi.json` translation files created
-- [ ] Feature-based key organization
-- [ ] All UI text externalized (no hardcoded strings)
-- [ ] Translation loading via service
-- [ ] Unit tests passing
+- [x] `en.json` and `vi.json` translation files created
+- [x] Feature-based key organization
+- [x] All UI text externalized (no hardcoded strings)
+- [x] Translation loading via service
+- [x] Unit tests passing

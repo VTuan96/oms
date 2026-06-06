@@ -1,9 +1,9 @@
-# Story 1.3: User Account Management
+﻿# Story 1.3: User Account Management
 
 **Epic:** 1 - User Authentication  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -84,9 +84,9 @@ So that I can control who has access to the system.
 
 ## Definition of Done
 
-- [ ] User CRUD endpoints implemented
-- [ ] Email uniqueness validation
-- [ ] BCrypt password hashing (strength 10)
-- [ ] Soft delete (active=false)
-- [ ] Frontend user management UI
-- [ ] Unit tests passing
+- [x] User CRUD endpoints implemented
+- [x] Email uniqueness validation
+- [x] BCrypt password hashing (strength 10)
+- [x] Soft delete (active=false)
+- [x] Frontend user management UI
+- [x] Unit tests passing

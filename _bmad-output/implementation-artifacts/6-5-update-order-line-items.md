@@ -1,9 +1,9 @@
-# Story 6.5: Update Order Line Items
+﻿# Story 6.5: Update Order Line Items
 
 **Epic:** 6 - Order Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -89,10 +89,10 @@ So that I can correct mistakes before the order is finalized.
 
 ## Definition of Done
 
-- [ ] `PUT /api/v1/orders/{orderId}/items/{itemId}` update quantity
-- [ ] `DELETE /api/v1/orders/{orderId}/items/{itemId}` remove line item
-- [ ] Stock validation and restoration on changes
-- [ ] Order totals recalculated after changes
-- [ ] Only DRAFT orders editable
-- [ ] Frontend edit controls conditional on status
-- [ ] Unit tests passing
+- [x] `PUT /api/v1/orders/{orderId}/items/{itemId}` update quantity
+- [x] `DELETE /api/v1/orders/{orderId}/items/{itemId}` remove line item
+- [x] Stock validation and restoration on changes
+- [x] Order totals recalculated after changes
+- [x] Only DRAFT orders editable
+- [x] Frontend edit controls conditional on status
+- [x] Unit tests passing

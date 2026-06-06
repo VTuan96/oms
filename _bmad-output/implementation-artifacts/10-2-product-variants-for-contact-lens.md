@@ -1,9 +1,9 @@
-# Story 10.2: Product Variants for Contact Lens
+﻿# Story 10.2: Product Variants for Contact Lens
 
 **Epic:** 10 - Product Type Classification & Variants  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -78,9 +78,9 @@ So that each optical power has its own independent stock quantity.
 
 ## Definition of Done
 
-- [ ] `ProductVariant` entity with power and quantity fields
-- [ ] Auto-generation of 17 power variants on CONTACT_LENS product creation
-- [ ] Total stock calculated from variant quantities
-- [ ] Pessimistic locking on `ProductVariantRepository.findByIdForUpdate()`
-- [ ] Frontend variant display
-- [ ] Unit tests passing
+- [x] `ProductVariant` entity with power and quantity fields
+- [x] Auto-generation of 17 power variants on CONTACT_LENS product creation
+- [x] Total stock calculated from variant quantities
+- [x] Pessimistic locking on `ProductVariantRepository.findByIdForUpdate()`
+- [x] Frontend variant display
+- [x] Unit tests passing

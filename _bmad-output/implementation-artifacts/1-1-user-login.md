@@ -1,9 +1,9 @@
-# Story 1.1: User Login
+﻿# Story 1.1: User Login
 
 **Epic:** 1 - User Authentication  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -89,11 +89,11 @@ So that I can access the system.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/auth/login` endpoint returns JWT token on valid credentials
-- [ ] Returns 401 with descriptive error on invalid credentials
-- [ ] BCrypt password hashing (strength 10)
-- [ ] `JwtAuthFilter` validates Bearer tokens on all protected endpoints
-- [ ] Frontend login form with reactive form validation
-- [ ] `AuthInterceptor` attaches token to all API requests
-- [ ] `AuthGuard` protects routes
-- [ ] Unit tests passing
+- [x] `POST /api/v1/auth/login` endpoint returns JWT token on valid credentials
+- [x] Returns 401 with descriptive error on invalid credentials
+- [x] BCrypt password hashing (strength 10)
+- [x] `JwtAuthFilter` validates Bearer tokens on all protected endpoints
+- [x] Frontend login form with reactive form validation
+- [x] `AuthInterceptor` attaches token to all API requests
+- [x] `AuthGuard` protects routes
+- [x] Unit tests passing

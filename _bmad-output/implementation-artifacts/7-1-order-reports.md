@@ -1,9 +1,9 @@
-# Story 7.1: Order Reports
+﻿# Story 7.1: Order Reports
 
 **Epic:** 7 - Reporting & Export  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -77,8 +77,8 @@ So that I can analyze sales performance by date range and customer.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/reports/orders` with date range and status filters
-- [ ] Customer view (grouped) and Orders view (flat) toggle
-- [ ] Status filter chips (Confirmed, Cancelled, Returned)
-- [ ] Frontend reports tab with Orders view
-- [ ] Unit tests passing
+- [x] `GET /api/v1/reports/orders` with date range and status filters
+- [x] Customer view (grouped) and Orders view (flat) toggle
+- [x] Status filter chips (Confirmed, Cancelled, Returned)
+- [x] Frontend reports tab with Orders view
+- [x] Unit tests passing

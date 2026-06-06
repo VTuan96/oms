@@ -1,9 +1,9 @@
-# Story 4.1: Add Product to Basket
+﻿# Story 4.1: Add Product to Basket
 
 **Epic:** 4 - Basket System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -89,9 +89,9 @@ So that I can prepare an order.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/baskets` endpoint with stock validation
-- [ ] Duplicate item increments quantity
-- [ ] CONTACT_LENS variant selection required before adding
-- [ ] Basket per customer, auto-created on first item
-- [ ] Frontend add-to-basket with variant selector
-- [ ] Unit tests passing
+- [x] `POST /api/v1/baskets` endpoint with stock validation
+- [x] Duplicate item increments quantity
+- [x] CONTACT_LENS variant selection required before adding
+- [x] Basket per customer, auto-created on first item
+- [x] Frontend add-to-basket with variant selector
+- [x] Unit tests passing

@@ -1,9 +1,9 @@
-# Story 4.5: Basket Persistence
+﻿# Story 4.5: Basket Persistence
 
 **Epic:** 4 - Basket System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -78,8 +78,8 @@ So that I don't lose my selections when I navigate away.
 
 ## Definition of Done
 
-- [ ] Basket persisted in database per customer
-- [ ] Survives navigation and browser restart
-- [ ] Cleared after successful order creation
-- [ ] Frontend loads basket from backend on login
-- [ ] Unit tests passing
+- [x] Basket persisted in database per customer
+- [x] Survives navigation and browser restart
+- [x] Cleared after successful order creation
+- [x] Frontend loads basket from backend on login
+- [x] Unit tests passing

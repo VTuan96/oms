@@ -1,9 +1,9 @@
-# Story 11.2: Discount Vouchers
+﻿# Story 11.2: Discount Vouchers
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -83,9 +83,9 @@ So that customers receive price reductions on specific products.
 
 ## Definition of Done
 
-- [ ] FIXED and PERCENTAGE discount calculation
-- [ ] Discount capped at item price
-- [ ] VoucherApplication snapshot created
-- [ ] Voucher validation (active, not expired, not used)
-- [ ] Frontend voucher apply flow
-- [ ] Unit tests passing
+- [x] FIXED and PERCENTAGE discount calculation
+- [x] Discount capped at item price
+- [x] VoucherApplication snapshot created
+- [x] Voucher validation (active, not expired, not used)
+- [x] Frontend voucher apply flow
+- [x] Unit tests passing

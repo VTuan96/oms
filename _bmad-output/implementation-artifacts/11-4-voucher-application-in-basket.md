@@ -1,9 +1,9 @@
-# Story 11.4: Voucher Application in Basket
+﻿# Story 11.4: Voucher Application in Basket
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -89,11 +89,11 @@ So that discounts apply to specific products and can be reversed.
 
 ## Definition of Done
 
-- [ ] `POST /api/v1/baskets/{id}/items/{id}/vouchers` apply endpoint
-- [ ] `DELETE /api/v1/baskets/{id}/items/{id}/vouchers/{id}` remove endpoint
-- [ ] VoucherApplication snapshot created on apply
-- [ ] Stock restored on FREE_PRODUCT voucher removal
-- [ ] One voucher per item enforcement
-- [ ] Basket total recalculated
-- [ ] Frontend apply/remove UI with price display
-- [ ] Unit tests passing
+- [x] `POST /api/v1/baskets/{id}/items/{id}/vouchers` apply endpoint
+- [x] `DELETE /api/v1/baskets/{id}/items/{id}/vouchers/{id}` remove endpoint
+- [x] VoucherApplication snapshot created on apply
+- [x] Stock restored on FREE_PRODUCT voucher removal
+- [x] One voucher per item enforcement
+- [x] Basket total recalculated
+- [x] Frontend apply/remove UI with price display
+- [x] Unit tests passing

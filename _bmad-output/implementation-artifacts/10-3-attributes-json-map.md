@@ -1,9 +1,9 @@
-# Story 10.3: Attributes JSON Map
+﻿# Story 10.3: Attributes JSON Map
 
 **Epic:** 10 - Product Type Classification & Variants  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -78,8 +78,8 @@ So that I can track additional product data beyond the standard fields.
 
 ## Definition of Done
 
-- [ ] `Product.attributes` JSON column
-- [ ] CRUD operations for attributes
-- [ ] Jackson serialization/deserialization
-- [ ] Frontend dynamic key-value editor
-- [ ] Unit tests passing
+- [x] `Product.attributes` JSON column
+- [x] CRUD operations for attributes
+- [x] Jackson serialization/deserialization
+- [x] Frontend dynamic key-value editor
+- [x] Unit tests passing

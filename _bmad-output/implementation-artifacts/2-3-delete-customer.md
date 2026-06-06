@@ -1,9 +1,9 @@
-# Story 2.3: Delete Customer
+﻿# Story 2.3: Delete Customer
 
 **Epic:** 2 - Customer Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -66,7 +66,7 @@ So that I can remove obsolete records.
 
 ## Definition of Done
 
-- [ ] `DELETE /api/v1/customers/{id}` endpoint
-- [ ] Order existence check prevents deletion
-- [ ] Confirmation dialog in frontend
-- [ ] Unit tests passing
+- [x] `DELETE /api/v1/customers/{id}` endpoint
+- [x] Order existence check prevents deletion
+- [x] Confirmation dialog in frontend
+- [x] Unit tests passing

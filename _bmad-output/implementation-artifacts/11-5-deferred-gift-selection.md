@@ -1,9 +1,9 @@
-# Story 11.5: Deferred Gift Selection
+﻿# Story 11.5: Deferred Gift Selection
 
 **Epic:** 11 - Voucher System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -79,9 +79,9 @@ So that customers can choose their preferred free item.
 
 ## Definition of Done
 
-- [ ] Gift product selection endpoint returns filtered products
-- [ ] Contact lens variant selection in modal
-- [ ] Accessories direct product selection
-- [ ] VoucherApplication stores selected product/variant
-- [ ] Frontend gift selection modal
-- [ ] Unit tests passing
+- [x] Gift product selection endpoint returns filtered products
+- [x] Contact lens variant selection in modal
+- [x] Accessories direct product selection
+- [x] VoucherApplication stores selected product/variant
+- [x] Frontend gift selection modal
+- [x] Unit tests passing

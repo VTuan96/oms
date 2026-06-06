@@ -1,9 +1,9 @@
-# Story 14.1: Customer Point Fields & Database Schema
+﻿# Story 14.1: Customer Point Fields & Database Schema
 
 **Epic:** 14 - Loyalty Point System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -103,10 +103,10 @@ So that loyalty point balances and history can be tracked per customer.
 
 ## Definition of Done
 
-- [ ] Flyway V28 migration with all schema changes
-- [ ] Customer entity updated with point fields
-- [ ] Order entity updated with orderPointStatus
-- [ ] PointTransaction entity and enums created
-- [ ] CustomerResponse includes point fields
-- [ ] Frontend Customer model updated
-- [ ] Unit tests passing
+- [x] Flyway V28 migration with all schema changes
+- [x] Customer entity updated with point fields
+- [x] Order entity updated with orderPointStatus
+- [x] PointTransaction entity and enums created
+- [x] CustomerResponse includes point fields
+- [x] Frontend Customer model updated
+- [x] Unit tests passing

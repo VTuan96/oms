@@ -1,9 +1,9 @@
-# Story 14.4: Point Transaction History
+﻿# Story 14.4: Point Transaction History
 
 **Epic:** 14 - Loyalty Point System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -80,8 +80,8 @@ So that I can audit all point changes and understand their balance.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/customers/{id}/points/history` with pagination
-- [ ] Sorted by date descending
-- [ ] Transaction type colored badges
-- [ ] Frontend points history modal
-- [ ] Unit tests passing
+- [x] `GET /api/v1/customers/{id}/points/history` with pagination
+- [x] Sorted by date descending
+- [x] Transaction type colored badges
+- [x] Frontend points history modal
+- [x] Unit tests passing

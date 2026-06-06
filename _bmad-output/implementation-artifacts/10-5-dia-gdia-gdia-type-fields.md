@@ -1,9 +1,9 @@
-# Story 10.5: DIA, GDIA, GDIA_TYPE Fields
+﻿# Story 10.5: DIA, GDIA, GDIA_TYPE Fields
 
 **Epic:** 10 - Product Type Classification & Variants  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -88,9 +88,9 @@ public enum GDiaType {
 
 ## Definition of Done
 
-- [ ] dia, gdia fields on Product entity (BigDecimal)
-- [ ] GDiaType enum
-- [ ] Fields visible only for CONTACT_LENS products
-- [ ] Included in XLSX import/export
-- [ ] Used in product search/filter
-- [ ] Unit tests passing
+- [x] dia, gdia fields on Product entity (BigDecimal)
+- [x] GDiaType enum
+- [x] Fields visible only for CONTACT_LENS products
+- [x] Included in XLSX import/export
+- [x] Used in product search/filter
+- [x] Unit tests passing

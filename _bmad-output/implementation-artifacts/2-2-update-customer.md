@@ -1,9 +1,9 @@
-# Story 2.2: Update Customer
+﻿# Story 2.2: Update Customer
 
 **Epic:** 2 - Customer Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -62,7 +62,7 @@ So that I can keep customer records current.
 
 ## Definition of Done
 
-- [ ] `PUT /api/v1/customers/{id}` endpoint with validation
-- [ ] Phone uniqueness check on update
-- [ ] Frontend form pre-population for edit mode
-- [ ] Unit tests passing
+- [x] `PUT /api/v1/customers/{id}` endpoint with validation
+- [x] Phone uniqueness check on update
+- [x] Frontend form pre-population for edit mode
+- [x] Unit tests passing

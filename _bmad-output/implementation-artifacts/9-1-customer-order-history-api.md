@@ -1,9 +1,9 @@
-# Story 9.1: Customer Order History API
+﻿# Story 9.1: Customer Order History API
 
 **Epic:** 9 - History Tracking  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -79,8 +79,8 @@ So that I can see all their past purchases in one place.
 
 ## Definition of Done
 
-- [ ] `GET /api/v1/customers/{id}/orders` with pagination
-- [ ] Sorted by date descending
-- [ ] Frontend modal with order table
-- [ ] Navigation to order detail from modal
-- [ ] Unit tests passing
+- [x] `GET /api/v1/customers/{id}/orders` with pagination
+- [x] Sorted by date descending
+- [x] Frontend modal with order table
+- [x] Navigation to order detail from modal
+- [x] Unit tests passing

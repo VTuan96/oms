@@ -1,9 +1,9 @@
-# Story 3.2: Update Product
+﻿# Story 3.2: Update Product
 
 **Epic:** 3 - Product Management  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -80,9 +80,9 @@ So that I can change prices, names, attributes, or optical parameters.
 
 ## Definition of Done
 
-- [ ] `PUT /api/v1/products/{id}` endpoint with validation
-- [ ] Code uniqueness check on update
-- [ ] Attributes and metadata JSON map update
-- [ ] dia/gdia/gdiaType fields for CONTACT_LENS
-- [ ] Frontend edit form with attribute/metadata editors
-- [ ] Unit tests passing
+- [x] `PUT /api/v1/products/{id}` endpoint with validation
+- [x] Code uniqueness check on update
+- [x] Attributes and metadata JSON map update
+- [x] dia/gdia/gdiaType fields for CONTACT_LENS
+- [x] Frontend edit form with attribute/metadata editors
+- [x] Unit tests passing

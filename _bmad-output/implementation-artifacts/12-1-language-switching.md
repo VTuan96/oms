@@ -1,9 +1,9 @@
-# Story 12.1: Language Switching
+﻿# Story 12.1: Language Switching
 
 **Epic:** 12 - Multi-Language Support  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -75,8 +75,8 @@ So that I can use the system in my preferred language.
 
 ## Definition of Done
 
-- [ ] Language switching without page reload
-- [ ] localStorage persistence
-- [ ] Default language Vietnamese
-- [ ] HTML lang attribute updated
-- [ ] Unit tests passing
+- [x] Language switching without page reload
+- [x] localStorage persistence
+- [x] Default language Vietnamese
+- [x] HTML lang attribute updated
+- [x] Unit tests passing

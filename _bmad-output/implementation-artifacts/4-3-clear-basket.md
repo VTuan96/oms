@@ -1,9 +1,9 @@
-# Story 4.3: Clear Basket
+﻿# Story 4.3: Clear Basket
 
 **Epic:** 4 - Basket System  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -75,8 +75,8 @@ So that I can start over with an empty selection.
 
 ## Definition of Done
 
-- [ ] `DELETE /api/v1/baskets` endpoint
-- [ ] Voucher reversal on clear (stock restoration for FREE_PRODUCT)
-- [ ] Confirmation dialog in frontend
-- [ ] Basket shows empty state after clear
-- [ ] Unit tests passing
+- [x] `DELETE /api/v1/baskets` endpoint
+- [x] Voucher reversal on clear (stock restoration for FREE_PRODUCT)
+- [x] Confirmation dialog in frontend
+- [x] Basket shows empty state after clear
+- [x] Unit tests passing

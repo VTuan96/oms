@@ -1,9 +1,9 @@
-# Story 13.2: Inline Add Customer
+﻿# Story 13.2: Inline Add Customer
 
 **Epic:** 13 - Basket Customer Search Enhancement  
-**Status:** ready-for-dev  
+**Status:** done  
 **Created:** 2026-05-19  
-**Last Updated:** 2026-06-05
+**Last Updated:** 2026-06-06
 
 ---
 
@@ -76,8 +76,8 @@ So that I don't have to navigate away to the customer management page.
 
 ## Definition of Done
 
-- [ ] "Add Customer" button when search returns no results
-- [ ] Inline modal with customer form
-- [ ] Auto-select new customer after creation
-- [ ] Form validation
-- [ ] Unit tests passing
+- [x] "Add Customer" button when search returns no results
+- [x] Inline modal with customer form
+- [x] Auto-select new customer after creation
+- [x] Form validation
+- [x] Unit tests passing
