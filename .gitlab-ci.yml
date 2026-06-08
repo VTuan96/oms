@@ -54,7 +54,7 @@ deploy-uat-frontend:
   needs:
     - build-uat-frontend
   script:
-    - sudo rsync -av --delete --exclude='assets/config/config.json' frontend/angular/dist/angular/browser/ /var/www/admin-uat/
+    - sudo rsync -av --delete --exclude='assets/config/config.json' --exclude='.htaccess' frontend/angular/dist/angular/browser/ /var/www/admin-uat/
 
 # ──────────────────────────────────────────────
 # PROD — triggered by pushes to prod branch
@@ -108,4 +108,4 @@ deploy-prod-frontend:
   needs:
     - build-prod-frontend
   script:
-    - sudo rsync -av --delete --exclude='assets/config/config.json' frontend/angular/dist/angular/browser/ /var/www/admin/
+    - sudo rsync -av --delete --exclude='assets/config/config.json' --exclude='.htaccess' frontend/angular/dist/angular/browser/ /var/www/admin/
