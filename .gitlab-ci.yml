@@ -42,7 +42,7 @@ deploy-uat-backend:
   needs:
     - build-uat-backend
   script:
-    - sudo cp backend/spring-boot/target/oms-backend-*.jar /home/ec2-user/admin-lensbox-uat/oms-backend.jar
+    - sudo cp backend/spring-boot/target/oms-backend-*.jar /home/ec2-user/admin-lensbox-uat/admin-lensbox-backend-java-active.jar
     - sudo systemctl restart lensbox-backend-uat
 
 deploy-uat-frontend:
@@ -96,8 +96,8 @@ deploy-prod-backend:
   needs:
     - build-prod-backend
   script:
-    - sudo cp backend/spring-boot/target/oms-backend-*.jar /home/ec2-user/admin-lensbox/oms-backend.jar
-    - sudo systemctl restart lensbox-backend
+    - sudo cp backend/spring-boot/target/oms-backend-*.jar /home/ec2-user/admin-lensbox/admin-lensbox-backend-java-active.jar
+    - sudo systemctl restart lensbox-backend-prod
 
 deploy-prod-frontend:
   stage: deploy
