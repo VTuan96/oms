@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { CustomerService } from './customer.service';
 import { Customer, PagedResponse } from './customer.model';
-import { environment } from '../../../environments/environment';
 
 /**
  * Preservation Property Tests for Customer Service
@@ -18,7 +17,7 @@ import { environment } from '../../../environments/environment';
 describe('Customer Service - Preservation Property Tests', () => {
   let service: CustomerService;
   let httpMock: HttpTestingController;
-  const baseUrl = `${environment.apiUrl}/customers`;
+  const baseUrl = 'http://localhost:8080/api/v1/customers';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -33,11 +32,6 @@ describe('Customer Service - Preservation Property Tests', () => {
     httpMock.verify();
   });
 
-  /**
-   * Property 1: API Call Preservation
-   * For all numeric IDs, API calls work correctly and return expected data
-   * **Validates: Requirement 3.1**
-   */
   describe('Property 1: API Call Preservation', () => {
     it('should retrieve customer by numeric ID and return correct data structure', (done) => {
       const numericId = '123';
@@ -90,11 +84,6 @@ describe('Customer Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 2: Data Transformation Preservation
-   * For all numeric IDs, service data transformations work correctly
-   * **Validates: Requirement 3.2**
-   */
   describe('Property 2: Data Transformation Preservation', () => {
     it('should maintain data type consistency for customers', (done) => {
       const numericId = '100';
@@ -142,11 +131,6 @@ describe('Customer Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 3: CRUD Operation Preservation
-   * For all numeric IDs, create/read/update/delete operations work identically
-   * **Validates: Requirement 3.3**
-   */
   describe('Property 3: CRUD Operation Preservation', () => {
     it('should create customer and preserve numeric ID in response', (done) => {
       const mockCustomer: Customer = {
@@ -200,11 +184,6 @@ describe('Customer Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 4: Filtering/Sorting Preservation
-   * For all numeric IDs, filtering and sorting functionality works unchanged
-   * **Validates: Requirement 3.4**
-   */
   describe('Property 4: Filtering/Sorting Preservation', () => {
     it('should filter customers by name and type with numeric IDs', (done) => {
       const mockResponse: PagedResponse<Customer> = {
@@ -258,11 +237,6 @@ describe('Customer Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 5: Null ID Handling Preservation
-   * For all null/undefined ID values, null handling is preserved
-   * **Validates: Requirement 3.5**
-   */
   describe('Property 5: Null ID Handling Preservation', () => {
     it('should handle empty customer list', (done) => {
       const mockResponse: PagedResponse<Customer> = {

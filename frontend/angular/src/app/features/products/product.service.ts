@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { Product, PagedResponse, VariantListItem, ProductType, GDiaType } from './product.model';
 
 export interface VariantRequest {
@@ -26,9 +26,11 @@ export interface ProductRequest {
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
-  private readonly baseUrl = `${environment.apiUrl}/products`;
+  private get baseUrl(): string {
+    return `${this.config.apiUrl}/products`;
+  }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getAll(params?: {
     name?: string;

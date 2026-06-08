@@ -1,15 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { Voucher, VoucherApplication, VoucherRequest, ApplyVoucherRequest, GiftCategory } from './voucher.model';
 
 @Injectable({ providedIn: 'root' })
 export class VoucherService {
-  private readonly baseUrl = `${environment.apiUrl}/vouchers`;
-  private readonly basketUrl = `${environment.apiUrl}/baskets`;
+  private get baseUrl(): string {
+    return `${this.config.apiUrl}/vouchers`;
+  }
 
-  constructor(private http: HttpClient) {}
+  private get basketUrl(): string {
+    return `${this.config.apiUrl}/baskets`;
+  }
+
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getAll(code?: string, status?: string, giftCategory?: GiftCategory): Observable<{ data: Voucher[] }> {
     let params = new HttpParams();

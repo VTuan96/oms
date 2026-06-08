@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, tap, firstValueFrom } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 export interface CurrentUser {
   id: number;
@@ -17,11 +17,15 @@ const REFRESH_TOKEN_KEY = 'oms_refresh_token';
 export class AuthService {
   currentUser = signal<CurrentUser | null>(null);
 
-  constructor(private http: HttpClient) {}
+  private get apiUrl(): string {
+    return this.config.apiUrl;
+  }
+
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   login(email: string, password: string): Observable<void> {
     return this.http.post<{ data: { token: string; refreshToken?: string; user: CurrentUser } }>(
-      `${environment.apiUrl}/auth/login`,
+      `${this.apiUrl}/auth/login`,
       { email, password }
     ).pipe(
       tap(response => {
@@ -80,7 +84,7 @@ export class AuthService {
 
     const response = await firstValueFrom(
       this.http.post<{ data: { token: string; refreshToken?: string } }>(
-        `${environment.apiUrl}/auth/refresh`,
+        `${this.apiUrl}/auth/refresh`,
         { refreshToken }
       )
     );

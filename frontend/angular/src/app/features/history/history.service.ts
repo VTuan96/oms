@@ -1,15 +1,17 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { PagedResponse } from '../customers/customer.model';
 import { OrderSummary, OrderStatusEvent, ProductStockEvent } from './history.model';
 
 @Injectable({ providedIn: 'root' })
 export class HistoryService {
-  private readonly baseUrl = environment.apiUrl;
+  private get baseUrl(): string {
+    return this.config.apiUrl;
+  }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getCustomerOrders(customerId: string, page: number, size: number): Observable<PagedResponse<OrderSummary>> {
     const params = new HttpParams()

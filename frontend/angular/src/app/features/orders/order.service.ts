@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { Order, OrderDetail, OrderStatus, PagedResponse } from './order.model';
 
 export interface BrokenCartItemInfo {
@@ -31,9 +31,15 @@ export interface RepairResult {
 
 @Injectable({ providedIn: 'root' })
 export class OrderService {
-  private readonly baseUrl = `${environment.apiUrl}/orders`;
+  private get baseUrl(): string {
+    return `${this.config.apiUrl}/orders`;
+  }
 
-  constructor(private http: HttpClient) {}
+  private get apiUrl(): string {
+    return this.config.apiUrl;
+  }
+
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getAll(params?: {
     customerName?: string;
@@ -62,10 +68,10 @@ export class OrderService {
   }
 
   scanBrokenOrders(): Observable<{ data: BrokenOrderResult[] }> {
-    return this.http.get<{ data: BrokenOrderResult[] }>(`${environment.apiUrl}/admin/orders/broken-stock`);
+    return this.http.get<{ data: BrokenOrderResult[] }>(`${this.apiUrl}/admin/orders/broken-stock`);
   }
 
   repairOrders(orderIds: string[]): Observable<{ data: RepairResult }> {
-    return this.http.post<{ data: RepairResult }>(`${environment.apiUrl}/admin/orders/repair-stock`, { orderIds });
+    return this.http.post<{ data: RepairResult }>(`${this.apiUrl}/admin/orders/repair-stock`, { orderIds });
   }
 }

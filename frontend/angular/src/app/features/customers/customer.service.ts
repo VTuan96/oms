@@ -1,14 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { Customer, PagedResponse } from './customer.model';
 
 @Injectable({ providedIn: 'root' })
 export class CustomerService {
-  private readonly baseUrl = `${environment.apiUrl}/customers`;
+  private get baseUrl(): string {
+    return `${this.config.apiUrl}/customers`;
+  }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getAll(params?: { name?: string; type?: string; page?: number; size?: number }): Observable<PagedResponse<Customer>> {
     let httpParams = new HttpParams();
