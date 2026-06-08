@@ -1,0 +1,111 @@
+stages:
+  - build
+  - deploy
+
+# ──────────────────────────────────────────────
+# UAT — triggered by pushes to develop branch
+# ──────────────────────────────────────────────
+
+build-uat-backend:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+  script:
+    - mvn -f backend/spring-boot/pom.xml clean package -DskipTests
+  artifacts:
+    paths:
+      - backend/spring-boot/target/*.jar
+    expire_in: 1 hour
+
+build-uat-frontend:
+  stage: build
+  image: node:20-alpine
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+  script:
+    - cd frontend/angular
+    - npm ci
+    - cp public/assets/config/config.template.json public/assets/config/config.json
+    - npm run build -- --configuration production
+  artifacts:
+    paths:
+      - frontend/angular/dist/angular/browser/
+    expire_in: 1 hour
+
+deploy-uat-backend:
+  stage: deploy
+  tags:
+    - oms-web-runner
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+  needs:
+    - build-uat-backend
+  script:
+    - sudo cp backend/spring-boot/target/oms-backend-*.jar /home/ec2-user/admin-lensbox-uat/oms-backend.jar
+    - sudo systemctl restart lensbox-backend-uat
+
+deploy-uat-frontend:
+  stage: deploy
+  tags:
+    - oms-web-runner
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+  needs:
+    - build-uat-frontend
+  script:
+    - sudo rsync -av --delete --exclude='assets/config/config.json' frontend/angular/dist/angular/browser/ /var/www/admin-uat/
+
+# ──────────────────────────────────────────────
+# PROD — triggered by pushes to prod branch
+# ──────────────────────────────────────────────
+
+build-prod-backend:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  rules:
+    - if: $CI_COMMIT_BRANCH == "prod"
+  script:
+    - mvn -f backend/spring-boot/pom.xml clean package -DskipTests
+  artifacts:
+    paths:
+      - backend/spring-boot/target/*.jar
+    expire_in: 1 hour
+
+build-prod-frontend:
+  stage: build
+  image: node:20-alpine
+  rules:
+    - if: $CI_COMMIT_BRANCH == "prod"
+  script:
+    - cd frontend/angular
+    - npm ci
+    - cp public/assets/config/config.template.json public/assets/config/config.json
+    - npm run build -- --configuration production
+  artifacts:
+    paths:
+      - frontend/angular/dist/angular/browser/
+    expire_in: 1 hour
+
+deploy-prod-backend:
+  stage: deploy
+  tags:
+    - oms-web-runner
+  rules:
+    - if: $CI_COMMIT_BRANCH == "prod"
+  needs:
+    - build-prod-backend
+  script:
+    - sudo cp backend/spring-boot/target/oms-backend-*.jar /home/ec2-user/admin-lensbox/oms-backend.jar
+    - sudo systemctl restart lensbox-backend
+
+deploy-prod-frontend:
+  stage: deploy
+  tags:
+    - oms-web-runner
+  rules:
+    - if: $CI_COMMIT_BRANCH == "prod"
+  needs:
+    - build-prod-frontend
+  script:
+    - sudo rsync -av --delete --exclude='assets/config/config.json' frontend/angular/dist/angular/browser/ /var/www/admin/
