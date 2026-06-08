@@ -1,14 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { InventoryReportItem, OrderReportSummary, OrderStatus, SalesReportItem } from './report.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReportService {
-  private readonly baseUrl = `${environment.apiUrl}/reports`;
+  private get baseUrl(): string {
+    return `${this.config.apiUrl}/reports`;
+  }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getOrderSummary(from?: string, to?: string, statuses?: OrderStatus[]): Observable<{ data: OrderReportSummary }> {
     let params = new HttpParams();

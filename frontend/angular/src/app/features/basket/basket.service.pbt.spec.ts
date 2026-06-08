@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { BasketService, OrderResponse } from './basket.service';
 import { BasketItem } from './basket.model';
-import { environment } from '../../../environments/environment';
 
 /**
  * Preservation Property Tests for Basket Service
@@ -18,7 +17,7 @@ import { environment } from '../../../environments/environment';
 describe('Basket Service - Preservation Property Tests', () => {
   let service: BasketService;
   let httpMock: HttpTestingController;
-  const baseUrl = `${environment.apiUrl}/baskets`;
+  const baseUrl = 'http://localhost:8080/api/v1/baskets';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

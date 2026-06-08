@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { BasketItem } from './basket.model';
 
 export interface OrderResponse {
@@ -14,9 +14,11 @@ export interface OrderResponse {
 
 @Injectable({ providedIn: 'root' })
 export class BasketService {
-  private readonly baseUrl = `${environment.apiUrl}/baskets`;
+  private get baseUrl(): string {
+    return `${this.config.apiUrl}/baskets`;
+  }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private config: AppConfigService) {}
 
   getItems(): Observable<{ data: BasketItem[] }> {
     return this.http.get<{ data: BasketItem[] }>(this.baseUrl);

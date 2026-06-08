@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { VoucherService } from './voucher.service';
 import { Voucher, VoucherApplication, VoucherRequest } from './voucher.model';
-import { environment } from '../../../environments/environment';
 
 /**
  * Preservation Property Tests for Voucher Service
@@ -39,8 +38,8 @@ function makeVoucher(overrides: Partial<Voucher>): Voucher {
 describe('Voucher Service - Preservation Property Tests', () => {
   let service: VoucherService;
   let httpMock: HttpTestingController;
-  const baseUrl = `${environment.apiUrl}/vouchers`;
-  const basketUrl = `${environment.apiUrl}/baskets`;
+  const baseUrl = 'http://localhost:8080/api/v1/vouchers';
+  const basketUrl = 'http://localhost:8080/api/v1/baskets';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -55,11 +54,6 @@ describe('Voucher Service - Preservation Property Tests', () => {
     httpMock.verify();
   });
 
-  /**
-   * Property 1: API Call Preservation
-   * For all numeric IDs, API calls work correctly and return expected data
-   * **Validates: Requirement 3.1**
-   */
   describe('Property 1: API Call Preservation', () => {
     it('should retrieve voucher by string ID and return correct data structure', (done) => {
       const stringId = '550e8400-e29b-41d4-a716-446655440000';
@@ -105,11 +99,6 @@ describe('Voucher Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 2: Data Transformation Preservation
-   * For all numeric IDs, service data transformations work correctly
-   * **Validates: Requirement 3.2**
-   */
   describe('Property 2: Data Transformation Preservation', () => {
     it('should maintain data type consistency for discount and free product vouchers', (done) => {
       const stringId = '110e8400-e29b-41d4-a716-44665544000b';
@@ -157,11 +146,6 @@ describe('Voucher Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 3: CRUD Operation Preservation
-   * For all numeric IDs, create/read/update/delete operations work identically
-   * **Validates: Requirement 3.3**
-   */
   describe('Property 3: CRUD Operation Preservation', () => {
     it('should create and update voucher with string ID', (done) => {
       const mockVoucher = makeVoucher({ id: '770e8400-e29b-41d4-a716-446655440011', code: 'NEW-VOUCHER', discountValue: 20 });
@@ -213,11 +197,6 @@ describe('Voucher Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 4: Filtering/Sorting Preservation
-   * For all numeric IDs, filtering and sorting functionality works unchanged
-   * **Validates: Requirement 3.4**
-   */
   describe('Property 4: Filtering/Sorting Preservation', () => {
     it('should retrieve vouchers by code and maintain string IDs', (done) => {
       const mockVoucher = makeVoucher({ id: 'dd0e8400-e29b-41d4-a716-446655440017', code: 'SEARCH-CODE' });
@@ -261,11 +240,6 @@ describe('Voucher Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 5: Null ID Handling Preservation
-   * For all null/undefined ID values, null handling is preserved
-   * **Validates: Requirement 3.5**
-   */
   describe('Property 5: Null ID Handling Preservation', () => {
     it('should handle null freeProductId and discountValue in vouchers', (done) => {
       const stringId = '770e8400-e29b-41d4-a716-446655440020';

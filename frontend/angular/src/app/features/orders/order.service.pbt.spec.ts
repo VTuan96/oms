@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { OrderService } from './order.service';
 import { Order, OrderDetail, CartItem, PagedResponse, OrderStatus } from './order.model';
-import { environment } from '../../../environments/environment';
 
 /**
  * Preservation Property Tests for Order Service
@@ -18,7 +17,7 @@ import { environment } from '../../../environments/environment';
 describe('Order Service - Preservation Property Tests', () => {
   let service: OrderService;
   let httpMock: HttpTestingController;
-  const baseUrl = `${environment.apiUrl}/orders`;
+  const baseUrl = 'http://localhost:8080/api/v1/orders';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -33,11 +32,6 @@ describe('Order Service - Preservation Property Tests', () => {
     httpMock.verify();
   });
 
-  /**
-   * Property 1: API Call Preservation
-   * For all numeric IDs, API calls work correctly and return expected data
-   * **Validates: Requirement 3.1**
-   */
   describe('Property 1: API Call Preservation', () => {
     it('should retrieve order by string ID and return correct data structure', (done) => {
       const stringId = '550e8400-e29b-41d4-a716-446655440000';
@@ -111,11 +105,6 @@ describe('Order Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 2: Data Transformation Preservation
-   * For all numeric IDs, service data transformations work correctly
-   * **Validates: Requirement 3.2**
-   */
   describe('Property 2: Data Transformation Preservation', () => {
     it('should transform cart item data correctly for string IDs', (done) => {
       const stringId = '550e8400-e29b-41d4-a716-446655440010';
@@ -207,11 +196,6 @@ describe('Order Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 3: CRUD Operation Preservation
-   * For all numeric IDs, create/read/update/delete operations work identically
-   * **Validates: Requirement 3.3**
-   */
   describe('Property 3: CRUD Operation Preservation', () => {
     it('should update order status with string ID', (done) => {
       const stringId = '330e8400-e29b-41d4-a716-44665544001d';
@@ -297,11 +281,6 @@ describe('Order Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 4: Filtering/Sorting Preservation
-   * For all numeric IDs, filtering and sorting functionality works unchanged
-   * **Validates: Requirement 3.4**
-   */
   describe('Property 4: Filtering/Sorting Preservation', () => {
     it('should filter orders by customer name and date range with string IDs', (done) => {
       const mockResponse: PagedResponse<Order> = {
@@ -363,11 +342,6 @@ describe('Order Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 5: Null ID Handling Preservation
-   * For all null/undefined ID values, null handling is preserved
-   * **Validates: Requirement 3.5**
-   */
   describe('Property 5: Null ID Handling Preservation', () => {
     it('should handle null variant ID and voucherApplication in cart items', (done) => {
       const stringId = 'dd0e8400-e29b-41d4-a716-446655440036';

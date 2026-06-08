@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { InventoryService } from './inventory.service';
 import { InventoryRecordSummary, InventoryRecordDetail, InventoryOperationResponse, PagedResponse, InventoryType } from './inventory.model';
-import { environment } from '../../../environments/environment';
 
 /**
  * Preservation Property Tests for Inventory Service
@@ -18,7 +17,7 @@ import { environment } from '../../../environments/environment';
 describe('Inventory Service - Preservation Property Tests', () => {
   let service: InventoryService;
   let httpMock: HttpTestingController;
-  const baseUrl = `${environment.apiUrl}/inventory`;
+  const baseUrl = 'http://localhost:8080/api/v1/inventory';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -33,11 +32,6 @@ describe('Inventory Service - Preservation Property Tests', () => {
     httpMock.verify();
   });
 
-  /**
-   * Property 1: API Call Preservation
-   * For all numeric IDs, API calls work correctly and return expected data
-   * **Validates: Requirement 3.1**
-   */
   describe('Property 1: API Call Preservation', () => {
     it('should retrieve inventory record by string ID and return correct data structure', (done) => {
       const stringId = 'inventory-123';
@@ -101,11 +95,6 @@ describe('Inventory Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 2: Data Transformation Preservation
-   * For all numeric IDs, service data transformations work correctly
-   * **Validates: Requirement 3.2**
-   */
   describe('Property 2: Data Transformation Preservation', () => {
     it('should maintain data type consistency for inventory records', (done) => {
       const stringId = 'inventory-100';
@@ -170,11 +159,6 @@ describe('Inventory Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 3: CRUD Operation Preservation
-   * For all numeric IDs, create/read/update/delete operations work identically
-   * **Validates: Requirement 3.3**
-   */
   describe('Property 3: CRUD Operation Preservation', () => {
     it('should submit inventory and preserve string ID in response', (done) => {
       const mockOperationResponse: InventoryOperationResponse = {
@@ -232,11 +216,6 @@ describe('Inventory Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 4: Filtering/Sorting Preservation
-   * For all numeric IDs, filtering and sorting functionality works unchanged
-   * **Validates: Requirement 3.4**
-   */
   describe('Property 4: Filtering/Sorting Preservation', () => {
     it('should filter inventory records by type with string IDs', (done) => {
       const mockResponse: PagedResponse<InventoryRecordSummary> = {
@@ -304,11 +283,6 @@ describe('Inventory Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 5: Null ID Handling Preservation
-   * For all null/undefined ID values, null handling is preserved
-   * **Validates: Requirement 3.5**
-   */
   describe('Property 5: Null ID Handling Preservation', () => {
     it('should handle empty inventory records list', (done) => {
       const mockResponse: PagedResponse<InventoryRecordSummary> = {

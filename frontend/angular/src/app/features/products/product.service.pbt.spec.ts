@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ProductService } from './product.service';
 import { Product, ProductVariant, VariantListItem, PagedResponse } from './product.model';
-import { environment } from '../../../environments/environment';
 
 /**
  * Preservation Property Tests for Product Service
@@ -18,7 +17,7 @@ import { environment } from '../../../environments/environment';
 describe('Product Service - Preservation Property Tests', () => {
   let service: ProductService;
   let httpMock: HttpTestingController;
-  const baseUrl = `${environment.apiUrl}/products`;
+  const baseUrl = 'http://localhost:8080/api/v1/products';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -33,11 +32,6 @@ describe('Product Service - Preservation Property Tests', () => {
     httpMock.verify();
   });
 
-  /**
-   * Property 1: API Call Preservation
-   * For all numeric IDs, API calls work correctly and return expected data
-   * **Validates: Requirement 3.1**
-   */
   describe('Property 1: API Call Preservation', () => {
     it('should retrieve product by numeric ID and return correct data structure', (done) => {
       const numericId = '123';
@@ -106,11 +100,6 @@ describe('Product Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 2: Data Transformation Preservation
-   * For all numeric IDs, service data transformations work correctly
-   * **Validates: Requirement 3.2**
-   */
   describe('Property 2: Data Transformation Preservation', () => {
     it('should transform product variant data correctly for numeric IDs', (done) => {
       const numericId = '100';
@@ -179,11 +168,6 @@ describe('Product Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 3: CRUD Operation Preservation
-   * For all numeric IDs, create/read/update/delete operations work identically
-   * **Validates: Requirement 3.3**
-   */
   describe('Property 3: CRUD Operation Preservation', () => {
     it('should create product and preserve numeric ID in response', (done) => {
       const mockProduct: Product = {
@@ -256,11 +240,6 @@ describe('Product Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 4: Filtering/Sorting Preservation
-   * For all numeric IDs, filtering and sorting functionality works unchanged
-   * **Validates: Requirement 3.4**
-   */
   describe('Property 4: Filtering/Sorting Preservation', () => {
     it('should filter products by name and code with numeric IDs', (done) => {
       const mockResponse: PagedResponse<Product> = {
@@ -320,11 +299,6 @@ describe('Product Service - Preservation Property Tests', () => {
     });
   });
 
-  /**
-   * Property 5: Null ID Handling Preservation
-   * For all null/undefined ID values, null handling is preserved
-   * **Validates: Requirement 3.5**
-   */
   describe('Property 5: Null ID Handling Preservation', () => {
     it('should handle null variant ID and empty variants array', (done) => {
       const numericId = '600';
