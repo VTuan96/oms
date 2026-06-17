@@ -1,4 +1,16 @@
----
+﻿--
+
+### 10.3 Phase 2 Features (Sprint Change Proposal 2026-06-09)
+
+| Feature | BRD ID | Description |
+|---|---|---|
+| **Order-Level Voucher** | A1 | Voucher applicability enum (ITEM/ORDER); minimum order value; order-level discount on post-item-voucher subtotal; checkout summary with discount hierarchy; proportional reversal on partial return |
+| **Loyalty Point Redemption** | A2 | Reserve/finalize/refund lifecycle at checkout; settings-driven exchange rate and caps; proportional refund on partial return; full audit trail |
+| **Customer Tiering** | A3 | Tier computation from lifetimePoint (BRONZE/SILVER/GOLD/PLATINUM); never-downgrade via peak_tier cache; tier multipliers on earn; settings-driven thresholds |
+| **Lens Usage & Shelf-Life** | B1 | Usage duration (ONE_DAY/ONE_MONTH/SIX_MONTHS); product_batch with warehouse expiration; expired product basket guard; immutable usage duration after first order; XLSX import columns |
+| **Near-Expiry Filters** | B2 | Near-expiry API filter (NEAR_AMBER/NEAR_RED/EXPIRED); settings-driven warning windows; amber/red/expired badges in product list |
+| **Replacement Reminders** | B3 | Daily scheduled job generating reminders for contact lens orders; CSR dashboard with status workflow; supersede on reorder |
+| **System Settings Console** | B4 | system_setting key-value store with cache; ADMIN-only CRUD API; setting_audit_log; settings console UI at /settings grouped by category |-
 stepsCompleted: ["step-01-init", "step-02-vision-goals", "step-03-personas", "step-04-functional-requirements", "step-05-non-functional-requirements", "step-06-success-metrics", "step-07-constraints", "step-08-implementation-complete"]
 inputDocuments: ["docs/project-overview.md", "docs/architecture.md", "docs/data-models.md", "_bmad-output/project-context.md"]
 workflowType: 'prd'
@@ -6,15 +18,15 @@ projectType: 'brownfield'
 implementationStatus: 'COMPLETE'
 totalEpics: 14
 completedEpics: 14
-lastUpdated: '2026-05-20'
+lastUpdated: '2026-06-17'
 ---
 
 # Product Requirements Document - Order Management System Web Migration
 
 **Author:** OB Team
-**Date:** May 2026 (Updated)
+**Date:** June 2026 (Phase 2 Updated)
 **Project:** Order Management System (Swing â†’ Spring Boot + Angular)
-**Status:** Updated
+**Status:** Updated - Phase 2 (Epics 1-14 extended)
 
 ---
 
@@ -134,6 +146,25 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL prevent duplicate email addresses
 - System SHALL support user deactivation (soft delete)
 
+
+**FR-1.4: System Settings Access Control**
+- Settings API endpoints SHALL be restricted to ADMIN role via @PreAuthorize("hasRole('ADMIN')")
+- Non-admin users SHALL receive 403 Forbidden on settings endpoints
+- The settings navbar link SHALL be hidden for non-admin users
+
+**FR-1.5: System Settings Schema, CRUD, and Audit**
+- System settings SHALL be stored in a system_setting key-value table with category, description, and validation_rule fields
+- Settings SHALL be cached in-memory (ConcurrentHashMap); cache SHALL invalidate on save
+- GET /api/v1/settings?category=X SHALL list settings by category; PUT /api/v1/settings SHALL bulk-save
+- A setting_audit_log table SHALL track who changed what setting and when
+- All Phase 2 configurable parameters SHALL be stored as settings (earn rate, tier thresholds, expiry warning windows, redemption exchange rate, min/max caps)
+
+**FR-1.6: Settings Console UI**
+- An ADMIN-only settings console SHALL be accessible at /settings
+- Settings SHALL be editable in a form grouped by category (Loyalty, Voucher, Expiry, Reminder)
+- Settings changes SHALL take effect immediately without server restart
+- The audit log SHALL be viewable from the settings console
+
 ### 3.2 Customer Management
 
 **FR-2.1: Customer CRUD Operations**
@@ -153,6 +184,12 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL display all orders associated with a customer
 - System SHALL show order totals and dates
 - System SHALL allow drilling down to order details and line items
+
+
+**FR-2.4: Customer Tier Display**
+- Customer profile SHALL display a loyalty tier badge (BRONZE, SILVER, GOLD, PLATINUM) with the current tier multiplier
+- Progress toward the next tier SHALL be displayed (e.g., "180,000 of 500,000 to GOLD")
+- peak_tier SHALL be visible on the customer detail page
 
 ### 3.3 Product Management
 
@@ -174,6 +211,25 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL track stock changes when orders are created
 - System SHALL prevent orders for out-of-stock products
 - System SHALL support stock adjustment operations
+
+
+**FR-3.4: Usage Duration**
+- Products SHALL support a mandatory usage_duration field with values: ONE_DAY, ONE_MONTH, SIX_MONTHS
+- Products without usage duration SHALL be grandfathered (no sales block) but excluded from near-expiry filters
+
+**FR-3.5: Warehouse Expiration and Product Batch**
+- Products SHALL support warehouse_expiration_date via a product_batch table (product_id, warehouse_expiration_date, quantity)
+- The earliest non-expired batch SHALL drive the product's overall expiry status
+- CONTACT_LENS products SHALL require at least one product_batch with expiration_date on creation
+
+**FR-3.6: Near-Expiry API Filter**
+- Product listing API SHALL support an optional ?nearExpiry=true query parameter
+- Each product response SHALL include an expiryStatus field: OK, NEAR_AMBER, NEAR_RED, or EXPIRED
+- Amber and red warning window thresholds SHALL be configurable via system settings
+
+**FR-3.7: Near-Expiry UI Toggle and Badges**
+- Product list SHALL provide a near-expiry toggle filter
+- Products approaching expiry SHALL display colored badges: amber (warning window), red (critical), grey (expired)
 
 ### 3.4 Order Management
 
@@ -204,6 +260,17 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL support order status tracking (draft / confirmed / shipped / completed)
 - System SHALL generate order confirmation with all details
 
+
+**FR-4.5: Extended Order Discount Columns**
+- Order entity SHALL record: item_subtotal, order_voucher_discount, order_voucher_application_id, points_redeemed, point_discount_amount, base_points_earned, tier_multiplier
+- These columns SHALL be populated at basket-to-order convert time
+- Order detail display SHALL show the full discount breakdown
+
+**FR-4.6: Extended Order Total Calculation**
+- Order total calculation at convert time SHALL include order voucher discount and point redemption
+- The basket_checkout_state SHALL be cleared after successful conversion
+- Reserved points SHALL transition from RESERVED to REDEEMED on successful order confirmation
+
 ### 3.5 Basket Management (Pre-Order Staging)
 
 **FR-5.1: Basket Operations**
@@ -217,6 +284,26 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL persist basket state per user session
 - System SHALL clear basket on logout
 - System SHALL support basket recovery if session is interrupted
+
+
+**FR-5.3: Expired Product Guard**
+- Expired products (earliest batch past expiry date) SHALL be blocked from being added to the basket
+- Attempts to add an expired product SHALL be rejected with an error message
+
+**FR-5.4: Order-Level Voucher Apply and Remove at Checkout**
+- Basket SHALL display an order-level voucher input at checkout
+- POST /api/v1/baskets/order-voucher SHALL apply an order voucher (validating minimum order value)
+- DELETE /api/v1/baskets/order-voucher SHALL remove the order voucher and recalculate totals
+
+**FR-5.5: Checkout Summary Breakdown**
+- GET /api/v1/baskets/checkout-summary SHALL return a full pricing breakdown
+- Breakdown SHALL include: item subtotal, item voucher discounts, subtotal after items, order voucher discount, point redemption discount, final total
+- The discount hierarchy SHALL be clearly displayed in the checkout UI
+
+**FR-5.6: Point Redemption Panel at Checkout**
+- Basket SHALL display a point redemption panel showing the customer's available points
+- POST /api/v1/baskets/points/redeem SHALL reserve points with exchange rate from settings
+- DELETE /api/v1/baskets/points/redeem SHALL clear the redemption and return points
 
 ### 3.6 Data Integrity & Validation
 
@@ -275,6 +362,23 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - Order cancellation SHALL reverse voucher effects: stock restored, VoucherApplication removed, voucher status reset
 - Order detail API SHALL return voucherApplication data per cart item (voucherCode, voucherType, discountAmount, originalPrice)
 
+
+**FR-8.5: Voucher Applicability and Minimum Order Value**
+- Vouchers SHALL support an applicability enum: ITEM (default) or ORDER
+- ORDER vouchers SHALL support a minimum_order_value field (INT, nullable) to enforce spend thresholds
+- The voucher form SHALL include applicability radio and minimum order value field
+
+**FR-8.6: Order-Level Voucher Apply and Discount Hierarchy**
+- A single ORDER voucher SHALL be applicable per checkout session
+- The order voucher discount SHALL be calculated on the post-item-voucher subtotal
+- A fixed discount calculation order SHALL be enforced: item price to item voucher to item subtotal to order voucher to point redemption
+- The order voucher SHALL be rejected if the subtotal is below minimum_order_value
+
+**FR-8.7: Order-Level Voucher Reversal and Proportional Refund**
+- Order voucher application SHALL be reversed on full order cancellation or return
+- On partial returns, the order voucher discount SHALL be refunded in proportion to the returned item value
+- Reversal SHALL reset the voucher status to ACTIVE
+
 ### 3.9 Inventory Management (XLSX Import/Export)
 
 **FR-9.1: XLSX Import**
@@ -295,6 +399,12 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL provide a downloadable XLSX template
 - `InventoryRequest` SHALL default type=IMPORT and date=today when not provided
 - `CreateOrderRequest` SHALL accept an optional `date` (LocalDateTime, defaults to now)
+
+
+**FR-9.4: XLSX Import Columns for Usage and Expiry**
+- XLSX import SHALL support usage_duration and warehouse_expiration_date columns
+- Import SHALL create product_batch records with warehouse_expiration_date per row
+- The downloadable XLSX template SHALL be updated to include the new columns
 
 ### 3.10 Multi-Language Support
 
@@ -416,6 +526,57 @@ Migrate the Order Management System from a legacy Java Swing desktop application
 - System SHALL serialize concurrent point operations to prevent race conditions
 
 ---
+
+
+
+**FR-15.8: Point Redemption Schema**
+- PointTransactionType enum SHALL include REDEEM and REFUND
+- OrderPointStatus enum SHALL include RESERVED and REDEEMED
+- The basket_checkout_state table SHALL store applied_order_voucher_id and points_redeemed for per-user checkout session intent
+
+**FR-15.9: Redemption Lifecycle**
+- Users SHALL be able to redeem points at checkout (POST /api/v1/baskets/points/redeem)
+- Points SHALL be reserved at checkout; finalized (REDEEMED) on order confirmation; refunded on cancellation or return
+- Point-to-currency exchange rate SHALL be read from system settings (configurable by ADMIN)
+- Minimum and maximum redemption caps SHALL be enforced per settings
+- An audit trail SHALL record every reserve, finalize, and refund transaction
+
+**FR-15.10: Proportional Point Refund**
+- Partial order returns SHALL refund points in proportion to the returned item value
+- If 30% of an order is returned, 30% of the redeemed points SHALL be refunded
+- PointTransaction records SHALL reflect the proportional split
+
+**FR-15.11: Tier Computation**
+- Customer tier SHALL be computed from lifetimePoint against configurable thresholds stored in system settings
+- Tier levels: BRONZE (default), SILVER, GOLD, PLATINUM
+- Thresholds SHALL be configurable by ADMIN via the settings console
+- Tier SHALL be recomputed after every point-earning event
+
+**FR-15.12: Peak Tier Cache (Never-Downgrade)**
+- Customer entity SHALL include a peak_tier field caching the highest tier ever achieved
+- A customer's effective tier SHALL never decrease, even if thresholds are raised
+- peak_tier SHALL default to BRONZE
+
+**FR-15.13: Tier Multiplier on Earn**
+- An earn-rate multiplier SHALL be associated with each tier (configurable via settings)
+- Points earned on order confirmation SHALL be multiplied by the customer's tier multiplier
+- The order SHALL record base_points_earned and tier_multiplier for audit purposes
+
+
+### 3.16 Contact Lens Replacement Reminders
+
+**FR-16.1: Replacement Reminder Generation**
+- A daily scheduled job SHALL generate replacement reminders for contact lens orders based on usage_duration
+- Reminders SHALL be keyed on customer_id + product_id with a unique constraint on PENDING status
+- Reminders SHALL NOT be generated for ONE_DAY lenses
+- A reorder by the same customer for the same product SHALL supersede any pending reminder
+- Each reminder SHALL record: customer_id, product_id, status, reminder_date, next_contact_date
+
+**FR-16.2: CSR Reminder Dashboard**
+- System SHALL provide a replacement reminder dashboard accessible at /reminders
+- Reminders SHALL support a status workflow: PENDING to CONTACTED to CONVERTED / DISMISSED
+- Dashboard SHALL support filtering by status; updating status via PATCH /api/v1/reminders/{id}/status
+
 
 ## 4. Non-Functional Requirements
 

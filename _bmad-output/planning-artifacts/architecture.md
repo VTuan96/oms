@@ -1,4 +1,4 @@
----
+﻿---
 stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8]
 inputDocuments: ['_bmad-output/planning-artifacts/prd.md', '_bmad-output/project-context.md', 'docs/architecture.md', 'docs/data-models.md', 'docs/project-overview.md']
 workflowType: 'architecture'
@@ -564,6 +564,14 @@ All entity primary keys were migrated from `Integer`/`Long` to `String` UUID (Fl
 - On order cancellation, voucher effects are fully reversed (stock restored, VoucherApplication removed, voucher status reset)
 - FREE_PRODUCT "deferred" vouchers store a `gift_category` (CONTACT_LENS/ACCESSORIES); the specific product is selected at basket application time
 
+#### Order-Level Voucher Extensions (Phase 2)
+
+- `VoucherApplicability` enum: `ITEM` (default, matches existing behavior), `ORDER` (applies to order subtotal)
+- `voucher.applicability` and `voucher.minimum_order_value` columns added
+- `CheckoutSummaryCalculator` enforces fixed discount hierarchy: item price to item voucher to item subtotal to order voucher to point redemption
+- Order voucher applied/removed via `basket_checkout_state`; flushed to `order` at convert time
+- Proportional reversal on partial return: refunded discount = order voucher discount x proportion
+
 ### Inventory XLSX Processing
 
 - Import is **delta-based**: quantities are added to existing stock, not replaced
@@ -572,6 +580,16 @@ All entity primary keys were migrated from `Integer`/`Long` to `String` UUID (Fl
 - Fixed column layout for export: col 2=product_code, col 4=power, col 5=quantity, col 6=type
 - `total_value` = sum of column 11 × 1000
 - Import creates or updates products and variants as needed
+
+#### Product Usage & Expiry Extensions (Phase 2)
+
+- `UsageDuration` enum: `ONE_DAY`, `ONE_MONTH`, `SIX_MONTHS`; stored on `product.usage_duration`
+- `product.usage_duration_locked` (BOOLEAN) becomes TRUE after product appears in confirmed order
+- `product_batch` table: `product_id`, `warehouse_expiration_date`, `quantity` for multi-batch expiry tracking
+- Earliest non-expired batch drives product `expiryStatus` computation (OK, NEAR_AMBER, NEAR_RED, EXPIRED)
+- Warning thresholds configurable via system settings
+- Expired products blocked from basket addition in `BasketService.addItem()`
+- XLSX import extended with `usage_duration` and `warehouse_expiration_date` columns
 
 ### History Tracking
 
@@ -597,11 +615,82 @@ All entity primary keys were migrated from `Integer`/`Long` to `String` UUID (Fl
 - New Flyway migration V28 adds columns to customer and order tables, creates point_transaction table
 - Frontend: points display on customer detail, paginated transaction history, admin adjustment form
 
+#### Loyalty Redemption & Tiering Extensions (Phase 2)
+
+**Point Redemption:**
+- `PointTransactionType` enum extended with `REDEEM`, `REFUND`
+- `OrderPointStatus` enum extended with `RESERVED`, `REDEEMED`
+- Redemption lifecycle methods in `LoyaltyService`: `reservePoints()`, `finalizeRedemption()`, `refundRedemption()`
+- Proportional refund for partial returns: refunded points = redeemed points x (returned item value / order item subtotal)
+- Exchange rate and min/max caps read from system settings at redemption time
+
+**Customer Tiering:**
+- `CustomerTier` enum: `BRONZE`, `SILVER`, `GOLD`, `PLATINUM`
+- `TierService` computes tier from `lifetimePoint` against settings-driven thresholds
+- `customer.peak_tier` caches highest tier ever achieved; effective tier never decreases
+- Tier multiplier applied on earn: `earned = order.totalPrice x tier_multiplier`, recorded in order
+
+**Basket Checkout State:**
+- `basket_checkout_state` table (keyed by `user_id`) stores per-session: `applied_order_voucher_id`, `points_redeemed`
+- Cleared on convert, cancel, or logout; basket rows remain per line item
+
 ### Production Deployment
 
 - CORS is configured in `SecurityConfig` to allow both `http://localhost:4200` (dev) and `https://admin.lensbox.vn` (production)
 - Token expiration is handled in the Angular `HttpInterceptor`: expired tokens trigger an on-demand refresh or redirect to login, preventing API calls with stale tokens
 
+
+
+
+### Settings Module (Phase 2 - B4)
+
+`com.oms.settings` - New backend package for centralized system configuration:
+- **`system_setting` table:** key, value, category, description, validation_rule
+- **`SettingsService`:** In-memory cache (ConcurrentHashMap), invalidated on save; consumed by loyalty, voucher, product, and reminder services
+- **`SettingsController`:** ADMIN-only (@PreAuthorize("hasRole('ADMIN')")); GET /api/v1/settings?category=X, PUT /api/v1/settings (bulk), GET /api/v1/settings/audit-log
+- **`setting_audit_log` table:** who changed what setting and when
+- All Phase 2 configurable parameters stored as settings, no hardcoded magic numbers
+- Frontend: /settings route, SettingsConsoleComponent (ADMIN only, navbar link hidden for non-admin)
+
+### Replacement Reminder Engine (Phase 2 - B3)
+
+`com.oms.reminder` - New backend package:
+- **`replacement_reminder` table:** customer_id, product_id, status, reminder_date, next_contact_date
+- **Daily scheduled job (@Scheduled):** Generates reminders for contact lens orders based on usage_duration
+- **Order completion hook:** On OrderService.updateStatus(CONFIRMED), supersede pending reminders for same customer+product
+- **Unique constraint:** PENDING (customer_id, product_id) prevents duplicates
+- **Status workflow:** PENDING to CONTACTED to CONVERTED / DISMISSED
+- **ONE_DAY lenses excluded** from reminder generation
+- Frontend: /reminders route, ReminderDashboardComponent, PATCH /api/v1/reminders/{id}/status
+
+### Data Model Changes (Phase 2 Additive Only)
+
+| Table | New Columns | Default |
+|-------|-------------|---------|
+| `voucher` | `applicability` (VARCHAR), `minimum_order_value` (INT) | 'ITEM', NULL |
+| `order` | `item_subtotal`, `order_voucher_discount`, `order_voucher_application_id`, `points_redeemed`, `point_discount_amount`, `base_points_earned`, `tier_multiplier` | 0 / NULL |
+| `customer` | `peak_tier` (VARCHAR) | 'BRONZE' |
+| `product` | `usage_duration` (VARCHAR), `usage_duration_locked` (BOOLEAN) | NULL, FALSE |
+
+### New Tables (Phase 2)
+
+| Table | Purpose |
+|-------|---------|
+| `system_setting` | Centralized config key-value store |
+| `setting_audit_log` | Who changed what setting and when |
+| `basket_checkout_state` | Per-user checkout session intent (order voucher, points) |
+| `product_batch` | Warehouse batch expiry per product |
+| `replacement_reminder` | CSR outreach queue |
+
+### Flyway Migrations (Phase 2)
+
+| Migration | Content |
+|-----------|---------|
+| V29 | system_setting, setting_audit_log, seed defaults |
+| V30 | Voucher columns, basket_checkout_state, order discount columns |
+| V31 | Order redemption columns, customer.peak_tier, enum extensions |
+| V32 | Product usage/expiry columns, product_batch |
+| V33 | replacement_reminder |
 
 ## Architecture Validation
 

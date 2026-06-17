@@ -3,8 +3,8 @@ stepsCompleted: ["step-01-validate-prerequisites", "step-02-design-epics", "step
 inputDocuments: ["prd.md", "architecture.md"]
 implementationStatus: "COMPLETE"
 totalEpics: 14
-completedEpics: 14
-lastUpdated: "2026-05-20"
+completedEpics: 14 (Phase 2 stories appended)
+lastUpdated: "2026-06-17"
 ---
 
 # OMS-Web-v2 - Epic Breakdown
@@ -108,6 +108,60 @@ FR60: System SHALL provide paginated point transaction history per customer, sor
 
 FR61: System SHALL use pessimistic locking (SELECT FOR UPDATE) on customer rows during point mutations, with @Retryable on CannotAcquireLockException (3 retries, 50ms backoff).
 
+FR1.4: System SHALL restrict settings API endpoints to ADMIN role via @PreAuthorize("hasRole('ADMIN')"). Non-admin users receive 403 Forbidden. Settings navbar link hidden for non-admin users.
+
+FR1.5: System settings SHALL be stored in a system_setting key-value table with category, description, and validation_rule. Settings cached in-memory, invalidated on save. GET /api/v1/settings?category=X lists by category. PUT /api/v1/settings bulk-saves. A setting_audit_log tracks who changed what when.
+
+FR1.6: An ADMIN-only settings console SHALL be accessible at /settings with settings grouped by category. Settings changes take effect immediately without server restart. Audit log viewable from console.
+
+FR2.4: Customer profile SHALL display a loyalty tier badge with current tier multiplier and progress toward the next tier. peak_tier visible on customer detail page.
+
+FR3.4: Products SHALL support a mandatory usage_duration field: ONE_DAY, ONE_MONTH, SIX_MONTHS. Products without usage_duration grandfathered but excluded from near-expiry filters.
+
+FR3.5: Products SHALL support warehouse_expiration_date via product_batch table (product_id, warehouse_expiration_date, quantity). Earliest non-expired batch drives product expiry status. CONTACT_LENS products require at least one product_batch on creation.
+
+FR3.6: Product listing API SHALL support an optional ?nearExpiry=true query parameter. Each product response includes expiryStatus field: OK, NEAR_AMBER, NEAR_RED, EXPIRED. Warning thresholds configurable via system settings.
+
+FR3.7: Product list SHALL provide a near-expiry toggle filter. Products display colored badges: amber (warning), red (critical), grey (expired).
+
+FR4.5: Order entity SHALL record item_subtotal, order_voucher_discount, order_voucher_application_id, points_redeemed, point_discount_amount, base_points_earned, tier_multiplier. Populated at basket-to-order convert time.
+
+FR4.6: Order total calculation at convert time SHALL include order voucher discount and point redemption. basket_checkout_state cleared after conversion. Reserved points transition from RESERVED to REDEEMED.
+
+FR5.3: Expired products (earliest batch past expiry date) SHALL be blocked from being added to the basket.
+
+FR5.4: Basket SHALL display an order-level voucher input at checkout. POST /api/v1/baskets/order-voucher applies order voucher (validating minimum order value). DELETE removes it.
+
+FR5.5: GET /api/v1/baskets/checkout-summary SHALL return full pricing breakdown: item subtotal, item voucher discounts, subtotal after items, order voucher discount, point redemption discount, final total. Fixed discount hierarchy enforced.
+
+FR5.6: Basket SHALL display a point redemption panel. POST /api/v1/baskets/points/redeem reserves points with exchange rate from settings. DELETE clears redemption.
+
+FR8.5: Vouchers SHALL support an applicability enum: ITEM (default) or ORDER. ORDER vouchers support minimum_order_value field (INT, nullable). Voucher form includes applicability radio and minimum order value field.
+
+FR8.6: A single ORDER voucher applicable per checkout session. Discount calculated on post-item-voucher subtotal. Fixed calculation order: item price to item voucher to item subtotal to order voucher to point redemption. Rejected if subtotal below minimum_order_value.
+
+FR8.7: Order voucher application reversed on full order cancellation or return. On partial returns, discount refunded in proportion to returned item value. Reversal resets voucher status to ACTIVE.
+
+FR9.4: XLSX import SHALL support usage_duration and warehouse_expiration_date columns. Import creates product_batch records per row. Downloadable template updated.
+
+FR12.4: usage_duration SHALL become immutable (locked) after a product appears in a confirmed order. usage_duration_locked field (BOOLEAN, DEFAULT FALSE) enforces the lock.
+
+FR15.8: PointTransactionType enum SHALL include REDEEM and REFUND. OrderPointStatus enum includes RESERVED and REDEEMED. basket_checkout_state stores applied_order_voucher_id and points_redeemed.
+
+FR15.9: Points SHALL be reserved at checkout (POST /api/v1/baskets/points/redeem), finalized (REDEEMED) on order confirmation, and refunded on cancellation or return. Exchange rate, min/max caps from settings. Full audit trail.
+
+FR15.10: Partial order returns SHALL refund points in proportion to the returned item value. If 30% of an order is returned, 30% of the redeemed points are refunded.
+
+FR15.11: Customer tier SHALL be computed from lifetimePoint against configurable thresholds stored in system settings. Tier levels: BRONZE (default), SILVER, GOLD, PLATINUM. Recalculated after every point-earning event.
+
+FR15.12: Customer entity SHALL include a peak_tier field caching the highest tier ever achieved. Effective tier SHALL never decrease, even if thresholds are raised. peak_tier defaults to BRONZE.
+
+FR15.13: An earn-rate multiplier SHALL be associated with each tier (configurable via settings). Points earned on order confirmation multiplied by the tier multiplier. Order records base_points_earned and tier_multiplier for audit.
+
+FR16.1: A daily scheduled job SHALL generate replacement reminders for contact lens orders based on usage_duration. Reminders keyed on customer_id + product_id with unique constraint on PENDING status. ONE_DAY lenses excluded.
+
+FR16.2: System SHALL provide a replacement reminder dashboard at /reminders. Status workflow: PENDING to CONTACTED to CONVERTED / DISMISSED. Filtering by status. PATCH /api/v1/reminders/{id}/status updates status.
+
 ### NonFunctional Requirements
 
 NFR1: API endpoints SHALL respond within 200ms for 95th percentile requests, search queries complete within 500ms for datasets up to 100,000 records, page load time not exceed 2 seconds for initial page load, subsequent page navigation complete within 500ms.
@@ -205,38 +259,51 @@ FR30-32: Epic 9 - History Tracking
 FR33-35: Epic 10 - Product Type Classification & Variants
 FR36-38: Epic 7 - Reporting Enhancements
 FR39-40: Epic 13 - Basket Customer Search
+FR55-61: Epic 14 - Loyalty Point System (Phase 1)
+FR1.4-1.6: Epic 1 - System Settings (Phase 2 B4)
+FR2.4: Epic 2 - Customer Tier Display (Phase 2 A3)
+FR3.4-3.7: Epic 3 - Usage Duration, Batch Expiry, Near-Expiry (Phase 2 B1/B2)
+FR4.5-4.6: Epic 5 - Extended Order Discount/Totals (Phase 2 A1/A2)
+FR5.3-5.6: Epic 4 - Expired Guard, Order Voucher, Checkout Summary, Redemption UI (Phase 2 A1/A2)
+FR8.5-8.7: Epic 11 - Order-Level Voucher Backend (Phase 2 A1)
+FR9.4: Epic 8 - XLSX Import for Usage/Expiry (Phase 2 B1)
+FR12.4: Epic 10 - Usage Duration Lock (Phase 2 B1)
+FR15.8-15.13: Epic 14 - Redemption Lifecycle & Tiering (Phase 2 A2/A3)
+FR16.1-16.2: Epic 6 - Replacement Reminders (Phase 2 B3)
+
+**Phase 2 Additions (2026-06-17):** 29 new stories appended to Epics 1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 14 per sprint-change-proposal-2026-06-09.md.
 
 ## Epic List
 
 ### Epic 1: User Authentication
 Users can securely log in and manage accounts.
-**FRs covered:** FR1, FR2, FR3.
-**Status:** âœ… DONE
+**FRs covered:** FR1, FR2, FR3, FR1.4, FR1.5, FR1.6.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 2: Customer Management
 Users can add, update, delete, search, and filter customers.
-**FRs covered:** FR4, FR5, FR6.
-**Status:** âœ… DONE
+**FRs covered:** FR4, FR5, FR6, FR2.4.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 3: Product Management
 Users can add, update, delete, search, filter products, and track stock.
-**FRs covered:** FR7, FR8, FR9.
-**Status:** âœ… DONE
+**FRs covered:** FR7, FR8, FR9, FR3.4, FR3.5, FR3.6, FR3.7.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 4: Basket System
 Users can add products to a basket before placing orders.
-**FRs covered:** FR14, FR15.
-**Status:** âœ… DONE
+**FRs covered:** FR14, FR15, FR5.3, FR5.4, FR5.5, FR5.6.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 5: Order Creation
 Users can place orders for customers using selected products from basket.
-**FRs covered:** FR10.
-**Status:** âœ… DONE
+**FRs covered:** FR10, FR4.5, FR4.6.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 6: Order Management
 Users can view and manage existing orders.
-**FRs covered:** FR11, FR12, FR13.
-**Status:** âœ… DONE
+**FRs covered:** FR11, FR12, FR13, FR16.1, FR16.2.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 7: Reporting & Export
 Generate order reports, inventory reports, and sales reports with CSV export.
@@ -245,8 +312,8 @@ Generate order reports, inventory reports, and sales reports with CSV export.
 
 ### Epic 8: Inventory XLSX Import/Export
 Import inventory records from XLSX files with delta-based updates. Export inventory records to XLSX format.
-**FRs covered:** FR25, FR26, FR27.
-**Status:** âœ… DONE
+**FRs covered:** FR25, FR26, FR27, FR9.4.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 9: History Tracking
 Record and display order status history and product stock history.
@@ -255,18 +322,18 @@ Record and display order status history and product stock history.
 
 ### Epic 10: Product Type Classification & Variants
 Products have types (CONTACT_LENS/ACCESSORIES) with variants for powers. Support for attributes and metadata.
-**FRs covered:** FR33, FR34, FR35.
-**Status:** âœ… DONE
+**FRs covered:** FR33, FR34, FR35, FR10.7.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 11: Voucher System
 Create and manage vouchers (DISCOUNT/FREE_PRODUCT). Apply vouchers to basket items with deferred gift selection.
-**FRs covered:** FR21, FR22, FR23, FR24.
-**Status:** âœ… DONE
+**FRs covered:** FR21, FR22, FR23, FR24, FR8.5, FR8.6, FR8.7.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 12: Multi-Language Support
 Support English and Vietnamese languages with i18n JSON files.
-**FRs covered:** FR28, FR29.
-**Status:** âœ… DONE
+**FRs covered:** FR28, FR29, FR12.4.
+**Status:** âœ… DONE — EXTENDED (Phase 2)
 
 ### Epic 13: Basket Customer Search Enhancement
 Phone-number autocomplete for customer selection in basket. Inline customer creation from basket.
@@ -276,8 +343,8 @@ Phone-number autocomplete for customer selection in basket. Inline customer crea
 
 ### Epic 14: Loyalty Point System
 Customers earn points when orders are confirmed. Points reversed on returns with audit trail.
-**FRs covered:** FR55, FR56, FR57, FR58, FR59, FR60, FR61.
-**Status:** ✅ DONE
+**FRs covered:** FR55, FR56, FR57, FR58, FR59, FR60, FR61, FR15.8, FR15.9, FR15.10, FR15.11, FR15.12, FR15.13.
+**Status:** ✅ DONE — EXTENDED (Phase 2)
 
 
 <!-- Repeat for each epic in epics_list (N = 1, 2, 3...) -->
@@ -340,6 +407,49 @@ So that I can control who has access to the system.
 **Given** I deactivate a user account
 **When** I confirm deactivation
 **Then** the user can no longer log in
+
+
+### Story 1.4: Settings API Access Control
+
+As a system,
+I want settings endpoints restricted to ADMIN role only,
+So that only authorized users can modify system configuration.
+
+**Acceptance Criteria:**
+
+**Given** a user without ADMIN role
+**When** they access any /api/v1/settings endpoint
+**Then** they receive 403 Forbidden
+**And** the navbar settings link is hidden for non-admin users
+
+### Story 1.5: System Settings Schema, CRUD, and Audit
+
+As an administrator,
+I want to manage system settings via API,
+So that I can configure loyalty rates, expiry thresholds, and other parameters.
+
+**Acceptance Criteria:**
+
+**Given** the system_setting table exists with key, value, category, description, validation_rule
+**When** an ADMIN gets /api/v1/settings?category=LOYALTY
+**Then** all loyalty settings are returned with current values
+**When** an ADMIN bulk-saves settings via PUT /api/v1/settings
+**Then** all provided settings are updated, cache invalidated
+**And** a setting_audit_log entry is created for each changed key
+
+### Story 1.6: Settings Console UI
+
+As an administrator,
+I want a settings console page,
+So that I can view and edit system configuration in one place.
+
+**Acceptance Criteria:**
+
+**Given** I am an ADMIN user
+**When** I navigate to /settings
+**Then** I see settings grouped by category (Loyalty, Voucher, Expiry, Reminder)
+**And** I can edit and save values with inline validation
+**And** I can view the audit log showing who changed what and when
 
 ## Epic 2: Customer Management
 
@@ -429,6 +539,20 @@ So that I can see their past purchases.
 **When** I view their details
 **Then** I see a list of their orders with dates and totals
 
+
+### Story 2.7: Customer Profile Tier Display
+
+As a user,
+I want to see a customer's loyalty tier on their profile,
+So that I understand their membership level and benefits.
+
+**Acceptance Criteria:**
+
+**Given** a customer with SILVER tier
+**When** I view the customer detail page
+**Then** I see a tier badge (SILVER) with the current multiplier
+**And** I see progress toward the next tier (e.g., "180,000 / 500,000 to GOLD")
+
 ## Epic 3: Product Management
 
 Users can add, update, delete, search, filter products, and track stock.
@@ -514,6 +638,60 @@ So that I can manage inventory.
 **When** I look at stock columns
 **Then** I see accurate current stock quantities
 
+
+### Story 3.7: Usage Duration and Product Batch Schema
+
+As a system,
+I want the schema to support usage duration and batch expiry tracking,
+So that shelf-life can be managed per product.
+
+**Acceptance Criteria:**
+
+**Given** the Flyway migration V32 runs
+**When** the schema is updated
+**Then** product table has usage_duration (enum: ONE_DAY, ONE_MONTH, SIX_MONTHS) and usage_duration_locked (BOOLEAN)
+**And** product_batch table exists with product_id, warehouse_expiration_date, quantity
+
+### Story 3.8: Product Form Validation for Usage and Expiry
+
+As a user,
+I want mandatory usage duration and batch expiry on products,
+So that shelf-life data is complete before products can be sold.
+
+**Acceptance Criteria:**
+
+**Given** I create a new product
+**When** I save without usage_duration
+**Then** I see a validation error
+**And** CONTACT_LENS products require at least one product_batch with expiration_date
+
+### Story 3.9: Near-Expiry API Filter
+
+As a user,
+I want to filter products by near-expiry status,
+So that I can identify stock that needs urgent action.
+
+**Acceptance Criteria:**
+
+**Given** products with varying expiry dates
+**When** I call GET /api/v1/products?nearExpiry=true
+**Then** only products with NEAR_AMBER, NEAR_RED, or EXPIRED status are returned
+**And** each product response includes expiryStatus field
+**And** warning windows are read from system settings
+
+### Story 3.10: Near-Expiry UI Toggle and Badges
+
+As a user,
+I want to toggle a near-expiry filter and see expiry badges,
+So that I can visually identify at-risk stock.
+
+**Acceptance Criteria:**
+
+**Given** I am on the product list
+**When** I toggle the near-expiry filter
+**Then** only products with expiry warnings are shown
+**And** each product row shows a colored badge: amber (warning), red (critical), grey (expired)
+
 ## Epic 4: Basket System
 
 Users can add products to a basket before placing orders.
@@ -583,6 +761,64 @@ So that I don't lose my selections.
 **When** I log back in
 **Then** my basket is cleared
 
+
+### Story 4.6: Block Expired Products from Basket
+
+As a system,
+I want to prevent adding expired products to the basket,
+So that customers don't order unusable stock.
+
+**Acceptance Criteria:**
+
+**Given** a product whose earliest batch has expired
+**When** a user tries to add it to the basket
+**Then** the operation is rejected with an error message
+**And** the product is not available in product search results for basket
+
+### Story 4.7: Order-Level Voucher Apply/Remove at Checkout
+
+As a user,
+I want to apply an order-level voucher at checkout,
+So that the customer receives a discount on the entire order subtotal.
+
+**Acceptance Criteria:**
+
+**Given** I have items in my basket (after item-level vouchers applied)
+**When** I enter an order-level voucher code and click Apply
+**Then** the voucher is validated against minimum_order_value
+**And** the discount is calculated on the post-item-discount subtotal
+**And** the checkout summary updates to show the discount
+**Given** I have an order voucher applied
+**When** I remove it
+**Then** the discount is cleared and summary recalculates
+
+### Story 4.8: Checkout Summary Breakdown
+
+As a user,
+I want to see a full pricing breakdown at checkout,
+So that I understand exactly how the final total is calculated.
+
+**Acceptance Criteria:**
+
+**Given** a basket with items, item vouchers, order voucher, and point redemption
+**When** I view the checkout summary
+**Then** I see lines for: item subtotal, item voucher discount(s), subtotal after items, order voucher discount, point redemption discount, final total
+**And** the calculation order is fixed (item to item voucher to subtotal to order voucher to points)
+
+### Story 4.9: Point Redemption Panel at Checkout
+
+As a user,
+I want to redeem loyalty points at checkout,
+So that the customer can use points to reduce the order total.
+
+**Acceptance Criteria:**
+
+**Given** a customer with loyalty points
+**When** I enter points to redeem in the checkout panel
+**Then** the point-to-currency conversion is applied using settings rate
+**And** the system enforces min/max redemption caps from settings
+**And** the checkout summary updates with the point discount
+
 ## Epic 5: Order Creation
 
 Users can place orders for customers using selected products from basket.
@@ -616,6 +852,21 @@ So that I know the order was placed successfully.
 **When** the order is saved
 **Then** I see a confirmation with order details
 **And** basket is cleared
+
+
+### Story 5.3: Extended Order Total Calculation
+
+As a system,
+I want order total calculation to include order voucher and point redemption at convert time,
+So that discounts are correctly captured on the order.
+
+**Acceptance Criteria:**
+
+**Given** a basket with an order voucher and redeemed points
+**When** the basket is converted to an order
+**Then** the order records: item_subtotal, order_voucher_discount, order_voucher_application_id, points_redeemed, point_discount_amount, final total
+**And** the basket_checkout_state is cleared
+**And** point redemption transitions from RESERVED to REDEEMED
 
 ## Epic 6: Order Management
 
@@ -696,6 +947,60 @@ So that it cannot be modified further.
 **When** I finalize it
 **Then** the order status changes to confirmed
 **And** further modifications are prevented
+
+
+### Story 6.7: Order Detail - Discount and Points Display
+
+As a user,
+I want to see order-level discount and redeemed points in order details,
+So that I can audit the pricing breakdown of completed orders.
+
+**Acceptance Criteria:**
+
+**Given** an order with an order voucher and redeemed points
+**When** I view the order detail page
+**Then** I see the order_voucher_discount line and points_redeemed line
+**And** the final total matches the calculated total after all discounts
+
+### Story 6.8: Replacement Reminder Schema and Generation
+
+As a system,
+I want replacement reminders to be generated on a schedule,
+So that CSRs can contact customers about reordering contact lenses.
+
+**Acceptance Criteria:**
+
+**Given** the replacement_reminder table exists with customer_id, product_id, status, reminder_date, next_contact_date
+**When** the daily scheduled job runs
+**Then** reminders are generated for contact lens orders where usage_duration days have passed
+**And** ONE_DAY lenses are excluded from reminders
+
+### Story 6.9: Reminder Supersede on Reorder
+
+As a system,
+I want pending reminders to be superseded when a customer reorders the same product,
+So that CSRs don't contact customers who have already reordered.
+
+**Acceptance Criteria:**
+
+**Given** a customer has a PENDING reminder for product X
+**When** the same customer orders product X again
+**Then** the PENDING reminder is marked SUPERSEDED
+**And** a new reminder cycle begins based on the new order date
+
+### Story 6.10: CSR Replacement Reminder Dashboard
+
+As a CSR,
+I want a dashboard to manage replacement reminders,
+So that I can contact customers and track conversion.
+
+**Acceptance Criteria:**
+
+**Given** I navigate to /reminders
+**When** the dashboard loads
+**Then** I see reminders grouped by status (PENDING, CONTACTED, CONVERTED, DISMISSED)
+**And** I can filter by status
+**And** I can update reminder status via PATCH /api/v1/reminders/{id}/status
 
 ## Epic 7: Reporting & Export
 
@@ -848,6 +1153,21 @@ So that I can process multiple import files over time.
 **Then** the stock quantity is incremented by the import value
 **And** the change is logged as an inventory event
 
+
+### Story 8.6: XLSX Import Columns for Usage and Expiry
+
+As a user,
+I want to import usage_duration and warehouse_expiration_date via XLSX,
+So that bulk product creation includes shelf-life data.
+
+**Acceptance Criteria:**
+
+**Given** an XLSX file with usage_duration and expiration_date columns
+**When** I import the file
+**Then** products are created/updated with usage_duration set
+**And** product_batch records are created per row with warehouse_expiration_date
+**And** the import template is updated to include the new columns
+
 ## Epic 9: History Tracking
 
 Record and display order status history and product stock history.
@@ -986,6 +1306,20 @@ So that I order the correct variant.
 **Then** the variant is associated with the basket item
 **And** stock is tracked for that specific variant
 
+
+### Story 10.7: Lock Usage Duration After First Order
+
+As a system,
+I want usage_duration to become immutable after a product appears in a confirmed order,
+So that shelf-life classification cannot be changed retroactively.
+
+**Acceptance Criteria:**
+
+**Given** a product with usage_duration=ONE_MONTH that has been ordered
+**When** an admin tries to change usage_duration
+**Then** the update is rejected because usage_duration_locked=TRUE
+**And** the product detail page shows the locked status
+
 ## Epic 11: Voucher System
 
 Create and manage vouchers (DISCOUNT/FREE_PRODUCT). Apply vouchers to basket items with deferred gift selection.
@@ -1082,6 +1416,52 @@ So that vouchers can be reused and stock is restored.
 **And** the VoucherApplication is removed
 **And** the voucher status is reset to ACTIVE
 
+
+### Story 11.8: Voucher Applicability Enum and Minimum Order Value
+
+As a system,
+I want vouchers to support order-level applicability with a minimum order value,
+So that voucher rules can target order totals.
+
+**Acceptance Criteria:**
+
+**Given** the Flyway migration V30 runs
+**When** the schema is updated
+**Then** the voucher table has applicability (enum: ITEM, ORDER) defaulting to ITEM
+**And** minimum_order_value (INT, nullable) is added
+**And** the voucher form includes applicability radio and minimum order value field
+
+### Story 11.9: Order Voucher Apply/Remove and Discount Calculation
+
+As a system,
+I want order-level vouchers to apply a discount on the order subtotal,
+So that promotions can target the full basket value.
+
+**Acceptance Criteria:**
+
+**Given** a basket with item subtotal 500,000 and an ORDER voucher for 10% off, min_order=300,000
+**When** the order voucher is applied
+**Then** the discount of 50,000 is calculated on the subtotal (after item vouchers)
+**And** the basket_checkout_state records the applied order voucher
+**Given** the subtotal is below minimum_order_value
+**When** the voucher is applied
+**Then** it is rejected with a minimum order not met message
+
+### Story 11.10: Order-Level Voucher Reversal and Proportional Refund
+
+As a system,
+I want order voucher discounts to be reversed or proportionally refunded when orders change,
+So that voucher benefits are correctly adjusted on returns.
+
+**Acceptance Criteria:**
+
+**Given** an order with a 50,000 order voucher discount
+**When** the order is fully cancelled
+**Then** the discount is reversed, voucher status reset to ACTIVE
+**Given** a partial return of 30%
+**When** the return is processed
+**Then** 15,000 (30% of 50,000) is refunded proportionally
+
 ## Epic 12: Multi-Language Support
 
 Support English and Vietnamese languages with i18n JSON files.
@@ -1124,6 +1504,20 @@ So that I can easily switch languages.
 **When** I look at the navbar
 **Then** I see a language switcher control
 **And** my selection persists across sessions in localStorage
+
+
+### Story 12.4: Phase 2 i18n Translation Keys
+
+As a user,
+I want all Phase 2 UI text translated to English and Vietnamese,
+So that the new features support both languages.
+
+**Acceptance Criteria:**
+
+**Given** the i18n JSON files
+**When** Phase 2 features are loaded
+**Then** all new UI text has EN and VI keys for: tier labels, expiry badges, checkout summary, settings console, reminder dashboard, order voucher, point redemption
+**And** the default language remains Vietnamese
 
 ## Epic 13: Basket Customer Search Enhancement
 
@@ -1248,3 +1642,101 @@ So that concurrent operations don't corrupt balances.
 **When** operations execute simultaneously
 **Then** point balances remain consistent
 **And** lock contention is handled with retry
+
+
+### Story 14.7: Point Redemption Schema
+
+As a system,
+I want the database schema to support point redemption transactions,
+So that the redemption lifecycle can be tracked.
+
+**Acceptance Criteria:**
+
+**Given** the loyalty schema exists
+**When** I add redemption transaction types
+**Then** PointTransactionType enum includes REDEEM and REFUND
+**And** OrderPointStatus enum includes RESERVED and REDEEMED
+**And** the basket_checkout_state table stores applied_order_voucher_id and points_redeemed
+
+### Story 14.8: Reserve / Finalize / Refund Service
+
+As a system,
+I want service methods for the point redemption lifecycle,
+So that points are reserved at checkout, finalized on order confirmation, and refunded on cancellation.
+
+**Acceptance Criteria:**
+
+**Given** a user redeems points at checkout
+**When** reservePoints(userId, points) is called
+**Then** points are deducted from currentPoint
+**And** an OrderPointStatus RESERVED record is created
+
+**Given** an order with reserved points is confirmed
+**When** finalizeRedemption(orderId) is called
+**Then** RESERVED transitions to REDEEMED
+**And** PointTransaction (type=REDEEM) is recorded
+
+**Given** an order with redeemed points is returned
+**When** refundRedemption(orderId) is called
+**Then** points are returned to currentPoint
+**And** PointTransaction (type=REFUND) is recorded
+
+### Story 14.9: Basket Point Redemption API
+
+As a user,
+I want to redeem points in the basket,
+So that I can use loyalty points as payment at checkout.
+
+**Acceptance Criteria:**
+
+**Given** I am on the basket screen
+**When** I redeem points via POST /api/v1/baskets/points/redeem
+**Then** points are reserved and the basket_checkout_state is updated
+**And** the checkout summary reflects the point discount
+
+**Given** I have redeemed points
+**When** I clear redemption via DELETE /api/v1/baskets/points/redeem
+**Then** points are returned to currentPoint
+
+### Story 14.10: Proportional Point Refund
+
+As a system,
+I want points to be refunded proportionally on partial returns,
+So that customers are fairly credited for what was returned.
+
+**Acceptance Criteria:**
+
+**Given** an order with 10,000 points redeemed (50% of 20,000 total)
+**When** a partial return of 30% item value is processed
+**Then** 3,000 points (30% of 10,000) are refunded
+**And** a PointTransaction (type=REFUND) records the proportional amount
+
+### Story 14.11: Tier Computation Service
+
+As a system,
+I want customer tiers computed from lifetimePoint against configurable thresholds,
+So that customers receive tier-based benefits.
+
+**Acceptance Criteria:**
+
+**Given** system settings define BRONZE=0, SILVER=100000, GOLD=500000, PLATINUM=1000000
+**When** a customer has 120,000 lifetimePoint
+**Then** the customer is assigned SILVER tier
+**And** a customer with 750,000 lifetimePoint is assigned GOLD tier
+
+### Story 14.12: Peak Tier Cache and Tier Multiplier
+
+As a system,
+I want the never-downgrade rule enforced and tier multipliers applied,
+So that customers retain their highest tier and earn accelerated points.
+
+**Acceptance Criteria:**
+
+**Given** a customer reached GOLD tier (peak_tier=GOLD)
+**When** thresholds are raised and the customer would now be SILVER
+**Then** peak_tier remains GOLD and the active tier is GOLD
+
+**Given** a GOLD tier customer with multiplier 1.5
+**When** an order of 100,000 VND is confirmed
+**Then** 150,000 points are earned (100,000 x 1.5)
+**And** the order records base_points_earned=100000 and tier_multiplier=1.5

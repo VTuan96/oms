@@ -5,7 +5,7 @@
 **Project:** oms-web-v2  
 **Change Trigger:** Phase 2 Business Requirements Document — `docs/phase-2/business-requirements-document.md`  
 **Change Scope:** Major — additive extension of completed Epics 1–14  
-**Status:** PROPOSED — awaiting approval
+**Status:** APPROVED — 2026-06-17
 
 ---
 
